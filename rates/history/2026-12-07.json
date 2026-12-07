@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-07T13:20:45.132Z",
+  "quotes": [
+    {
+      "base": "USD",
+      "quote": "UZS",
+      "rate": "12084.47",
+      "date": "2026-12-05",
+      "source": "CBU",
+      "method": "official",
+      "legs": null,
+      "previous": {
+        "rate": "12057.03",
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "base": "USD",
+      "quote": "KRW",
+      "rate": "1320.70710383",
+      "date": "2026-12-05",
+      "source": "CBU",
+      "method": "cross",
+      "legs": [
+        {
+          "pair": "USD/UZS",
+          "rate": "12084.47"
+        },
+        {
+          "pair": "KRW/UZS",
+          "rate": "9.15"
+        }
+      ],
+      "previous": {
+        "rate": "1322.04276316",
+        "date": "2026-12-04"
+      }
+    },
+    {
+      "base": "USD",
+      "quote": "ILS",
+      "rate": "3.291",
+      "date": "2026-12-04",
+      "source": "BOI",
+      "method": "official",
+      "legs": null,
+      "previous": {
+        "rate": "3.27",
+        "date": "2026-12-03"
+      }
+    }
+  ],
+  "fetches": [
+    {
+      "source": "CBU",
+      "url": "https://cbu.uz/uz/arkhiv-kursov-valyut/json/",
+      "fetchedAt": "2026-12-07T13:20:45.132Z",
+      "sha256": "9730b20a7a510a39815df5c77d1a1f31b924848d5b2da0bd51dc2dbf1a289319"
+    },
+    {
+      "source": "CBU",
+      "url": "https://cbu.uz/uz/arkhiv-kursov-valyut/json/all/2026-12-04/",
+      "fetchedAt": "2026-12-07T13:20:45.132Z",
+      "sha256": "0d1811425e3648b796f640253ffb2b9cbacd0cf90c84d41a32d16ec8d8626a5a"
+    },
+    {
+      "source": "BOI",
+      "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_USD_ILS?lastNObservations=2&format=csv",
+      "fetchedAt": "2026-12-07T13:20:45.132Z",
+      "sha256": "bfce1fb8930801cf493f3c176309f166c884ce561857cb8e5f499400a3b69c3f"
+    }
+  ],
+  "checks": [
+    {
+      "subject": "USD/ILS BOI official",
+      "reference": "CBU cross via UZS (2026-12-05)",
+      "deviationPercent": "0.3691",
+      "tolerancePercent": "2",
+      "passed": true
+    }
+  ],
+  "digest": "478cf78b62204bbcab4aa5f3f61726a8bcca3adce7b733200a3867805dec935d"
+}
