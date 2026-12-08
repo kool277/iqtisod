@@ -1,53 +1,53 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-07T13:20:45.132Z",
+  "generatedAt": "2026-12-08T04:38:09.526Z",
   "quotes": [
     {
       "base": "USD",
       "quote": "UZS",
-      "rate": "12084.47",
-      "date": "2026-12-05",
+      "rate": "12101.96",
+      "date": "2026-12-08",
       "source": "CBU",
       "method": "official",
       "legs": null,
       "previous": {
-        "rate": "12057.03",
-        "date": "2026-12-04"
+        "rate": "12084.47",
+        "date": "2026-12-05"
       }
     },
     {
       "base": "USD",
       "quote": "KRW",
-      "rate": "1320.70710383",
-      "date": "2026-12-05",
-      "source": "CBU",
+      "rate": "1312.32397607",
+      "date": "2026-12-07",
+      "source": "ECB",
       "method": "cross",
       "legs": [
         {
-          "pair": "USD/UZS",
-          "rate": "12084.47"
+          "pair": "EUR/KRW",
+          "rate": "1425.84"
         },
         {
-          "pair": "KRW/UZS",
-          "rate": "9.15"
+          "pair": "EUR/USD",
+          "rate": "1.0865"
         }
       ],
       "previous": {
-        "rate": "1322.04276316",
+        "rate": "1319.85001389",
         "date": "2026-12-04"
       }
     },
     {
       "base": "USD",
       "quote": "ILS",
-      "rate": "3.291",
-      "date": "2026-12-04",
+      "rate": "3.289",
+      "date": "2026-12-07",
       "source": "BOI",
       "method": "official",
       "legs": null,
       "previous": {
-        "rate": "3.27",
-        "date": "2026-12-03"
+        "rate": "3.291",
+        "date": "2026-12-04"
       }
     }
   ],
@@ -55,30 +55,57 @@
     {
       "source": "CBU",
       "url": "https://cbu.uz/uz/arkhiv-kursov-valyut/json/",
-      "fetchedAt": "2026-12-07T13:20:45.132Z",
-      "sha256": "9730b20a7a510a39815df5c77d1a1f31b924848d5b2da0bd51dc2dbf1a289319"
+      "fetchedAt": "2026-12-08T04:38:09.526Z",
+      "sha256": "9230b7bad6de73f9dc644ced64e7a91ab9362d98c350de6f1c1df815549ecaf1"
     },
     {
       "source": "CBU",
-      "url": "https://cbu.uz/uz/arkhiv-kursov-valyut/json/all/2026-12-04/",
-      "fetchedAt": "2026-12-07T13:20:45.132Z",
-      "sha256": "0d1811425e3648b796f640253ffb2b9cbacd0cf90c84d41a32d16ec8d8626a5a"
+      "url": "https://cbu.uz/uz/arkhiv-kursov-valyut/json/all/2026-12-07/",
+      "fetchedAt": "2026-12-08T04:38:09.526Z",
+      "sha256": "9730b20a7a510a39815df5c77d1a1f31b924848d5b2da0bd51dc2dbf1a289319"
+    },
+    {
+      "source": "ECB",
+      "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+KRW+ILS.EUR.SP00.A?lastNObservations=2&detail=dataonly&format=csvdata",
+      "fetchedAt": "2026-12-08T04:38:09.526Z",
+      "sha256": "226572f8519301e89dca1c28adbe4639a9984063d3a17a4273b0c050c370aa5c"
     },
     {
       "source": "BOI",
       "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_USD_ILS?lastNObservations=2&format=csv",
-      "fetchedAt": "2026-12-07T13:20:45.132Z",
-      "sha256": "bfce1fb8930801cf493f3c176309f166c884ce561857cb8e5f499400a3b69c3f"
+      "fetchedAt": "2026-12-08T04:38:09.526Z",
+      "sha256": "fdccad75255760bc64289820f55283415f26943a36e602e43ea2ffb259cab185"
     }
   ],
   "checks": [
     {
+      "subject": "EUR/USD implied by CBU",
+      "reference": "ECB EUR/USD (2026-12-07)",
+      "deviationPercent": "0.0368",
+      "tolerancePercent": "5",
+      "passed": true
+    },
+    {
+      "subject": "USD/KRW ECB cross via EUR",
+      "reference": "CBU cross via UZS (2026-12-08)",
+      "deviationPercent": "0.0193",
+      "tolerancePercent": "5",
+      "passed": true
+    },
+    {
       "subject": "USD/ILS BOI official",
-      "reference": "CBU cross via UZS (2026-12-05)",
-      "deviationPercent": "0.3691",
-      "tolerancePercent": "2",
+      "reference": "ECB cross via EUR (2026-12-07)",
+      "deviationPercent": "0.2373",
+      "tolerancePercent": "1.5",
+      "passed": true
+    },
+    {
+      "subject": "USD/ILS BOI official",
+      "reference": "CBU cross via UZS (2026-12-08)",
+      "deviationPercent": "0.1461",
+      "tolerancePercent": "5",
       "passed": true
     }
   ],
-  "digest": "478cf78b62204bbcab4aa5f3f61726a8bcca3adce7b733200a3867805dec935d"
+  "digest": "113c782cf7001496085932354c9d00d2ea120290e3cc97c8dc4d46ebaa3309a6"
 }
