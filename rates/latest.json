@@ -1,53 +1,53 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-15T12:13:01.943Z",
+  "generatedAt": "2026-12-15T23:01:39.844Z",
   "quotes": [
     {
       "base": "USD",
       "quote": "UZS",
-      "rate": "12198.58",
-      "date": "2026-12-15",
+      "rate": "12213.08",
+      "date": "2026-12-16",
       "source": "CBU",
       "method": "official",
       "legs": null,
       "previous": {
-        "rate": "12185.77",
-        "date": "2026-12-13"
+        "rate": "12198.58",
+        "date": "2026-12-15"
       }
     },
     {
       "base": "USD",
       "quote": "KRW",
-      "rate": "1325.37660405",
-      "date": "2026-12-14",
+      "rate": "1341.55408553",
+      "date": "2026-12-15",
       "source": "ECB",
       "method": "cross",
       "legs": [
         {
           "pair": "EUR/KRW",
-          "rate": "1425.31"
+          "rate": "1439.89"
         },
         {
           "pair": "EUR/USD",
-          "rate": "1.0754"
+          "rate": "1.0733"
         }
       ],
       "previous": {
-        "rate": "1325.49907579",
-        "date": "2026-12-11"
+        "rate": "1325.37660405",
+        "date": "2026-12-14"
       }
     },
     {
       "base": "USD",
       "quote": "ILS",
-      "rate": "3.314",
-      "date": "2026-12-14",
+      "rate": "3.356",
+      "date": "2026-12-15",
       "source": "BOI",
       "method": "official",
       "legs": null,
       "previous": {
-        "rate": "3.326",
-        "date": "2026-12-11"
+        "rate": "3.314",
+        "date": "2026-12-14"
       }
     }
   ],
@@ -55,57 +55,57 @@
     {
       "source": "CBU",
       "url": "https://cbu.uz/uz/arkhiv-kursov-valyut/json/",
-      "fetchedAt": "2026-12-15T12:13:01.943Z",
-      "sha256": "a8c247ee349981cffcd01bef922dd6d5a15bf81cac19b58ab8a6e0606b4bc11e"
+      "fetchedAt": "2026-12-15T23:01:39.844Z",
+      "sha256": "74b2ef90d55ec74ec728246ae539e80a8b0b1d63734daeb5b8fc09b6a68dce20"
     },
     {
       "source": "CBU",
-      "url": "https://cbu.uz/uz/arkhiv-kursov-valyut/json/all/2026-12-14/",
-      "fetchedAt": "2026-12-15T12:13:01.943Z",
-      "sha256": "c7455ad4a4d613612c0324912b5390f5d9996dfdb7c27268aad9e133abfb4d2f"
+      "url": "https://cbu.uz/uz/arkhiv-kursov-valyut/json/all/2026-12-15/",
+      "fetchedAt": "2026-12-15T23:01:39.844Z",
+      "sha256": "a8c247ee349981cffcd01bef922dd6d5a15bf81cac19b58ab8a6e0606b4bc11e"
     },
     {
       "source": "ECB",
       "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+KRW+ILS.EUR.SP00.A?lastNObservations=2&detail=dataonly&format=csvdata",
-      "fetchedAt": "2026-12-15T12:13:01.943Z",
-      "sha256": "6e565e557c3b5c945b15483453e78a08b98d8fa691ba7809d879f8d1a280eae8"
+      "fetchedAt": "2026-12-15T23:01:39.844Z",
+      "sha256": "60b3f554029f75499e963058f69a7b458651f7d9a12f969fbda56f847be4bc4e"
     },
     {
       "source": "BOI",
       "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_USD_ILS?lastNObservations=2&format=csv",
-      "fetchedAt": "2026-12-15T12:13:01.943Z",
-      "sha256": "d6c9a26beca9c33307f70476ed3ff2431196a5cf8c7de8e7c98ab4660a5af483"
+      "fetchedAt": "2026-12-15T23:01:39.844Z",
+      "sha256": "634f680fbb01a08a67658e402d2c14fab1d3ac4e8a9ead95e41b1fc8c1c12084"
     }
   ],
   "checks": [
     {
       "subject": "EUR/USD implied by CBU",
-      "reference": "ECB EUR/USD (2026-12-14)",
-      "deviationPercent": "0.0186",
-      "tolerancePercent": "5",
+      "reference": "ECB EUR/USD (2026-12-15)",
+      "deviationPercent": "0.0093",
+      "tolerancePercent": "2",
       "passed": true
     },
     {
       "subject": "USD/KRW ECB cross via EUR",
-      "reference": "CBU cross via UZS (2026-12-15)",
-      "deviationPercent": "0.0419",
-      "tolerancePercent": "5",
+      "reference": "CBU cross via UZS (2026-12-16)",
+      "deviationPercent": "0.0404",
+      "tolerancePercent": "2",
       "passed": true
     },
     {
       "subject": "USD/ILS BOI official",
-      "reference": "ECB cross via EUR (2026-12-14)",
-      "deviationPercent": "0.2442",
+      "reference": "ECB cross via EUR (2026-12-15)",
+      "deviationPercent": "0.0140",
       "tolerancePercent": "1.5",
       "passed": true
     },
     {
       "subject": "USD/ILS BOI official",
-      "reference": "CBU cross via UZS (2026-12-15)",
-      "deviationPercent": "0.0393",
-      "tolerancePercent": "5",
+      "reference": "CBU cross via UZS (2026-12-16)",
+      "deviationPercent": "0.1934",
+      "tolerancePercent": "2",
       "passed": true
     }
   ],
-  "digest": "5efa6e597a47315f472357b16862d09613c5d02079bdb4b0a4c7775e9aa6554e"
+  "digest": "8d514e3e44e27e1a058f7b2c5f8c6bf782400b8f9570345c535585ea20de6fe5"
 }
