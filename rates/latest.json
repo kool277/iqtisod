@@ -1,40 +1,40 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-16T14:20:34.133Z",
+  "generatedAt": "2026-12-16T22:46:48.038Z",
   "quotes": [
     {
       "base": "USD",
       "quote": "UZS",
-      "rate": "12213.08",
-      "date": "2026-12-16",
+      "rate": "12212.25",
+      "date": "2026-12-17",
       "source": "CBU",
       "method": "official",
       "legs": null,
       "previous": {
-        "rate": "12198.58",
-        "date": "2026-12-15"
+        "rate": "12213.08",
+        "date": "2026-12-16"
       }
     },
     {
       "base": "USD",
       "quote": "KRW",
-      "rate": "1341.55408553",
-      "date": "2026-12-15",
+      "rate": "1351.50411061",
+      "date": "2026-12-16",
       "source": "ECB",
       "method": "cross",
       "legs": [
         {
           "pair": "EUR/KRW",
-          "rate": "1439.89"
+          "rate": "1446.65"
         },
         {
           "pair": "EUR/USD",
-          "rate": "1.0733"
+          "rate": "1.0704"
         }
       ],
       "previous": {
-        "rate": "1325.37660405",
-        "date": "2026-12-14"
+        "rate": "1341.55408553",
+        "date": "2026-12-15"
       }
     },
     {
@@ -55,57 +55,57 @@
     {
       "source": "CBU",
       "url": "https://cbu.uz/uz/arkhiv-kursov-valyut/json/",
-      "fetchedAt": "2026-12-16T14:20:34.133Z",
-      "sha256": "74b2ef90d55ec74ec728246ae539e80a8b0b1d63734daeb5b8fc09b6a68dce20"
+      "fetchedAt": "2026-12-16T22:46:48.038Z",
+      "sha256": "de4e5c7a82d96b518f2468ed259756f2cffc9878f46331b2df8a759b281aabaf"
     },
     {
       "source": "CBU",
-      "url": "https://cbu.uz/uz/arkhiv-kursov-valyut/json/all/2026-12-15/",
-      "fetchedAt": "2026-12-16T14:20:34.133Z",
-      "sha256": "a8c247ee349981cffcd01bef922dd6d5a15bf81cac19b58ab8a6e0606b4bc11e"
+      "url": "https://cbu.uz/uz/arkhiv-kursov-valyut/json/all/2026-12-16/",
+      "fetchedAt": "2026-12-16T22:46:48.038Z",
+      "sha256": "74b2ef90d55ec74ec728246ae539e80a8b0b1d63734daeb5b8fc09b6a68dce20"
     },
     {
       "source": "ECB",
       "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+KRW+ILS.EUR.SP00.A?lastNObservations=2&detail=dataonly&format=csvdata",
-      "fetchedAt": "2026-12-16T14:20:34.133Z",
-      "sha256": "60b3f554029f75499e963058f69a7b458651f7d9a12f969fbda56f847be4bc4e"
+      "fetchedAt": "2026-12-16T22:46:48.038Z",
+      "sha256": "adcc998ada5dba9a52515879fb103db6dff94fb0464d6937e647070dc1ddbc30"
     },
     {
       "source": "BOI",
       "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_USD_ILS?lastNObservations=2&format=csv",
-      "fetchedAt": "2026-12-16T14:20:34.133Z",
+      "fetchedAt": "2026-12-16T22:46:48.038Z",
       "sha256": "543da589a59f57f1ab225a2e9e079c2767b97ecb096ae788b6c847459cb12d7e"
     }
   ],
   "checks": [
     {
       "subject": "EUR/USD implied by CBU",
-      "reference": "ECB EUR/USD (2026-12-15)",
-      "deviationPercent": "0.0093",
+      "reference": "ECB EUR/USD (2026-12-16)",
+      "deviationPercent": "0.0000",
       "tolerancePercent": "2",
       "passed": true
     },
     {
       "subject": "USD/KRW ECB cross via EUR",
-      "reference": "CBU cross via UZS (2026-12-16)",
-      "deviationPercent": "0.0404",
+      "reference": "CBU cross via UZS (2026-12-17)",
+      "deviationPercent": "0.1776",
       "tolerancePercent": "2",
       "passed": true
     },
     {
       "subject": "USD/ILS BOI official",
-      "reference": "ECB cross via EUR (2026-12-15)",
-      "deviationPercent": "0.6712",
-      "tolerancePercent": "5",
+      "reference": "ECB cross via EUR (2026-12-16)",
+      "deviationPercent": "0.0078",
+      "tolerancePercent": "1.5",
       "passed": true
     },
     {
       "subject": "USD/ILS BOI official",
-      "reference": "CBU cross via UZS (2026-12-16)",
-      "deviationPercent": "0.4906",
-      "tolerancePercent": "5",
+      "reference": "CBU cross via UZS (2026-12-17)",
+      "deviationPercent": "0.2980",
+      "tolerancePercent": "2",
       "passed": true
     }
   ],
-  "digest": "ecf4c641168170da88a243430f53f5f71a44852d3b543ccb8bd309a2e28028c0"
+  "digest": "46e9bcb21619fbcc3d6841c02a308f1eedf5d25c2c75b48cdcb924f0b1d0f396"
 }
