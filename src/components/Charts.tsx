@@ -15,16 +15,10 @@ import { useI18n } from '../context/I18nContext'
 import { useTheme } from '../context/ThemeContext'
 import { useVault } from '../context/VaultContext'
 import type { DashboardData } from '../domain/types'
-import type { Locale } from '../i18n'
 import { chartTheme } from '../lib/chart-theme'
-import { intlLocale, toMajor } from '../lib/money'
+import { compactNumber, formatMonth, toMajor } from '../lib/money'
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, ArcElement, PointElement, LineElement, Tooltip, Legend)
-
-function monthLabel(month: string, locale: Locale): string {
-  const [year, mon] = month.split('-').map(Number)
-  return new Date(year, mon - 1, 1).toLocaleDateString(intlLocale(locale), { month: 'short' })
-}
 
 export function FinanceCharts({ data }: { data: DashboardData }) {
   const { t, locale } = useI18n()
@@ -32,13 +26,13 @@ export function FinanceCharts({ data }: { data: DashboardData }) {
   const { currency } = useVault()
   const major = (minor: number) => toMajor(minor, currency)
   const { ink, grid, surface, income, expense, accent, legend, sliceColors } = chartTheme(resolved)
-  const labels = data.months.map((month) => monthLabel(month, locale))
+  const labels = data.months.map((month) => formatMonth(month, locale))
   const hasFlow = data.incomeByMonth.some((value) => value > 0) || data.expenseByMonth.some((value) => value > 0)
-  const compact = new Intl.NumberFormat(intlLocale(locale), { notation: 'compact', maximumFractionDigits: 1 })
+  const compact = compactNumber(locale)
   const scales = {
     x: { ticks: { color: ink, maxRotation: 0, autoSkip: true }, grid: { display: false }, border: { color: grid } },
     y: {
-      ticks: { color: ink, callback: (value: number | string) => compact.format(Number(value)) },
+      ticks: { color: ink, callback: (value: number | string) => compact(Number(value)) },
       grid: { color: grid },
       border: { display: false },
       beginAtZero: true,

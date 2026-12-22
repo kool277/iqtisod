@@ -103,6 +103,8 @@ test('shows official rates for all six directions and converts exactly', async (
   await page.getByTestId('language-select').selectOption('uz-Latn')
   await expect(panel.getByRole('heading', { name: 'Valyuta kurslari' })).toBeVisible()
   await expect(panel.getByTestId('fx-rate-USD-UZS')).toHaveAttribute('data-rate', '11806.97')
+  await expect(panel.getByTestId('fx-date').first()).toHaveText(/\d{1,2}-(yan|fev|mar|apr|may|iyn|iyl|avg|sen|okt|noy|dek), \d{4}/)
+  await expect(panel.getByTestId('fx-rate-USD-UZS')).toContainText(/11\s806,97/)
   await page.getByTestId('language-select').selectOption('en')
 
   await page.setViewportSize({ width: 360, height: 800 })
