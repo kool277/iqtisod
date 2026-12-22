@@ -6,6 +6,12 @@ Data formats are versioned separately from the app. Each release lists the forma
 
 ## [Unreleased]
 
+### Added
+
+- **3D motion.** The sign-in screens show a pocket with cards and coins that turns slowly and leans toward the mouse. Totals on the dashboard unfold and lean toward the mouse, and so do safes; dialogs swing in, and the icon of the chosen section turns.
+- **A picture of each bank card in a safe**, which turns over when clicked and when its CVV is shown. It never shows the full number or the CVV.
+- All of it stays still when the system asks for less motion.
+
 ## [2.2.1] - 2026-12-22
 
 Reads and writes the same formats as 2.2.0.

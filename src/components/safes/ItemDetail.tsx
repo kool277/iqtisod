@@ -9,6 +9,7 @@ import { copySecret } from '../../lib/clipboard'
 import { formatIsoDate, formatMoney, formatWhen } from '../../lib/money'
 import { hasRecentAuth } from '../../services/safe.service'
 import { Button } from '../ui'
+import { BankCard } from './BankCard'
 import { ExpiryBadge, KIND_ICONS, cycleText } from './ItemBits'
 import { ReauthDialog, todayIso } from './shared'
 
@@ -74,12 +75,14 @@ function RevealField({
   masked,
   guard,
   testId,
+  onReveal,
 }: {
   label: string
   value: string
   masked: string
   guard: (action: () => void) => void
   testId: string
+  onReveal?: (revealed: boolean) => void
 }) {
   const { t } = useI18n()
   const { keyring } = useSafes()
@@ -99,6 +102,7 @@ function RevealField({
     }
   }, [hideAt])
   const revealed = hideAt !== null && Date.now() < hideAt
+  useEffect(() => onReveal?.(revealed), [onReveal, revealed])
   const left = hideAt === null ? 0 : Math.ceil((hideAt - Date.now()) / 1000)
   return (
     <div className="space-y-1.5">
@@ -157,6 +161,7 @@ export function ItemDetail({
 }) {
   const { t, locale } = useI18n()
   const { guard, dialog } = useReauth()
+  const [cardBack, setCardBack] = useState(false)
   const today = todayIso()
   const Icon = KIND_ICONS[item.kind]
   return (
@@ -179,6 +184,8 @@ export function ItemDetail({
           <X size={16} aria-hidden="true" />
         </button>
       </div>
+
+      {item.kind === 'CARD' ? <BankCard card={item} flipped={cardBack} onFlip={() => setCardBack((back) => !back)} /> : null}
 
       <dl className="space-y-4">
         {item.kind === 'CARD' ? (
@@ -204,7 +211,7 @@ export function ItemDetail({
               {item.cardholder ? <Plain label={t('safes.card.cardholder')}>{item.cardholder}</Plain> : null}
               {item.bank ? <Plain label={t('safes.card.bank')}>{item.bank}</Plain> : null}
             </div>
-            {item.cvv ? <RevealField label={t('safes.card.cvv')} value={item.cvv} masked="•••" guard={guard} testId="card-cvv-value" /> : null}
+            {item.cvv ? <RevealField label={t('safes.card.cvv')} value={item.cvv} masked="•••" guard={guard} testId="card-cvv-value" onReveal={setCardBack} /> : null}
             {item.notes ? <Plain label={t('common.notes')}>{<span className="whitespace-pre-wrap">{item.notes}</span>}</Plain> : null}
           </>
         ) : null}

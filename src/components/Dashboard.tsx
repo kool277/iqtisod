@@ -1,5 +1,6 @@
-import { Suspense, lazy, useMemo, useState, type ComponentType } from 'react'
+import { Suspense, lazy, useMemo, useState, type CSSProperties, type ComponentType } from 'react'
 import { PeriodPicker } from './PeriodPicker'
+import { useTilt } from './motion/useTilt'
 import { useI18n } from '../context/I18nContext'
 import { usePeriod } from '../context/PeriodContext'
 import { useVault } from '../context/VaultContext'
@@ -20,6 +21,7 @@ export function Dashboard() {
   const { t, locale } = useI18n()
   const { query, currency, revision } = useVault()
   const { range } = usePeriod()
+  const tilt = useTilt(5)
   const groups = useMemo(() => query((vault) => listGroups(vault)), [query, revision])
   const [choice, setChoice] = useState<GroupChoice>(() => readGroupChoice(groups))
   const groupId = choice != null && groups.some((group) => group.id === choice) ? choice : null
@@ -77,8 +79,8 @@ export function Dashboard() {
         </div>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-4">
-        {cards.map((card) => (
-          <article key={card.id} className="@container min-w-0 rounded-[20px] bg-card shadow-card px-5 py-4">
+        {cards.map((card, index) => (
+          <article key={card.id} {...tilt} style={{ '--order': index } as CSSProperties} className="tilt card-unfold @container min-w-0 rounded-[20px] bg-card shadow-card px-5 py-4">
             <p className="text-sm text-muted">{card.label}</p>
             <p
               data-testid={card.id}
