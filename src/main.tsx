@@ -28,7 +28,7 @@ function renderFramed(root: HTMLElement): void {
   title.className = 'text-base font-semibold text-ink'
   title.textContent = translate(locale, 'framed.title')
   const link = document.createElement('a')
-  link.className = 'rounded-lg bg-pine px-4 py-2 text-sm font-medium text-on-pine'
+  link.className = 'rounded-lg bg-accent px-4 py-2 text-sm font-medium text-on-accent'
   link.href = `${window.location.origin}${window.location.pathname}`
   link.target = '_blank'
   link.rel = 'noopener noreferrer'

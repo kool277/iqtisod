@@ -42,13 +42,13 @@ export function MoveNotice() {
   }
 
   return (
-    <div role="status" data-testid="move-notice" data-kind={kind} className="border-b border-brass/50 bg-brass-soft px-4 py-3 text-sm md:px-8">
+    <div role="status" data-testid="move-notice" data-kind={kind} className="bg-brass-soft px-4 py-3 text-sm md:px-8">
       <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3">
         <div className="min-w-0 max-w-3xl">
           <p className="font-medium">{t(kind === 'setup' ? 'move.setup' : 'move.body')}</p>
           {extra ? <p className="mt-1">{t(extra)}</p> : null}
           {done ? (
-            <p data-testid="move-done" className="mt-1 font-medium text-pine-ink">
+            <p data-testid="move-done" className="mt-1 font-medium text-rise">
               {t('move.downloaded')}
             </p>
           ) : null}
@@ -64,7 +64,7 @@ export function MoveNotice() {
               <Button data-testid="move-download" className="py-1.5" disabled={pending} onClick={() => void download()}>
                 {t('move.download')}
               </Button>
-              <Link to="/app/backup" data-testid="move-backup-link" className="rounded-xl border border-line bg-card px-3 py-1.5 font-medium hover:border-brass">
+              <Link to="/app/backup" data-testid="move-backup-link" className="rounded-full bg-card px-3 py-1.5 font-medium hover:bg-fill">
                 {t('move.backupPage')}
               </Link>
             </>

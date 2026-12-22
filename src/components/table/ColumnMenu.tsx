@@ -3,7 +3,7 @@ import { useI18n } from '../../context/I18nContext'
 import type { Column } from './columns'
 import { Popover } from './Popover'
 
-const iconButton = 'grid size-7 shrink-0 place-items-center rounded-lg text-muted hover:bg-brass-soft hover:text-ink disabled:opacity-30 disabled:hover:bg-transparent'
+const iconButton = 'grid size-7 shrink-0 place-items-center rounded-lg text-muted hover:bg-fill hover:text-ink disabled:opacity-30 disabled:hover:bg-transparent'
 
 export function ColumnMenu<T>({
   tableId,
@@ -35,7 +35,7 @@ export function ColumnMenu<T>({
         <>
           <Columns3 size={15} aria-hidden="true" />
           <span className="hidden sm:inline">{t('table.columns')}</span>
-          {hidden.size > 0 ? <span className="rounded-full bg-brass-soft px-1.5 text-xs tabular-nums text-brass">{shown}/{ordered.length}</span> : null}
+          {hidden.size > 0 ? <span className="rounded-full bg-card px-1.5 text-xs tabular-nums text-muted">{shown}/{ordered.length}</span> : null}
         </>
       }
     >
@@ -51,7 +51,7 @@ export function ColumnMenu<T>({
                   <label className={`flex min-w-0 flex-1 items-center gap-2 py-1 ${locked ? 'text-muted' : 'cursor-pointer'}`}>
                     <input
                       type="checkbox"
-                      className="size-4 shrink-0 accent-[var(--app-pine)]"
+                      className="size-4 shrink-0"
                       checked={visible}
                       disabled={locked || (visible && shown === 1)}
                       data-testid={`column-toggle-${column.id}`}
@@ -82,10 +82,10 @@ export function ColumnMenu<T>({
             })}
           </ul>
           <label className="flex cursor-pointer items-center gap-2 border-t border-line pt-2">
-            <input type="checkbox" className="size-4 accent-[var(--app-pine)]" checked={dense} data-testid={`${tableId}-dense`} onChange={(event) => onDense(event.target.checked)} />
+            <input type="checkbox" className="size-4" checked={dense} data-testid={`${tableId}-dense`} onChange={(event) => onDense(event.target.checked)} />
             {t('table.dense')}
           </label>
-          <button type="button" data-testid={`${tableId}-reset`} className="justify-self-start text-sm text-pine-ink hover:underline" onClick={onReset}>
+          <button type="button" data-testid={`${tableId}-reset`} className="justify-self-start text-sm text-accent-ink hover:underline" onClick={onReset}>
             {t('table.resetLayout')}
           </button>
         </div>

@@ -57,7 +57,7 @@ export function AddUserDialog({
       type="button"
       data-testid={testId}
       aria-pressed={mode === value}
-      className={`rounded-xl px-3 py-2 text-sm ${mode === value ? 'bg-pine text-on-pine' : 'border border-line text-muted hover:text-ink'}`}
+      className={`rounded-[10px] px-3 py-1.5 text-sm ${mode === value ? 'bg-segment font-medium text-ink shadow-segment' : 'text-ink/80 hover:text-ink'}`}
       onClick={() => {
         setMode(value)
         setError(null)
@@ -70,7 +70,7 @@ export function AddUserDialog({
   return (
     <Dialog title={t('people.add.title')} onClose={onClose} testId="add-user-dialog" wide>
       <form data-testid={mode === 'invite' ? 'invite-form' : 'temp-form'} className="grid gap-4 md:grid-cols-2" onSubmit={submit}>
-        <div className="flex flex-wrap gap-2 md:col-span-2" role="group" aria-label={t('people.add.title')}>
+        <div className="flex w-fit flex-wrap gap-0.5 rounded-xl bg-fill p-0.5 md:col-span-2" role="group" aria-label={t('people.add.title')}>
           {tab('invite', t('people.add.invite'), 'add-mode-invite')}
           {keys ? null : tab('temp', t('people.add.temp'), 'advanced-temp-toggle')}
         </div>

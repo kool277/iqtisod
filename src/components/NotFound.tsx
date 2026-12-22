@@ -9,7 +9,7 @@ export function NotFound({ standalone = false }: { standalone?: boolean }) {
     <section data-testid="not-found" className="grid max-w-xl gap-3">
       <h1 className="font-display text-4xl">{t('notFound.title')}</h1>
       <p className="text-sm text-muted">{t('notFound.body')}</p>
-      <Link to="/app" data-testid="not-found-home" className="mt-2 inline-flex w-fit rounded-xl bg-pine px-4 py-2.5 text-sm font-medium text-on-pine">
+      <Link to="/app" data-testid="not-found-home" className="mt-2 inline-flex w-fit rounded-full bg-accent px-4 py-2.5 text-sm font-medium text-on-accent">
         {t('notFound.home')}
       </Link>
     </section>

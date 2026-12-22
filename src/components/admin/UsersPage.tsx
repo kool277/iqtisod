@@ -163,7 +163,7 @@ function UsersView() {
       {
         id: 'signInCheck',
         header: t('table.col.signInCheck'),
-        cell: (person) => (person.signInCheck ? <span className="rounded-full bg-pine/10 px-2 py-0.5 text-xs text-pine-ink">{t('invites.checkOn')}</span> : '—'),
+        cell: (person) => (person.signInCheck ? <span className="rounded-full bg-rise/10 px-2 py-0.5 text-xs text-rise">{t('invites.checkOn')}</span> : '—'),
         sort: { type: 'text', value: check },
         filter: { kind: 'select', value: (person) => (person.signInCheck ? 'yes' : 'no'), options: yesNo },
         exportAs: { kind: 'boolean', value: (person) => person.signInCheck },
@@ -326,7 +326,7 @@ function UsersView() {
       </div>
       {error ? <Notice>{error}</Notice> : null}
       {notice ? (
-        <p role="status" className="text-sm text-pine-ink">
+        <p role="status" className="text-sm text-rise">
           {notice}
         </p>
       ) : null}
@@ -404,7 +404,7 @@ function UsersView() {
       </section>
 
       {admin ? (
-        <section className="rounded-3xl border border-line bg-card p-5">
+        <section className="rounded-[20px] bg-card shadow-card p-5">
           <h2 className="font-display text-2xl">{t('invites.pending')}</h2>
           <div className="mt-3">
             <DataTable
@@ -535,7 +535,7 @@ function ClockFloorPanel({ guarded, setNotice }: { guarded: (action: () => Promi
     }).finally(() => setWorking(false))
   }
   return (
-    <details data-testid="clock-floor" className="rounded-3xl border border-line bg-card p-5">
+    <details data-testid="clock-floor" className="rounded-[20px] bg-card shadow-card p-5">
       <summary className="cursor-pointer font-medium">{t('invites.clockTitle')}</summary>
       <p className="mt-2 text-sm text-muted">{t('invites.clockHelp')}</p>
       <dl className="mt-3 grid gap-1 text-sm sm:grid-cols-[auto_1fr] sm:gap-x-4">
@@ -576,7 +576,7 @@ function PersonActions({ person, self, mode, setMode }: { person: VaultUser; sel
   return (
     <>
       {self ? (
-        <Link to="/app/account" className="self-center text-sm text-pine-ink hover:underline" data-testid="user-use-account">
+        <Link to="/app/account" className="self-center text-sm text-accent-ink hover:underline" data-testid="user-use-account">
           {t('users.useAccount')}
         </Link>
       ) : person.status === 'ACTIVE' ? (
@@ -603,7 +603,7 @@ function OpenLink({ person }: { person: VaultUser }) {
       to={`/app/users/${person.id}`}
       data-testid="user-open"
       aria-label={`${t('people.table.open')}: ${person.email}`}
-      className="inline-flex items-center justify-center rounded-xl border border-line bg-card px-4 py-2.5 text-sm font-medium hover:border-brass"
+      className="inline-flex items-center justify-center rounded-full bg-fill px-4 py-2.5 text-sm font-medium hover:bg-fill"
     >
       {t('people.table.open')}
     </Link>
@@ -661,7 +661,7 @@ function PersonPanel({
     <div>
       {mode === 'reset' ? (
         <form className="mt-3 grid gap-3" onSubmit={onIssue}>
-          <p role="note" data-testid="reset-safes-warn" className="rounded-2xl border border-brass/50 bg-brass-soft px-3 py-2 text-sm">
+          <p role="note" data-testid="reset-safes-warn" className="rounded-2xl bg-brass-soft px-3 py-2 text-sm">
             {keys ? t('people.keys.resetHelp') : t('invites.resetSafesWarn')}
           </p>
           <div className="flex flex-wrap items-end gap-3">
@@ -695,7 +695,7 @@ function PersonPanel({
       ) : null}
       {mode === 'temp' ? (
         <form className="mt-3 space-y-3" onSubmit={onTemp}>
-          <p role="note" data-testid="reset-safes-warn" className="rounded-2xl border border-brass/50 bg-brass-soft px-3 py-2 text-sm">
+          <p role="note" data-testid="reset-safes-warn" className="rounded-2xl bg-brass-soft px-3 py-2 text-sm">
             {t('users.resetSafesWarn')}
           </p>
           <div className="flex flex-wrap items-end gap-2">

@@ -63,10 +63,10 @@ export function RegisterPage() {
       <p className="mt-2 text-sm text-muted">{reset ? t('register.subtitleReset') : t('register.subtitle')}</p>
       {status === 'setup' ? (
         <div className="mt-6 grid gap-3">
-          <p role="note" data-testid="register-no-vault" className="rounded-2xl border border-brass/50 bg-brass-soft px-3 py-2 text-sm">
+          <p role="note" data-testid="register-no-vault" className="rounded-2xl bg-brass-soft px-3 py-2 text-sm">
             {t('register.noVault')}
           </p>
-          <Link to="/setup" className="text-sm text-pine-ink hover:underline">
+          <Link to="/setup" className="text-sm text-accent-ink hover:underline">
             {t('register.importFirst')}
           </Link>
         </div>
@@ -132,7 +132,7 @@ export function RegisterPage() {
         </form>
       )}
       <div className="mt-6 border-t border-line pt-4 text-sm">
-        <Link to={status === 'setup' ? '/setup' : '/login'} className="text-pine-ink hover:underline">
+        <Link to={status === 'setup' ? '/setup' : '/login'} className="text-accent-ink hover:underline">
           {t('register.backToLogin')}
         </Link>
       </div>

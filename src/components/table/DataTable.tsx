@@ -61,8 +61,8 @@ const narrow = {
   table: '@max-3xl:block',
   body: '@max-3xl:grid @max-3xl:gap-2',
   group: '@max-3xl:mb-2 @max-3xl:grid @max-3xl:gap-2',
-  row: '@max-3xl:grid @max-3xl:grid-cols-2 @max-3xl:gap-x-4 @max-3xl:gap-y-2 @max-3xl:rounded-2xl @max-3xl:border @max-3xl:border-line @max-3xl:bg-card @max-3xl:p-3',
-  cell: '@max-3xl:block @max-3xl:min-w-0 @max-3xl:border-0 @max-3xl:p-0 @max-3xl:before:mb-0.5 @max-3xl:before:block @max-3xl:before:text-[11px] @max-3xl:before:uppercase @max-3xl:before:tracking-[0.12em] @max-3xl:before:text-muted @max-3xl:before:content-[attr(data-label)]',
+  row: '@max-3xl:grid @max-3xl:grid-cols-2 @max-3xl:gap-x-4 @max-3xl:gap-y-2 @max-3xl:rounded-2xl @max-3xl:border @max-3xl:border-transparent @max-3xl:bg-card @max-3xl:p-3',
+  cell: '@max-3xl:block @max-3xl:min-w-0 @max-3xl:border-0 @max-3xl:p-0 @max-3xl:before:mb-0.5 @max-3xl:before:block @max-3xl:before:text-[11px] @max-3xl:before:text-muted @max-3xl:before:content-[attr(data-label)]',
   wide: '@max-3xl:col-span-2',
 }
 
@@ -183,7 +183,7 @@ export function DataTable<T>(props: DataTableProps<T>) {
             type="search"
             data-testid={`${id}-search`}
             placeholder={props.searchLabel ?? t('table.searchPlaceholder')}
-            className="h-9 w-full rounded-xl border border-line bg-card pl-9 pr-3 text-sm outline-none transition focus:border-pine-ink focus:ring-2 focus:ring-pine-ink/30"
+            className="h-9 w-full rounded-xl border border-line bg-card pl-9 pr-3 text-sm outline-none transition focus:border-accent-ink focus:ring-2 focus:ring-accent-ink/30"
             value={state.query}
             onChange={(event) => state.setQuery(event.target.value)}
             onKeyDown={(event) => {
@@ -205,7 +205,7 @@ export function DataTable<T>(props: DataTableProps<T>) {
           >
             <Filter size={15} aria-hidden="true" />
             <span className="hidden sm:inline">{t('table.filters')}</span>
-            {state.activeFilters > 0 ? <span className="rounded-full bg-pine px-1.5 text-xs tabular-nums text-on-pine">{state.activeFilters}</span> : null}
+            {state.activeFilters > 0 ? <span className="rounded-full bg-accent px-1.5 text-xs tabular-nums text-on-accent">{state.activeFilters}</span> : null}
           </button>
         ) : null}
         <ColumnMenu
@@ -270,7 +270,7 @@ export function DataTable<T>(props: DataTableProps<T>) {
             <button
               type="button"
               data-testid={`${id}-bulk-delete`}
-              className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-clay px-3 text-sm text-clay-ink hover:bg-clay/10"
+              className="inline-flex h-8 items-center gap-1.5 rounded-full bg-clay/10 px-3 text-sm text-clay-ink hover:bg-clay/20"
               onClick={() => setConfirmBulk(true)}
             >
               <Trash2 size={14} aria-hidden="true" />
@@ -284,12 +284,12 @@ export function DataTable<T>(props: DataTableProps<T>) {
                 type="button"
                 data-testid={`${id}-bulk-confirm`}
                 disabled={bulkBusy}
-                className="inline-flex h-8 items-center rounded-xl border border-clay bg-clay px-3 text-sm text-on-pine hover:opacity-90 disabled:opacity-60"
+                className="inline-flex h-8 items-center rounded-full bg-clay px-3 text-sm text-on-accent hover:opacity-90 disabled:opacity-60"
                 onClick={() => void runBulk()}
               >
                 {t('common.delete')}
               </button>
-              <button type="button" className="inline-flex h-8 items-center rounded-xl border border-line px-3 text-sm" onClick={() => setConfirmBulk(false)}>
+              <button type="button" className="inline-flex h-8 items-center rounded-full bg-fill px-3 text-sm hover:bg-fill-strong" onClick={() => setConfirmBulk(false)}>
                 {t('common.cancel')}
               </button>
             </div>
@@ -303,9 +303,9 @@ export function DataTable<T>(props: DataTableProps<T>) {
       ) : null}
 
       {rows.length === 0 ? (
-        <div className="rounded-3xl border border-line bg-card px-4 py-6 text-center text-sm text-muted">{empty ?? t('table.noRows')}</div>
+        <div className="rounded-[20px] bg-card shadow-card px-4 py-6 text-center text-sm text-muted">{empty ?? t('table.noRows')}</div>
       ) : (
-        <div className="min-w-0 rounded-3xl border border-line bg-card @max-3xl:border-0 @max-3xl:bg-transparent @3xl:max-h-[min(75vh,56rem)] @3xl:overflow-auto">
+        <div className="min-w-0 rounded-[20px] bg-card shadow-card @max-3xl:bg-transparent @max-3xl:shadow-none @3xl:max-h-[min(75vh,56rem)] @3xl:overflow-auto">
           <table className={`w-full border-separate border-spacing-0 text-left text-sm ${narrow.table}`} aria-label={label}>
             <thead className="@max-3xl:hidden">
               <tr>
@@ -313,7 +313,7 @@ export function DataTable<T>(props: DataTableProps<T>) {
                   <th scope="col" className="sticky top-0 z-10 w-10 bg-card px-3 py-2.5 shadow-[inset_0_-1px_0_var(--app-line)]">
                     <input
                       type="checkbox"
-                      className="size-4 accent-[var(--app-pine)]"
+                      className="size-4"
                       aria-label={t('table.selectAll')}
                       checked={allOnPage}
                       disabled={pageKeys.length === 0}
@@ -339,12 +339,12 @@ export function DataTable<T>(props: DataTableProps<T>) {
                           type="button"
                           data-testid={`sort-${id}-${column.id}`}
                           title={t('table.sortHint')}
-                          className={`group inline-flex items-center gap-1 rounded-md hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine-ink/40 ${rule ? 'text-ink' : ''} ${column.align === 'end' ? 'flex-row-reverse' : ''}`}
+                          className={`group inline-flex items-center gap-1 rounded-md hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink/40 ${rule ? 'text-ink' : ''} ${column.align === 'end' ? 'flex-row-reverse' : ''}`}
                           onClick={(event) => state.toggleSort(column.id, event.shiftKey)}
                         >
                           {column.header}
-                          <Icon size={13} aria-hidden="true" className={rule ? 'text-pine-ink' : 'opacity-40 group-hover:opacity-80'} />
-                          {rule && state.sort.length > 1 ? <span className="text-[10px] tabular-nums text-pine-ink">{position + 1}</span> : null}
+                          <Icon size={13} aria-hidden="true" className={rule ? 'text-accent-ink' : 'opacity-40 group-hover:opacity-80'} />
+                          {rule && state.sort.length > 1 ? <span className="text-[10px] tabular-nums text-accent-ink">{position + 1}</span> : null}
                         </button>
                       ) : (
                         column.header
@@ -366,7 +366,7 @@ export function DataTable<T>(props: DataTableProps<T>) {
                     {t('table.noMatches')}{' '}
                     <button
                       type="button"
-                      className="text-pine-ink hover:underline"
+                      className="text-accent-ink hover:underline"
                       onClick={() => {
                         state.setQuery('')
                         state.clearFilters()
@@ -392,13 +392,13 @@ export function DataTable<T>(props: DataTableProps<T>) {
                       {...rowAttributes?.(row)}
                       aria-current={isSelected ? true : undefined}
                       data-selected={checked || undefined}
-                      className={`group/row ${narrow.row} ${extra ? '@max-3xl:rounded-b-none @max-3xl:border-b-0' : ''} align-middle transition-colors ${isSelected || checked ? 'bg-pine/5 @max-3xl:border-pine-ink' : 'hover:bg-paper/70'}`}
+                      className={`group/row ${narrow.row} ${extra ? '@max-3xl:rounded-b-none @max-3xl:border-b-0' : ''} align-middle transition-colors ${isSelected || checked ? 'bg-accent/5 @max-3xl:border-accent-ink' : 'hover:bg-paper/70'}`}
                     >
                       {selection ? (
                         <td className={`${pad} border-t border-line ${narrow.cell} @max-3xl:before:hidden`}>
                           <input
                             type="checkbox"
-                            className="size-4 accent-[var(--app-pine)]"
+                            className="size-4"
                             aria-label={t('table.selectRow')}
                             checked={checked}
                             disabled={!selectable(row)}
@@ -438,13 +438,13 @@ export function DataTable<T>(props: DataTableProps<T>) {
                       })}
                       {hasActions ? (
                         <td className={`${pad} border-t border-line text-right ${narrow.cell} ${narrow.wide} @max-3xl:before:hidden`}>
-                          <div className="flex flex-wrap justify-end gap-1.5 [&_button]:rounded-lg [&_button]:px-3 [&_button]:py-1.5 [&_button]:text-xs">{rowActions!(row)}</div>
+                          <div className="flex flex-wrap justify-end gap-1.5 [&_button]:rounded-full [&_button]:px-3 [&_button]:py-1.5 [&_button]:text-xs">{rowActions!(row)}</div>
                         </td>
                       ) : null}
                     </tr>
                     {extra ? (
                       <tr className="@max-3xl:-mt-2 @max-3xl:block">
-                        <td colSpan={columnCount} className="px-4 pb-4 @max-3xl:block @max-3xl:rounded-b-2xl @max-3xl:border @max-3xl:border-t-0 @max-3xl:border-line @max-3xl:bg-card @max-3xl:px-3">
+                        <td colSpan={columnCount} className="px-4 pb-4 @max-3xl:block @max-3xl:rounded-b-2xl @max-3xl:bg-card @max-3xl:px-3">
                           {extra}
                         </td>
                       </tr>
@@ -509,7 +509,7 @@ function PagerButton({ label, disabled, onClick, icon, testId }: { label: string
       data-testid={testId}
       disabled={disabled}
       onClick={onClick}
-      className="grid size-8 place-items-center rounded-lg border border-line bg-card text-muted hover:border-brass hover:text-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-line"
+      className="grid size-8 place-items-center rounded-full bg-card text-muted shadow-card hover:bg-fill hover:text-ink disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-card"
     >
       <span aria-hidden="true">{icon}</span>
     </button>

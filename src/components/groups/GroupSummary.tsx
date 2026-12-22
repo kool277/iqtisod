@@ -11,7 +11,7 @@ const ICONS = { income: ArrowUp, expense: ArrowDown, net: Equal } as const
 function Figure({ kind, minor, currency }: { kind: Kind; minor: bigint; currency: string }) {
   const { t, locale } = useI18n()
   const Icon = ICONS[kind]
-  const tone = kind === 'income' || (kind === 'net' && minor >= 0n) ? 'text-pine-ink' : 'text-clay-ink'
+  const tone = kind === 'income' || (kind === 'net' && minor >= 0n) ? 'text-rise' : 'text-clay-ink'
   return (
     <div className="min-w-0">
       <dt className="flex items-center gap-1 text-xs text-muted">
@@ -32,7 +32,7 @@ function Figure({ kind, minor, currency }: { kind: Kind; minor: bigint; currency
 function CurrencyLine({ line, showCode }: { line: CurrencySummary; showCode: boolean }) {
   return (
     <li data-currency={line.currency} className="grid gap-1">
-      {showCode ? <p className="text-xs font-medium uppercase tracking-[0.14em] text-muted">{line.currency}</p> : null}
+      {showCode ? <p className="text-xs font-medium text-muted">{line.currency}</p> : null}
       <dl className="grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-x-6 gap-y-2">
         <Figure kind="income" minor={line.incomeMinor} currency={line.currency} />
         <Figure kind="expense" minor={line.expenseMinor} currency={line.currency} />
@@ -87,7 +87,7 @@ export function SummaryAmounts({ summary, kind }: { summary: GroupSummary | unde
     <span className="grid justify-items-end gap-0.5 @max-3xl:justify-items-start">
       {summary.currencies.map((line) => {
         const minor = amountOf(line, kind)
-        const tone = kind === 'income' || (kind === 'net' && minor >= 0n) ? 'text-pine-ink' : 'text-clay-ink'
+        const tone = kind === 'income' || (kind === 'net' && minor >= 0n) ? 'text-rise' : 'text-clay-ink'
         return (
           <span
             key={line.currency}
@@ -114,7 +114,7 @@ export function summaryAmountsText(summary: GroupSummary | undefined, kind: Kind
 export function GroupSummaryTotals({ totals }: { totals: SummaryTotals }) {
   const { t } = useI18n()
   return (
-    <section aria-labelledby="group-summary-total-title" className="grid gap-3 rounded-3xl border border-line bg-card px-5 py-4">
+    <section aria-labelledby="group-summary-total-title" className="grid gap-3 rounded-[20px] bg-card shadow-card px-5 py-4">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 id="group-summary-total-title" className="text-sm font-medium">
           {t('groupSummary.total')}

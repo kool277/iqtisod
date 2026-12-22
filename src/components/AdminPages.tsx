@@ -81,7 +81,7 @@ export function GroupsPage() {
               to={ledgerPathForGroup(group.id)}
               data-testid="group-ledger-link"
               title={t('groupSummary.openLedger')}
-              className="group/link inline-flex max-w-full items-center gap-1 break-words font-medium hover:text-pine-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine-ink/40"
+              className="group/link inline-flex max-w-full items-center gap-1 break-words font-medium hover:text-accent-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink/40"
             >
               <span className="min-w-0 break-words">{group.name}</span>
               <ArrowUpRight size={14} aria-hidden="true" className="shrink-0 opacity-50 group-hover/link:opacity-100" />
@@ -295,7 +295,7 @@ export function AuditPage() {
         <p
           data-testid="audit-integrity"
           data-ok={String(chain.ok)}
-          className={`rounded-2xl border px-4 py-3 text-sm ${chain.ok ? 'border-pine/40 text-pine-ink' : 'border-clay text-clay-ink'}`}
+          className={`rounded-2xl border px-4 py-3 text-sm ${chain.ok ? 'border-transparent bg-rise/10 text-rise' : 'border-transparent bg-clay/10 text-clay-ink'}`}
         >
           <span className="font-medium">{t('audit.integrity')}:</span> {chain.ok ? t('audit.intact') : t('audit.broken')} · {t('audit.entries')}:{' '}
           {chain.entries}
@@ -431,7 +431,7 @@ export function BackupPage() {
         <p className="mt-2 text-sm text-muted">{t('backup.exportHelp')}</p>
       </div>
       {error ? <Notice>{error}</Notice> : null}
-      <dl className="grid gap-3 rounded-3xl border border-line bg-card p-5 text-sm sm:grid-cols-[auto_1fr]">
+      <dl className="grid gap-3 rounded-[20px] bg-card shadow-card p-5 text-sm sm:grid-cols-[auto_1fr]">
         <dt className="text-muted">{t('backup.lastBackup')}</dt>
         <dd data-testid="last-backup">{lastBackupAt ? formatWhen(lastBackupAt, locale) : t('backup.never')}</dd>
         <dt className="text-muted">{t('backup.storage')}</dt>
@@ -444,7 +444,7 @@ export function BackupPage() {
       </Button>
       <ReplaceVaultPanel />
       <ExportPanel />
-      <div className="rounded-3xl border border-line bg-card p-5">
+      <div className="rounded-[20px] bg-card shadow-card p-5">
         <h2 className="font-display text-2xl">{t('backup.archives')}</h2>
         <p className="mt-2 text-sm text-muted">{t('backup.archivesIntro')}</p>
         <div className="mt-4">

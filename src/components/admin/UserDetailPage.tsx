@@ -62,7 +62,7 @@ function UserDetailView() {
   const close = useCallback(() => setAction(null), [])
 
   const back = (
-    <Link to="/app/users" data-testid="user-back" className="inline-flex items-center gap-1 text-sm text-pine-ink hover:underline">
+    <Link to="/app/users" data-testid="user-back" className="inline-flex items-center gap-1 text-sm text-accent-ink hover:underline">
       <ArrowLeft size={14} aria-hidden="true" />
       {t('people.detail.back')}
     </Link>
@@ -102,7 +102,7 @@ function UserDetailView() {
         {admin ? <ActionBar person={person} self={self} onAction={setAction} /> : null}
       </div>
       {notice ? (
-        <p role="status" data-testid="user-detail-notice" className="text-sm text-pine-ink">
+        <p role="status" data-testid="user-detail-notice" className="text-sm text-rise">
           {notice}
         </p>
       ) : null}
@@ -217,7 +217,7 @@ function Notes({ person, self, admin }: { person: VaultUser; self: boolean; admi
       {self ? (
         <p role="note" data-testid="user-self" className="rounded-2xl border border-line bg-card px-4 py-3 text-sm text-muted">
           {t('people.detail.you')}{' '}
-          <Link to="/app/account" className="text-pine-ink hover:underline">
+          <Link to="/app/account" className="text-accent-ink hover:underline">
             {t('users.useAccount')}
           </Link>
         </p>
@@ -264,7 +264,7 @@ function ProfileCard({ detail, admin }: { detail: UserDetail; admin: boolean }) 
   const { keysInfo } = useVault()
   const person = detail.user
   return (
-    <section className="rounded-3xl border border-line bg-card p-5" aria-labelledby="user-profile-title">
+    <section className="rounded-[20px] bg-card shadow-card p-5" aria-labelledby="user-profile-title">
       <h2 id="user-profile-title" className="font-display text-2xl">
         {t('people.detail.profile')}
       </h2>
@@ -318,7 +318,7 @@ function RecordsCard({ detail }: { detail: UserDetail }) {
   const { t, locale } = useI18n()
   const { records } = detail
   return (
-    <section data-testid="user-records" data-count={records.count} className="rounded-3xl border border-line bg-card p-5" aria-labelledby="user-records-title">
+    <section data-testid="user-records" data-count={records.count} className="rounded-[20px] bg-card shadow-card p-5" aria-labelledby="user-records-title">
       <h2 id="user-records-title" className="font-display text-2xl">
         {t('people.detail.records')}
       </h2>
@@ -355,13 +355,13 @@ function RecordsCard({ detail }: { detail: UserDetail }) {
                   return (
                     <tr key={line.currency} data-testid="user-records-line" data-currency={line.currency} className="border-t border-line">
                       <td className="py-1.5 pr-3">{line.currency}</td>
-                      <td className="py-1.5 pr-3 text-right tabular-nums text-pine-ink" data-amount={minorToPlainDecimal(line.incomeMinor, line.currency)}>
+                      <td className="py-1.5 pr-3 text-right tabular-nums text-rise" data-amount={minorToPlainDecimal(line.incomeMinor, line.currency)}>
                         {formatMinorExact(line.incomeMinor, line.currency, locale)}
                       </td>
                       <td className="py-1.5 pr-3 text-right tabular-nums text-clay-ink" data-amount={minorToPlainDecimal(line.expenseMinor, line.currency)}>
                         {formatMinorExact(line.expenseMinor, line.currency, locale)}
                       </td>
-                      <td className={`py-1.5 text-right tabular-nums ${net >= 0n ? 'text-pine-ink' : 'text-clay-ink'}`} data-amount={minorToPlainDecimal(net, line.currency)}>
+                      <td className={`py-1.5 text-right tabular-nums ${net >= 0n ? 'text-rise' : 'text-clay-ink'}`} data-amount={minorToPlainDecimal(net, line.currency)}>
                         {formatMinorExact(net, line.currency, locale)}
                       </td>
                     </tr>
@@ -380,12 +380,12 @@ function ActivityCard({ detail }: { detail: UserDetail }) {
   const { t, locale } = useI18n()
   const activity = detail.activity ?? []
   return (
-    <section data-testid="user-activity" className="rounded-3xl border border-line bg-card p-5" aria-labelledby="user-activity-title">
+    <section data-testid="user-activity" className="rounded-[20px] bg-card shadow-card p-5" aria-labelledby="user-activity-title">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="user-activity-title" className="font-display text-2xl">
           {t('people.detail.activity')}
         </h2>
-        <Link to="/app/audit" className="text-sm text-pine-ink hover:underline">
+        <Link to="/app/audit" className="text-sm text-accent-ink hover:underline">
           {t('people.detail.openAudit')}
         </Link>
       </div>
@@ -454,7 +454,7 @@ function ConfirmDialog({
       <div className="grid gap-3">
         <p className="text-sm">{body}</p>
         {note ? (
-          <div role="note" className="rounded-2xl border border-brass/50 bg-brass-soft px-3 py-2 text-xs empty:hidden">
+          <div role="note" className="rounded-2xl bg-brass-soft px-3 py-2 text-xs empty:hidden">
             {note}
           </div>
         ) : null}
@@ -529,7 +529,7 @@ function ResetDialog({ person, onClose, onIssued }: { person: VaultUser; onClose
   return (
     <Dialog title={keys ? t('people.keys.reset') : t('people.actions.reset')} onClose={onClose} testId="user-reset-dialog">
       <form className="grid gap-3" onSubmit={submit}>
-        <p role="note" className="rounded-2xl border border-brass/50 bg-brass-soft px-3 py-2 text-sm">
+        <p role="note" className="rounded-2xl bg-brass-soft px-3 py-2 text-sm">
           {keys ? t('people.keys.resetHelp') : t('invites.resetSafesWarn')}
         </p>
         {error ? <Notice>{error}</Notice> : null}
@@ -610,7 +610,7 @@ function DeleteDialog({ person, onClose }: { person: VaultUser; onClose: () => v
           {t('users.removeSafesWarn')}
         </p>
         {keysInfo ? (
-          <div role="note" className="rounded-2xl border border-brass/50 bg-brass-soft px-3 py-2 text-xs empty:hidden">
+          <div role="note" className="rounded-2xl bg-brass-soft px-3 py-2 text-xs empty:hidden">
             <RemovalNote person={person} />
           </div>
         ) : null}

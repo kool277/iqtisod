@@ -30,10 +30,10 @@ function SupportLinks() {
   const { t } = useI18n()
   return (
     <>
-      <Link to="/help" data-testid="help-entry" className="text-pine-ink hover:underline">
+      <Link to="/help" data-testid="help-entry" className="text-accent-ink hover:underline">
         {t('nav.help')}
       </Link>
-      <Link to="/health" data-testid="health-entry" className="text-pine-ink hover:underline">
+      <Link to="/health" data-testid="health-entry" className="text-accent-ink hover:underline">
         {t('nav.health')}
       </Link>
     </>
@@ -66,7 +66,7 @@ export function BootError({ message }: { message: string }) {
         {known ? null : <p className="mt-2 text-sm text-muted">{message}</p>}
         <p className="mt-6 text-xs text-muted">v{APP_VERSION}</p>
         {health ? null : (
-          <button type="button" data-testid="boot-health" className="mt-4 text-sm text-pine-ink hover:underline" onClick={() => setHealth(true)}>
+          <button type="button" data-testid="boot-health" className="mt-4 text-sm text-accent-ink hover:underline" onClick={() => setHealth(true)}>
             {t('nav.health')}
           </button>
         )}
@@ -86,14 +86,14 @@ export function AuthFrame({ children }: { children: ReactNode }) {
   const { t } = useI18n()
   return (
     <div className="grid min-h-screen lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.9fr)]">
-      <section className="hidden flex-col justify-between bg-[#14532d] p-12 text-[#f6f1e7] lg:flex">
+      <section className="hidden flex-col justify-between border-r border-line bg-card p-12 lg:flex">
         <BrandLockup size="lg" />
         <div>
-          <h1 className="max-w-lg font-display text-6xl leading-[0.95]">{t('app.tagline')}</h1>
+          <h1 className="max-w-lg font-display text-6xl leading-[1.05]">{t('app.tagline')}</h1>
         </div>
         <div>
-          <p className="max-w-sm text-sm text-[#f6f1e7]/75">{t('app.localOnly')}</p>
-          <p className="mt-3 text-xs text-[#f6f1e7]/75">v{APP_VERSION}</p>
+          <p className="max-w-sm text-sm text-muted">{t('app.localOnly')}</p>
+          <p className="mt-3 text-xs text-muted">v{APP_VERSION}</p>
         </div>
       </section>
       <section className="flex flex-col">
@@ -178,11 +178,11 @@ export function SetupPage() {
       <h2 className="mt-2 font-display text-4xl">{t('setup.title')}</h2>
       <p className="mt-2 text-sm text-muted">{t('setup.subtitle')}</p>
       {isNewAddress() ? (
-        <div data-testid="move-import-hint" className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brass/50 bg-brass-soft px-4 py-3 text-sm">
+        <div data-testid="move-import-hint" className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-brass-soft px-4 py-3 text-sm">
           <span className="min-w-0">{t('move.importHint')}</span>
           <button
             type="button"
-            className="shrink-0 rounded-xl border border-line bg-card px-3 py-1.5 font-medium hover:border-brass"
+            className="shrink-0 rounded-full bg-card px-3 py-1.5 font-medium hover:bg-fill"
             onClick={() => {
               importRef.current?.scrollIntoView({ block: 'center' })
               importRef.current?.focus()
@@ -354,10 +354,10 @@ export function LoginPage() {
         </Button>
       </form>
       <div className="mt-6 flex flex-wrap gap-x-4 gap-y-2 border-t border-line pt-4 text-sm">
-        <Link to="/register" data-testid="join-link" className="text-pine-ink hover:underline">
+        <Link to="/register" data-testid="join-link" className="text-accent-ink hover:underline">
           {t('register.joinLink')}
         </Link>
-        <Link to="/register?kind=reset" data-testid="reset-link" className="text-pine-ink hover:underline">
+        <Link to="/register?kind=reset" data-testid="reset-link" className="text-accent-ink hover:underline">
           {t('register.resetLink')}
         </Link>
         <SupportLinks />

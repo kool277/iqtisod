@@ -1,13 +1,13 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 
 export const controlClass =
-  'w-full rounded-xl border border-line bg-card px-3 py-2.5 outline-none transition focus:border-pine-ink focus:ring-2 focus:ring-pine-ink/30'
+  'w-full rounded-xl border border-line bg-card px-3 py-2.5 outline-none transition focus:border-accent-ink focus:ring-2 focus:ring-accent-ink/30'
 
 const buttonStyles = {
-  primary: 'bg-pine text-on-pine hover:opacity-90',
-  quiet: 'border border-line bg-card hover:border-brass',
-  danger: 'border border-clay text-clay-ink hover:bg-clay/10',
-  ghost: 'hover:bg-brass-soft',
+  primary: 'bg-accent text-on-accent hover:brightness-110',
+  quiet: 'bg-fill text-ink hover:bg-fill-strong',
+  danger: 'bg-clay/10 text-clay-ink hover:bg-clay/20',
+  ghost: 'hover:bg-fill',
 } as const
 
 export function Button({
@@ -19,7 +19,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-60 ${buttonStyles[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-60 ${buttonStyles[variant]} ${className}`}
       {...props}
     />
   )
@@ -43,5 +43,5 @@ export function Notice({ children }: { children: ReactNode }) {
 }
 
 export function Panel({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <section className={`rounded-3xl border border-line bg-card p-5 shadow-[0_18px_50px_rgba(70,48,12,0.05)] ${className}`}>{children}</section>
+  return <section className={`rounded-[20px] bg-card shadow-card p-5 ${className}`}>{children}</section>
 }

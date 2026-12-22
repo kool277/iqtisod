@@ -77,7 +77,7 @@ test('groups page shows income, expenses and net per group and currency, scoped 
   await expectLine(field, 'USD', '300', '450', '-150')
   await expect(field.locator('[data-currency="EUR"]')).toHaveCount(0)
   await expect(field.getByTestId('summary-net')).toHaveClass(/text-clay-ink/)
-  await expect(home.locator('[data-testid="summary-net"][data-currency="USD"]')).toHaveClass(/text-pine-ink/)
+  await expect(home.locator('[data-testid="summary-net"][data-currency="USD"]')).toHaveClass(/text-rise/)
 
   const rowNames = () => page.getByTestId('group-row').evaluateAll((rows) => rows.map((row) => row.getAttribute('data-group')))
   await page.getByTestId('sort-groups-net').click()

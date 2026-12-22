@@ -41,7 +41,7 @@ function TrashContents() {
   const guarded = (action: () => void) => (keyring && hasRecentAuth(keyring) ? action() : setReauth(() => action))
   const safes = useMemo(() => data?.safes ?? [], [data])
   const items = useMemo(() => data?.items ?? [], [data])
-  const iconButton = 'inline-flex h-8 items-center gap-1 rounded-lg border px-2 text-xs'
+  const iconButton = 'inline-flex h-8 items-center gap-1 rounded-full px-2.5 text-xs font-medium'
 
   const safeColumns = useMemo<Column<TrashedSafe>[]>(() => {
     const name = (safe: TrashedSafe) => safe.meta?.name ?? t('safes.unreadable')
@@ -83,7 +83,7 @@ function TrashContents() {
           const Icon = KIND_ICONS[item.kind]
           return (
             <span className="flex min-w-0 items-center gap-2.5">
-              <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-paper text-muted" aria-hidden="true">
+              <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-inset text-muted" aria-hidden="true">
                 <Icon size={14} />
               </span>
               <span className="min-w-0 break-words font-medium">{item.title}</span>
@@ -142,14 +142,14 @@ function TrashContents() {
               <>
                 <button
                   type="button"
-                  className={`${iconButton} border-line hover:border-brass`}
+                  className={`${iconButton} bg-fill hover:bg-fill-strong`}
                   data-testid="trash-safe-restore"
                   onClick={() => void act(() => withKeyring((vault, current) => restoreSafe(vault, current, safe.id), { dirty: true }))}
                 >
                   <RotateCcw size={13} aria-hidden="true" />
                   {t('safes.restore')}
                 </button>
-                <button type="button" className={`${iconButton} border-clay text-clay-ink hover:bg-clay/10`} data-testid="trash-safe-purge" onClick={() => setPurging(safe)}>
+                <button type="button" className={`${iconButton} bg-clay/10 text-clay-ink hover:bg-clay/20`} data-testid="trash-safe-purge" onClick={() => setPurging(safe)}>
                   <Trash2 size={13} aria-hidden="true" />
                   {t('safes.deleteForever')}
                 </button>
@@ -173,7 +173,7 @@ function TrashContents() {
               <>
                 <button
                   type="button"
-                  className={`${iconButton} border-line hover:border-brass`}
+                  className={`${iconButton} bg-fill hover:bg-fill-strong`}
                   data-testid="trash-item-restore"
                   onClick={() => void act(() => withKeyring((vault, current) => restoreItems(vault, current, [item.id]), { dirty: true }))}
                 >
@@ -182,7 +182,7 @@ function TrashContents() {
                 </button>
                 <button
                   type="button"
-                  className={`${iconButton} border-clay text-clay-ink hover:bg-clay/10`}
+                  className={`${iconButton} bg-clay/10 text-clay-ink hover:bg-clay/20`}
                   data-testid="trash-item-purge"
                   onClick={() => guarded(() => void act(() => withKeyring((vault, current) => purgeItems(vault, current, [item.id]), { dirty: true })))}
                 >

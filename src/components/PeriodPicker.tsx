@@ -10,14 +10,14 @@ export function PeriodPicker() {
 
   return (
     <div className="flex flex-wrap items-end gap-2">
-      <div className="flex flex-wrap gap-1" role="group" aria-label={t('filter.custom')}>
+      <div className="flex flex-wrap gap-0.5 rounded-xl bg-fill p-0.5" role="group" aria-label={t('filter.custom')}>
         {PRESETS.map((item) => (
           <button
             key={item}
             type="button"
             data-testid={`period-${item}`}
             aria-pressed={preset === item}
-            className={`rounded-full px-3 py-1.5 text-sm ${preset === item ? 'bg-pine text-on-pine' : 'bg-card text-muted border border-line'}`}
+            className={`rounded-[10px] px-3 py-1.5 text-sm ${preset === item ? 'bg-segment font-medium text-ink shadow-segment' : 'text-ink/80 hover:text-ink'}`}
             onClick={() => setPreset(item)}
           >
             {t(`filter.${item === 'lastMonth' ? 'lastMonth' : item}`)}

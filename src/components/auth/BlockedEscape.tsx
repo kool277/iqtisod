@@ -50,7 +50,7 @@ function BlockedEscapeBody() {
         </Button>
       </div>
       {done ? (
-        <p role="status" data-testid="blocked-downloaded" className="font-medium text-pine-ink">
+        <p role="status" data-testid="blocked-downloaded" className="font-medium text-rise">
           {t('keys.blocked.downloaded')}
         </p>
       ) : null}

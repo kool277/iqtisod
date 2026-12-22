@@ -67,8 +67,8 @@ export function ExportMenu({ tableId, table, title, snapshot }: { tableId: strin
           <fieldset className="grid grid-cols-2 gap-1.5" disabled={busy}>
             <legend className="sr-only">{t('table.exportFormat')}</legend>
             {FORMATS.map((item) => (
-              <label key={item} className={`flex cursor-pointer items-center gap-2 rounded-xl border px-2.5 py-1.5 ${format === item ? 'border-pine-ink bg-pine/5' : 'border-line'}`}>
-                <input type="radio" name={`${tableId}-export-format`} className="accent-[var(--app-pine)]" checked={format === item} data-testid={`${tableId}-export-${item}`} onChange={() => setFormat(item)} />
+              <label key={item} className={`flex cursor-pointer items-center gap-2 rounded-xl border px-2.5 py-1.5 ${format === item ? 'border-accent-ink bg-accent/5' : 'border-line'}`}>
+                <input type="radio" name={`${tableId}-export-format`} checked={format === item} data-testid={`${tableId}-export-${item}`} onChange={() => setFormat(item)} />
                 {t(`table.formats.${item}`)}
               </label>
             ))}
@@ -81,13 +81,13 @@ export function ExportMenu({ tableId, table, title, snapshot }: { tableId: strin
             type="button"
             data-testid={`${tableId}-export-start`}
             disabled={busy || !confirmed}
-            className="inline-flex h-9 items-center justify-center gap-2 rounded-xl bg-pine px-3 text-sm font-medium text-on-pine hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex h-9 items-center justify-center gap-2 rounded-xl bg-accent px-3 text-sm font-medium text-on-accent hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
             onClick={() => void start()}
           >
             <Download size={15} aria-hidden="true" />
             {busy ? t('table.exportWorking') : t('table.exportStart')}
           </button>
-          <p role="status" aria-live="polite" data-testid={`${tableId}-export-status`} className={`min-h-5 text-xs ${status?.ok === false ? 'text-clay-ink' : 'text-pine-ink'}`}>
+          <p role="status" aria-live="polite" data-testid={`${tableId}-export-status`} className={`min-h-5 text-xs ${status?.ok === false ? 'text-clay-ink' : 'text-rise'}`}>
             {status?.text ?? ''}
           </p>
         </div>

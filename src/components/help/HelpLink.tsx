@@ -14,7 +14,7 @@ export function HelpLink({ section, signedIn = true, className = '', testId = 'h
       data-section={section}
       aria-label={t('nav.helpPage')}
       title={t('nav.helpPage')}
-      className={`inline-grid size-7 shrink-0 place-items-center rounded-full border border-line bg-card text-muted hover:text-ink ${className}`}
+      className={`inline-grid size-7 shrink-0 place-items-center rounded-full bg-fill text-muted hover:text-ink ${className}`}
     >
       <CircleHelp size={16} aria-hidden="true" />
     </Link>

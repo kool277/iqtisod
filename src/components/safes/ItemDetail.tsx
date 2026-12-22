@@ -53,7 +53,7 @@ function CopyButton({ value, guard, testId }: { value: string; guard?: (action: 
         type="button"
         data-testid={testId}
         title={t('safes.copy')}
-        className="inline-flex h-8 items-center gap-1 rounded-lg border border-line px-2 text-xs hover:border-brass"
+        className="inline-flex h-8 items-center gap-1 rounded-full bg-fill px-2.5 text-xs font-medium hover:bg-fill-strong"
         onClick={() => (guard ? guard(copy) : copy())}
       >
         <Copy size={13} aria-hidden="true" />
@@ -111,7 +111,7 @@ function RevealField({
           <button
             type="button"
             data-testid={`${testId}-reveal`}
-            className="inline-flex h-8 items-center gap-1 rounded-lg border border-line px-2 text-xs hover:border-brass"
+            className="inline-flex h-8 items-center gap-1 rounded-full bg-fill px-2.5 text-xs font-medium hover:bg-fill-strong"
             onClick={() => (revealed ? setHideAt(null) : guard(() => setHideAt(Date.now() + seconds * 1000)))}
           >
             {revealed ? <EyeOff size={13} aria-hidden="true" /> : <Eye size={13} aria-hidden="true" />}
@@ -160,9 +160,9 @@ export function ItemDetail({
   const today = todayIso()
   const Icon = KIND_ICONS[item.kind]
   return (
-    <section className="min-w-0 rounded-3xl border border-line bg-card p-5" data-testid="item-detail" data-kind={item.kind}>
+    <section className="min-w-0 rounded-[20px] bg-card shadow-card p-5" data-testid="item-detail" data-kind={item.kind}>
       <div className="mb-4 flex items-start gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-paper text-muted" aria-hidden="true">
+        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-inset text-muted" aria-hidden="true">
           <Icon size={18} />
         </span>
         <div className="min-w-0 flex-1">
@@ -173,7 +173,7 @@ export function ItemDetail({
           type="button"
           title={t('common.close')}
           aria-label={t('common.close')}
-          className="grid size-8 shrink-0 place-items-center rounded-full text-muted hover:bg-brass-soft hover:text-ink"
+          className="grid size-8 shrink-0 place-items-center rounded-full text-muted hover:bg-fill hover:text-ink"
           onClick={onClose}
         >
           <X size={16} aria-hidden="true" />
@@ -229,7 +229,7 @@ export function ItemDetail({
             </div>
             {item.url && safeUrl(item.url) ? (
               <Plain label={t('safes.sub.url')}>
-                <a href={safeUrl(item.url)!} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="inline-flex max-w-full items-center gap-1 text-pine-ink hover:underline">
+                <a href={safeUrl(item.url)!} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="inline-flex max-w-full items-center gap-1 text-accent-ink hover:underline">
                   <span className="truncate">{item.url}</span>
                   <ExternalLink size={12} className="shrink-0" aria-hidden="true" />
                 </a>
@@ -251,7 +251,7 @@ export function ItemDetail({
         {item.kind === 'NOTE' ? (
           <div className="space-y-2">
             <dt className="sr-only">{t('safes.note.body')}</dt>
-            <dd className="whitespace-pre-wrap break-words rounded-2xl bg-paper p-4 text-sm" data-testid="note-body-value">
+            <dd className="whitespace-pre-wrap break-words rounded-2xl bg-inset p-4 text-sm" data-testid="note-body-value">
               {item.body}
             </dd>
             <CopyButton value={item.body} testId="note-copy" />

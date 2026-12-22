@@ -23,8 +23,8 @@ const STATUS_STYLES: Record<HealthStatus, string> = {
 }
 
 const OVERALL_STYLES = {
-  pass: 'border-pine/40 bg-pine/10',
-  warn: 'border-brass/50 bg-brass-soft',
+  pass: 'border-transparent bg-rise/10',
+  warn: 'border-transparent bg-brass-soft',
   fail: 'border-clay/50 bg-clay/10 text-clay-ink',
 } as const
 
@@ -203,7 +203,7 @@ function HealthView({ mode }: { mode: Mode }) {
             const items = results.filter((item) => item.group === group)
             if (items.length === 0) return null
             return (
-              <section key={group} data-testid="health-group" data-group={group} aria-labelledby={`health-group-${group}`} className="rounded-3xl border border-line bg-card p-4 sm:p-5">
+              <section key={group} data-testid="health-group" data-group={group} aria-labelledby={`health-group-${group}`} className="rounded-[20px] bg-card shadow-card p-4 sm:p-5">
                 <h2 id={`health-group-${group}`} className="font-display text-2xl">
                   {t(`health.groups.${group}`)}
                 </h2>
@@ -220,10 +220,10 @@ function HealthView({ mode }: { mode: Mode }) {
       {results && !signedIn ? <p className="text-sm text-muted">{t('health.signedOutVault')}</p> : null}
 
       {results ? (
-        <details className="rounded-3xl border border-line bg-card p-4 sm:p-5">
+        <details className="rounded-[20px] bg-card shadow-card p-4 sm:p-5">
           <summary className="cursor-pointer font-medium">{t('health.reportText')}</summary>
           <p className="mt-2 text-sm text-muted">{t('health.reportNote')}</p>
-          <pre data-testid="health-report" className="mt-3 max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-xl bg-paper p-3 text-xs">
+          <pre data-testid="health-report" className="mt-3 max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-xl bg-inset p-3 text-xs">
             {report}
           </pre>
         </details>
@@ -237,7 +237,7 @@ function HealthView({ mode }: { mode: Mode }) {
 
       {mode === 'standalone' ? (
         <p>
-          <Link to="/" className="text-sm text-pine-ink hover:underline">
+          <Link to="/" className="text-sm text-accent-ink hover:underline">
             {t('health.backToSignIn')}
           </Link>
         </p>
@@ -277,14 +277,14 @@ function CheckRow({ item, title, signedIn, onAction }: { item: HealthResult; tit
           </dl>
         ) : null}
         {needsFix ? (
-          <p className="mt-2 rounded-xl bg-paper px-3 py-2 text-sm">
+          <p className="mt-2 rounded-xl bg-inset px-3 py-2 text-sm">
             <strong className="font-medium">{t('health.howToFix')}:</strong> {t(`health.checks.${item.id}.fix` as MessageKey)}
           </p>
         ) : null}
         {item.action && (route ? signedIn : true) ? (
           <div className="mt-2">
             {route ? (
-              <Link to={route} data-testid="health-action" data-action={item.action} className="inline-flex rounded-xl border border-line bg-card px-3 py-1.5 text-sm font-medium hover:border-brass">
+              <Link to={route} data-testid="health-action" data-action={item.action} className="inline-flex rounded-full bg-card px-3 py-1.5 text-sm font-medium hover:bg-fill">
                 {t(`health.actions.${item.action}`)}
               </Link>
             ) : (

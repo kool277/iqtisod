@@ -187,7 +187,7 @@ function ExportForm() {
   }
 
   return (
-    <form data-testid="export-panel" className="grid gap-5 rounded-3xl border border-line bg-card p-5" onSubmit={(event) => void onSubmit(event)}>
+    <form data-testid="export-panel" className="grid gap-5 rounded-[20px] bg-card shadow-card p-5" onSubmit={(event) => void onSubmit(event)}>
       <div>
         <h2 className="font-display text-2xl">{t('export.title')}</h2>
         <p className="mt-2 text-sm text-muted">{t('export.intro')}</p>
@@ -321,7 +321,7 @@ function ExportForm() {
                     {[1, 2, 3].map((bar) => (
                       <span
                         key={bar}
-                        className={`h-1.5 w-6 rounded-full ${bar <= STRENGTH_BARS[strength] ? (strength === 'weak' ? 'bg-clay' : strength === 'fair' ? 'bg-brass' : 'bg-pine') : 'bg-line'}`}
+                        className={`h-1.5 w-6 rounded-full ${bar <= STRENGTH_BARS[strength] ? (strength === 'weak' ? 'bg-clay' : strength === 'fair' ? 'bg-brass' : 'bg-rise') : 'bg-line'}`}
                       />
                     ))}
                   </span>
@@ -340,7 +340,7 @@ function ExportForm() {
       </fieldset>
 
       {error ? <Notice>{error}</Notice> : null}
-      <p data-testid="export-progress" aria-live="polite" className="min-h-5 text-sm text-pine-ink">
+      <p data-testid="export-progress" aria-live="polite" className="min-h-5 text-sm text-accent-ink">
         {progress ? progressText(progress, t) : (notice ?? '')}
       </p>
       <div className="flex flex-wrap gap-2">

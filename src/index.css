@@ -4,61 +4,97 @@
 
 :root {
   color-scheme: light;
-  --app-paper: #f3eee4;
-  --app-card: #fffaf3;
-  --app-ink: #1d1a15;
-  --app-muted: #6f675c;
-  --app-line: #e4d9c8;
-  --app-pine: #166534;
-  --app-pine-ink: #166534;
-  --app-on-pine: #f0fdf4;
-  --app-clay: #991b1b;
-  --app-clay-ink: #991b1b;
-  --app-rise: #166534;
-  --app-fall: #991b1b;
-  --app-brass: #8d5b2a;
-  --app-brass-soft: #f4e7d4;
-  --app-font-sans: "Avenir Next", "Segoe UI", "Helvetica Neue", sans-serif;
-  --app-font-display: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  --app-paper: #f5f5f7;
+  --app-card: #ffffff;
+  --app-elevated: #ffffff;
+  --app-sidebar: #ececf0;
+  --app-inset: #f5f5f7;
+  --app-segment: #ffffff;
+  --app-fill: #e8e8ed;
+  --app-fill-strong: #dcdce1;
+  --app-ink: #1d1d1f;
+  --app-muted: #66666b;
+  --app-line: #d9d9de;
+  --app-accent: #0071e3;
+  --app-accent-ink: #0066cc;
+  --app-on-accent: #ffffff;
+  --app-clay: #d70015;
+  --app-clay-ink: #c00013;
+  --app-rise: #1b6e31;
+  --app-fall: #c00013;
+  --app-brass: #9a4a00;
+  --app-brass-soft: #fff1dc;
+  --app-shadow-card: 0 0 0 0.5px rgb(0 0 0 / 0.05), 0 1px 3px rgb(0 0 0 / 0.05);
+  --app-shadow-segment: 0 0 0 0.5px rgb(0 0 0 / 0.04), 0 2px 6px rgb(0 0 0 / 0.12);
+  --app-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --app-font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --app-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --app-font-brand: "Geeza Pro", "Noto Naskh Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, "DejaVu Sans", Arial, sans-serif;
 }
 
 .dark {
   color-scheme: dark;
-  --app-paper: #121613;
-  --app-card: #1c231e;
-  --app-ink: #f3efe6;
-  --app-muted: #b7ad9f;
-  --app-line: #313a33;
-  --app-pine: #166534;
-  --app-pine-ink: #16a34a;
-  --app-on-pine: #f0fdf4;
-  --app-clay: #991b1b;
-  --app-clay-ink: #f87171;
-  /* pine-ink #16a34a falls under 4.5:1 on its own 12% tint over the dark card */
-  --app-rise: #22c55e;
-  --app-fall: #f87171;
-  --app-brass: #e2b56a;
-  --app-brass-soft: #3a3224;
+  --app-paper: #000000;
+  --app-card: #1c1c1e;
+  --app-elevated: #242426;
+  --app-sidebar: #141416;
+  --app-inset: #2a2a2c;
+  --app-segment: #636366;
+  --app-fill: #323234;
+  --app-fill-strong: #414144;
+  --app-ink: #f5f5f7;
+  --app-muted: #a1a1a6;
+  --app-line: #38383a;
+  --app-accent: #0071e3;
+  --app-accent-ink: #4da3ff;
+  --app-on-accent: #ffffff;
+  --app-clay: #d70015;
+  --app-clay-ink: #ff7a73;
+  --app-rise: #30d158;
+  --app-fall: #ff7a73;
+  --app-brass: #ffb340;
+  --app-brass-soft: #3a2a10;
+  --app-shadow-card: 0 0 0 0.5px rgb(255 255 255 / 0.06);
+  --app-shadow-segment: 0 2px 6px rgb(0 0 0 / 0.3);
 }
 
 @theme inline {
   --color-paper: var(--app-paper);
   --color-card: var(--app-card);
+  --color-elevated: var(--app-elevated);
+  --color-sidebar: var(--app-sidebar);
+  --color-inset: var(--app-inset);
+  --color-segment: var(--app-segment);
+  --color-fill: var(--app-fill);
+  --color-fill-strong: var(--app-fill-strong);
   --color-ink: var(--app-ink);
   --color-muted: var(--app-muted);
   --color-line: var(--app-line);
-  --color-pine: var(--app-pine);
-  --color-pine-ink: var(--app-pine-ink);
-  --color-on-pine: var(--app-on-pine);
+  --color-accent: var(--app-accent);
+  --color-accent-ink: var(--app-accent-ink);
+  --color-on-accent: var(--app-on-accent);
   --color-clay: var(--app-clay);
   --color-clay-ink: var(--app-clay-ink);
   --color-rise: var(--app-rise);
   --color-fall: var(--app-fall);
   --color-brass: var(--app-brass);
   --color-brass-soft: var(--app-brass-soft);
+  --color-sys-blue: #007aff;
+  --color-sys-green: #34c759;
+  --color-sys-indigo: #5856d6;
+  --color-sys-teal: #30b0c7;
+  --color-sys-orange: #ff9500;
+  --color-sys-brown: #a2845e;
+  --color-sys-purple: #af52de;
+  --color-sys-gray: #8e8e93;
+  --color-sys-cyan: #32ade6;
+  --color-sys-pink: #ff2d55;
+  --color-sys-red: #ff3b30;
+  --shadow-card: var(--app-shadow-card);
+  --shadow-segment: var(--app-shadow-segment);
   --font-sans: var(--app-font-sans);
   --font-display: var(--app-font-display);
+  --font-mono: var(--app-font-mono);
   --font-brand: var(--app-font-brand);
 }
 
@@ -70,25 +106,58 @@ body,
 
 body {
   margin: 0;
-  background:
-    radial-gradient(1100px 480px at 8% -10%, color-mix(in srgb, var(--app-brass) 22%, transparent), transparent 55%),
-    radial-gradient(800px 420px at 100% 0%, color-mix(in srgb, var(--app-pine) 18%, transparent), transparent 50%),
-    var(--app-paper);
+  background: var(--app-paper);
   color: var(--app-ink);
   font-family: var(--app-font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
-* {
-  box-sizing: border-box;
+/* In a layer, so a weight or tracking utility on the same element still wins. */
+@layer components {
+  .font-display {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+}
+
+:where(a, button, summary):focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--app-accent) 55%, transparent);
+  outline-offset: 2px;
+}
+
+input {
+  accent-color: var(--app-accent);
+}
+
+/* Outside the layers, so the room for the arrows wins over a padding utility on the same control. */
+select {
+  appearance: none;
+  padding-right: 1.75rem;
+  background-image: url("./assets/chevrons.svg");
+  background-position: right 0.6rem center;
+  background-repeat: no-repeat;
+  background-size: 0.5rem 0.8rem;
+}
+
+::file-selector-button {
+  margin-right: 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  background: var(--app-fill);
+  color: var(--app-ink);
+  font-weight: 500;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--app-pine) 35%, transparent);
+  background: color-mix(in srgb, var(--app-accent) 30%, transparent);
 }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
+/* Safari on iPhone zooms the page into a focused control whose text is under 16px. */
+@media (pointer: coarse) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }

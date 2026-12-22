@@ -6,8 +6,8 @@ import type { EditSpec } from './columns'
 import { fill } from './model'
 
 const fieldClass =
-  'h-8 w-full min-w-24 rounded-lg border border-pine-ink bg-card px-2 text-sm outline-none ring-2 ring-pine-ink/25'
-const miniButton = 'grid size-7 shrink-0 place-items-center rounded-lg border border-line bg-card hover:border-brass disabled:opacity-50'
+  'h-8 w-full min-w-24 rounded-lg border border-accent-ink bg-card px-2 text-sm outline-none ring-2 ring-accent-ink/25'
+const miniButton = 'grid size-7 shrink-0 place-items-center rounded-lg border border-line bg-card hover:bg-fill disabled:opacity-50'
 
 export function EditableCell<T>({
   row,
@@ -38,7 +38,7 @@ export function EditableCell<T>({
           data-testid={`edit-${testId}`}
           aria-label={fill(t('table.editCell'), { column: header })}
           title={t('table.editHint')}
-          className="grid size-6 shrink-0 place-items-center rounded-md text-muted opacity-25 transition hover:bg-brass-soft hover:text-ink focus-visible:opacity-100 group-hover/row:opacity-70 group-hover/edit:opacity-100 @max-3xl:opacity-70"
+          className="grid size-6 shrink-0 place-items-center rounded-md text-muted opacity-25 transition hover:bg-fill hover:text-ink focus-visible:opacity-100 group-hover/row:opacity-70 group-hover/edit:opacity-100 @max-3xl:opacity-70"
           onClick={onStart}
         >
           <Pencil size={13} aria-hidden="true" />
@@ -121,7 +121,7 @@ function Editor<T>({ row, spec, header, testId, onStop }: { row: T; spec: EditSp
             onChange={(event) => setValue(event.target.value)}
           />
         )}
-        <button type="submit" className={`${miniButton} text-pine-ink`} disabled={pending} aria-label={t('table.save')} data-testid={`save-${testId}`}>
+        <button type="submit" className={`${miniButton} text-accent-ink`} disabled={pending} aria-label={t('table.save')} data-testid={`save-${testId}`}>
           <Check size={14} aria-hidden="true" />
         </button>
         <button type="button" className={miniButton} disabled={pending} aria-label={t('table.cancel')} onClick={onStop} onKeyDown={onKeyDown}>

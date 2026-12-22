@@ -153,7 +153,7 @@ function SafeContents() {
     return (
       <Panel className="max-w-md space-y-3">
         <p className="text-sm">{t('safeErrors.SAFE_NOT_FOUND')}</p>
-        <Link to="/app/safes" className="text-sm text-pine-ink hover:underline">
+        <Link to="/app/safes" className="text-sm text-accent-ink hover:underline">
           {t('safes.back')}
         </Link>
       </Panel>
@@ -206,9 +206,9 @@ function SafeContents() {
             </h2>
             {meta.description ? <p className="break-words text-sm text-muted">{meta.description}</p> : null}
             <p className="mt-1 flex flex-wrap gap-1.5 text-xs text-muted">
-              {safe.isDefault ? <span className="rounded-full bg-pine/10 px-2 py-0.5 text-pine-ink">{t('safes.isDefault')}</span> : null}
-              {meta.requirePassword ? <span className="rounded-full bg-paper px-2 py-0.5">{t('safes.requirePasswordShort')}</span> : null}
-              {meta.archived ? <span className="rounded-full bg-paper px-2 py-0.5">{t('safes.archived')}</span> : null}
+              {safe.isDefault ? <span className="rounded-full bg-accent/10 px-2 py-0.5 text-accent-ink">{t('safes.isDefault')}</span> : null}
+              {meta.requirePassword ? <span className="rounded-full bg-inset px-2 py-0.5">{t('safes.requirePasswordShort')}</span> : null}
+              {meta.archived ? <span className="rounded-full bg-inset px-2 py-0.5">{t('safes.archived')}</span> : null}
             </p>
           </div>
         </div>
@@ -311,14 +311,14 @@ function SafeContents() {
                   empty={t('safes.noResults')}
                   toolbar={
                     <>
-                      <div className="flex flex-wrap gap-1.5" role="group" aria-label={t('common.type')}>
+                      <div className="flex flex-wrap gap-0.5 rounded-xl bg-fill p-0.5" role="group" aria-label={t('common.type')}>
                         {filters.map((entry) => (
                           <button
                             key={entry.id}
                             type="button"
                             aria-pressed={filter === entry.id}
                             data-testid={`filter-${entry.id.toLowerCase()}`}
-                            className={`rounded-full border px-3 py-1.5 text-sm ${filter === entry.id ? 'border-pine-ink bg-pine text-on-pine' : 'border-line bg-card text-muted hover:text-ink'}`}
+                            className={`rounded-[10px] px-3 py-1.5 text-sm ${filter === entry.id ? 'bg-segment font-medium text-ink shadow-segment' : 'text-ink/80 hover:text-ink'}`}
                             onClick={() => setFilter(entry.id)}
                           >
                             {entry.label}
@@ -454,9 +454,9 @@ function useItemColumns(today: string, open: (id: string) => void): Column<Secur
               data-testid="safe-item"
               data-kind={item.kind}
               onClick={() => open(item.id)}
-              className="flex min-w-0 items-center gap-2.5 rounded-lg text-left hover:text-pine-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pine-ink/40"
+              className="flex min-w-0 items-center gap-2.5 rounded-lg text-left hover:text-accent-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink/40"
             >
-              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-paper text-muted" aria-hidden="true">
+              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-inset text-muted" aria-hidden="true">
                 <Icon size={15} />
               </span>
               <span className="min-w-0 break-words font-medium">{item.title}</span>

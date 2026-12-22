@@ -30,7 +30,7 @@ export function SafesNav() {
   const { t } = useI18n()
   const { keyring, lock } = useSafes()
   if (!keyring) return null
-  const linkClass = 'inline-flex items-center gap-1.5 rounded-xl border border-line bg-card px-3 py-2 text-sm hover:border-brass'
+  const linkClass = 'inline-flex items-center gap-1.5 rounded-full bg-fill px-4 py-2.5 text-sm font-medium hover:bg-fill-strong'
   return (
     <>
       <Link to="/app/safes/trash" className={linkClass} data-testid="safes-trash-link">
@@ -97,7 +97,7 @@ function SafesOverview() {
         <Warning testId="no-recovery-banner">
           <span className="flex flex-wrap items-center justify-between gap-2">
             <span className="min-w-0">{t('safes.noRecoveryWarn')}</span>
-            <Link to="/app/account" className="shrink-0 rounded-xl border border-line bg-card px-3 py-1.5 font-medium hover:border-brass">
+            <Link to="/app/account" className="shrink-0 rounded-full bg-card px-3 py-1.5 font-medium hover:bg-fill">
               {t('safes.noRecoveryAction')}
             </Link>
           </span>
@@ -151,7 +151,7 @@ function SafesOverview() {
                 {summary.totals.length > 0 ? (
                   <dl className="grid gap-2 sm:grid-cols-2">
                     {summary.totals.map((total) => (
-                      <div key={total.currency} className="min-w-0 rounded-2xl bg-paper px-3 py-2" data-testid="subscription-total">
+                      <div key={total.currency} className="min-w-0 rounded-2xl bg-inset px-3 py-2" data-testid="subscription-total">
                         <dt className="text-xs text-muted">
                           {total.currency} · {t('safes.sub.monthlyTotal')}
                         </dt>
@@ -250,7 +250,7 @@ function SafeCard({ safe }: { safe: SafeSummary }) {
     <Link
       to={`/app/safes/${safe.id}`}
       data-testid="safe-card"
-      className={`flex min-w-0 flex-col gap-3 rounded-3xl border border-line bg-card p-5 transition hover:border-brass ${meta.archived ? 'opacity-70' : ''}`}
+      className={`flex min-w-0 flex-col gap-3 rounded-[20px] bg-card shadow-card p-5 transition hover:bg-fill ${meta.archived ? 'opacity-70' : ''}`}
     >
       <span className="flex min-w-0 items-start gap-3">
         <SafeGlyph icon={meta.icon} color={meta.color} />
@@ -266,9 +266,9 @@ function SafeCard({ safe }: { safe: SafeSummary }) {
         <span className="tabular-nums">
           {safe.itemCount} {t('safes.items').toLocaleLowerCase()}
         </span>
-        {safe.isDefault ? <span className="rounded-full bg-pine/10 px-2 py-0.5 text-pine-ink">{t('safes.isDefault')}</span> : null}
+        {safe.isDefault ? <span className="rounded-full bg-accent/10 px-2 py-0.5 text-accent-ink">{t('safes.isDefault')}</span> : null}
         {meta.archived ? (
-          <span className="inline-flex items-center gap-1 rounded-full bg-paper px-2 py-0.5">
+          <span className="inline-flex items-center gap-1 rounded-full bg-inset px-2 py-0.5">
             <Archive size={11} aria-hidden="true" />
             {t('safes.archived')}
           </span>

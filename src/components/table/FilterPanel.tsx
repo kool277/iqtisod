@@ -5,7 +5,7 @@ import { fill, isFilterActive, type FilterOption, type FilterValue } from './mod
 import { Popover } from './Popover'
 
 const inputClass =
-  'h-9 w-full min-w-0 rounded-xl border border-line bg-card px-2.5 text-sm outline-none transition focus:border-pine-ink focus:ring-2 focus:ring-pine-ink/30'
+  'h-9 w-full min-w-0 rounded-xl border border-line bg-card px-2.5 text-sm outline-none transition focus:border-accent-ink focus:ring-2 focus:ring-accent-ink/30'
 
 type Props<T> = {
   tableId: string
@@ -25,7 +25,7 @@ export function FilterPanel<T>({ tableId, columns, filters, options, onChange, o
   const filterable = columns.filter((column) => column.filter)
   if (filterable.length === 0) return null
   return (
-    <div role="group" aria-label={t('table.filters')} data-testid={`${tableId}-filters`} className="grid gap-3 rounded-2xl border border-line bg-paper/60 p-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    <div role="group" aria-label={t('table.filters')} data-testid={`${tableId}-filters`} className="grid gap-3 rounded-2xl bg-card p-4 shadow-card sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {filterable.map((column) => {
         const spec = column.filter!
         const value = filters[column.id]
@@ -111,7 +111,7 @@ export function FilterPanel<T>({ tableId, columns, filters, options, onChange, o
       })}
       {active > 0 ? (
         <div className="flex items-end sm:col-span-full">
-          <button type="button" data-testid={`${tableId}-clear-filters`} className="text-sm text-pine-ink hover:underline" onClick={onClear}>
+          <button type="button" data-testid={`${tableId}-clear-filters`} className="text-sm text-accent-ink hover:underline" onClick={onClear}>
             {t('table.clearFilters')}
           </button>
         </div>
@@ -155,10 +155,10 @@ function SelectFilter({
         <div className="grid gap-1">
           {options.length === 0 ? <p className="text-muted">{t('table.noRows')}</p> : null}
           {options.map((option) => (
-            <label key={option.value} className="flex min-w-0 cursor-pointer items-center gap-2 rounded-lg px-1.5 py-1 hover:bg-brass-soft">
+            <label key={option.value} className="flex min-w-0 cursor-pointer items-center gap-2 rounded-lg px-1.5 py-1 hover:bg-fill">
               <input
                 type="checkbox"
-                className="size-4 shrink-0 accent-[var(--app-pine)]"
+                className="size-4 shrink-0"
                 checked={chosen.has(option.value)}
                 data-testid={`${testId}-option`}
                 data-value={secure ? undefined : option.value}
@@ -168,7 +168,7 @@ function SelectFilter({
             </label>
           ))}
           {selected.length > 0 ? (
-            <button type="button" className="mt-1 justify-self-start text-sm text-pine-ink hover:underline" onClick={() => onChange([])}>
+            <button type="button" className="mt-1 justify-self-start text-sm text-accent-ink hover:underline" onClick={() => onChange([])}>
               {t('table.clearFilter')}
             </button>
           ) : null}

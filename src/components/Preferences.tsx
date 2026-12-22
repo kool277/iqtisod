@@ -30,7 +30,7 @@ export function Preferences({ compact = false }: { compact?: boolean }) {
       <select
         id="language-select"
         data-testid="language-select"
-        className={`rounded-full border border-line bg-card ${compact ? 'h-7 px-2 py-0 text-xs' : 'px-3 py-1.5 text-sm'}`}
+        className={`rounded-full bg-fill ${compact ? 'h-7 px-2 py-0 text-xs' : 'px-3 py-1.5 text-sm'}`}
         value={locale}
         onChange={(event) => setLocale(event.target.value as Locale)}
       >
@@ -41,7 +41,7 @@ export function Preferences({ compact = false }: { compact?: boolean }) {
         ))}
       </select>
       <div
-        className={`flex rounded-full border border-line bg-card ${compact ? 'h-7 items-center p-0.5' : 'p-1'}`}
+        className={`flex rounded-full bg-fill ${compact ? 'h-7 items-center p-0.5' : 'p-1'}`}
         role="group"
         aria-label={t('theme.label')}
       >
@@ -56,7 +56,7 @@ export function Preferences({ compact = false }: { compact?: boolean }) {
               aria-pressed={setting === item}
               aria-label={compact ? label : undefined}
               title={compact ? label : undefined}
-              className={`rounded-full ${compact ? 'grid size-6 place-items-center' : 'px-3 py-1 text-sm'} ${setting === item ? 'bg-brass-soft text-ink' : 'text-muted'}`}
+              className={`rounded-full ${compact ? 'grid size-6 place-items-center' : 'px-3 py-1 text-sm'} ${setting === item ? 'bg-segment text-ink shadow-segment' : 'text-muted'}`}
               onClick={() => setSetting(item)}
             >
               {compact ? <Icon size={14} aria-hidden="true" /> : label}
