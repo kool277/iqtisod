@@ -1,0 +1,1 @@
+import{a as e,o as t,r as n}from"./identity-B69Fecmj.js";import{St as r,xt as i}from"./vault-core-dL3-XWqN.js";async function a(a,o,s){let c=a.keys,l=c?.identities[c.memberId];if(!c||!l)throw new r;let u;try{u=await n(l,c.vaultId,o)}catch(e){throw e instanceof i?e:new r}try{return await e(u.seed,s)}finally{t(u)}}export{a as identityKey};
