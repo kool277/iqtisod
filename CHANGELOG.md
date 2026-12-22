@@ -6,7 +6,9 @@ Data formats are versioned separately from the app. Each release lists the forma
 
 ## [Unreleased]
 
-Formats are unchanged from 2.1.0.
+## [2.2.0] - 2026-12-22
+
+Reads backup and record versions 1–3 and schema versions 1–5, and writes the same formats as 2.1.0. Nothing about stored data changes, so 2.1.0 opens what 2.2.0 saves.
 
 ### Changed
 
@@ -513,7 +515,8 @@ Writes backup, record, and schema version 1.
 - Audit log, encrypted `.moliya` backups, day and night themes, and a collapsible sidebar.
 - Deployment to GitHub Pages.
 
-[Unreleased]: https://github.com/kool277/iqtisod/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/kool277/iqtisod/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/kool277/iqtisod/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/kool277/iqtisod/compare/v2.0.3...v2.1.0
 [2.0.3]: https://github.com/kool277/iqtisod/compare/v2.0.2...v2.0.3
 [2.0.2]: https://github.com/kool277/iqtisod/compare/v2.0.1...v2.0.2
