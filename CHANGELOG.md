@@ -6,6 +6,15 @@ Data formats are versioned separately from the app. Each release lists the forma
 
 ## [Unreleased]
 
+## [2.3.1] - 2026-12-22
+
+Reads and writes the same formats as 2.3.0.
+
+### Fixed
+
+- **Replacing a receipt in a nearly full vault.** The old receipt was counted together with the new one, so a smaller file could be refused with "The vault is full" although it fits.
+- **Pages open at the top.** After scrolling down on one page, the next page opened at the same position.
+
 ## [2.3.0] - 2026-12-22
 
 Reads and writes the same formats as 2.2.1.
@@ -533,7 +542,9 @@ Writes backup, record, and schema version 1.
 - Audit log, encrypted `.moliya` backups, day and night themes, and a collapsible sidebar.
 - Deployment to GitHub Pages.
 
-[Unreleased]: https://github.com/kool277/iqtisod/compare/v2.2.1...HEAD
+[Unreleased]: https://github.com/kool277/iqtisod/compare/v2.3.1...HEAD
+[2.3.1]: https://github.com/kool277/iqtisod/compare/v2.3.0...v2.3.1
+[2.3.0]: https://github.com/kool277/iqtisod/compare/v2.2.1...v2.3.0
 [2.2.1]: https://github.com/kool277/iqtisod/compare/v2.2.0...v2.2.1
 [2.2.0]: https://github.com/kool277/iqtisod/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/kool277/iqtisod/compare/v2.0.3...v2.1.0

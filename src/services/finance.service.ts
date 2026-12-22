@@ -118,8 +118,8 @@ function validateInput(vault: OpenVault, input: TransactionInput, previousReceip
   // An unchanged receipt was accepted by an earlier version; only new bytes are checked.
   if (receiptData && receiptData !== previousReceipt) {
     assertReceipt(receiptData, receiptPolicy(vault))
-    // Used, not file, size: pages freed by removing receipts take new ones before the file grows.
-    if (vault.db.usedBytes() + receiptData.length > growthBudget(currentCapacity()).budgetBytes) throw new ValidationError('VAULT_FULL')
+    // Used, not file, size: pages freed by removing receipts, or by replacing this one, take new ones before the file grows.
+    if (vault.db.usedBytes() - (previousReceipt?.length ?? 0) + receiptData.length > growthBudget(currentCapacity()).budgetBytes) throw new ValidationError('VAULT_FULL')
   }
   return {
     type: input.type,
@@ -260,7 +260,11 @@ export function updateTransaction(vault: OpenVault, id: string, input: Transacti
         id,
       ],
     )
-    if (entry.receiptData !== undefined) vault.db.exec('UPDATE transactions SET receipt_data = ? WHERE id = ?', [entry.receiptData, id])
+    if (entry.receiptData !== undefined) {
+      // SQLite writes the new value before it frees the old one; cleared first, the old pages take the new receipt.
+      vault.db.exec('UPDATE transactions SET receipt_data = NULL WHERE id = ?', [id])
+      if (entry.receiptData) vault.db.exec('UPDATE transactions SET receipt_data = ? WHERE id = ?', [entry.receiptData, id])
+    }
     writeAudit(vault.db, vault.user.id, 'TRANSACTION_UPDATED', 'transaction', id, {
       before: snapshotRow(existing),
       after: snapshot(entry),

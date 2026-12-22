@@ -14,8 +14,8 @@ import {
   Users,
   Vault,
 } from 'lucide-react'
-import { Suspense, lazy, useMemo, useState } from 'react'
-import { Link, Navigate, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { Suspense, lazy, useLayoutEffect, useMemo, useState } from 'react'
+import { Link, Navigate, NavLink, Outlet, useLocation, useNavigationType } from 'react-router-dom'
 import { PeriodProvider } from '../context/PeriodContext'
 import { SafeProvider } from '../context/SafeContext'
 import { useI18n } from '../context/I18nContext'
@@ -81,6 +81,15 @@ function helpSectionFor(pathname: string): HelpSectionId {
 
 const ACCOUNT_PATH = '/app/account'
 
+/** Opens each page at its top. Back and forward keep the position the browser restores. */
+function useScrollToTop(pathname: string): void {
+  const navigation = useNavigationType()
+  useLayoutEffect(() => {
+    if (navigation !== 'POP') window.scrollTo(0, 0)
+    // Only a new page scrolls: a query change, such as opening an item in a safe, stays where it is.
+  }, [pathname])
+}
+
 export function AppShell() {
   const { t } = useI18n()
   const {
@@ -108,6 +117,7 @@ export function AppShell() {
   const [reminderDismissed, setReminderDismissed] = useState(false)
   const reminder = useMemo(() => (user ? query((vault) => backupReminder(vault)) : null), [user, query, revision, lastBackupAt])
   const location = useLocation()
+  useScrollToTop(location.pathname)
   if (!user) return null
   const forced = user.mustChangePassword
   const visibleLinks = links.filter((link) => (forced ? link.to === ACCOUNT_PATH : (link.visible ? link.visible(user) : !link.permission || canUser(user, link.permission))))

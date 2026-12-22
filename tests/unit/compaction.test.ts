@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import type { OpenVault, TransactionInput } from '../../src/domain/types'
 import { LIMITS } from '../../src/lib/limits'
 import { createVault, sealVault, unlockVault } from '../../src/services/auth.service'
-import { createTransaction, deleteTransaction, listCategories, listTransactions } from '../../src/services/finance.service'
+import { createTransaction, deleteTransaction, listCategories, listTransactions, readReceipt, updateTransaction } from '../../src/services/finance.service'
 import { listGroups } from '../../src/services/group.service'
 import { asLegacy } from '../support/fixtures'
 
@@ -80,5 +80,22 @@ describe('a vault that reached its size limit', () => {
     expect(free).toBeGreaterThan(MIB)
     await sealVault(vault)
     expect(vault.db.freeBytes()).toBe(free)
+  })
+
+  it('counts the receipt being replaced as room for the new one', async () => {
+    const { vault } = await createVault({ ...ADMIN, displayName: 'Home', currency: 'USD' })
+    open.push(vault)
+    const expense = listCategories(vault).find((category) => category.nameEn === 'Food')!
+    const base = { type: 'EXPENSE' as const, amount: '1', currency: 'USD', categoryId: expense.id, groupId: listGroups(vault)[0].id, date: '2026-09-15', notes: '' }
+    const file = (mib: number) => `data:application/pdf;base64,${randomBytes(mib * MIB).toString('base64')}`
+    const [first] = Array.from({ length: 3 }, () => createTransaction(vault, { ...base, receiptData: file(10) }))
+    const small = createTransaction(vault, { ...base, receiptData: file(1) })
+    expect(() => createTransaction(vault, { ...base, receiptData: file(9) })).toThrow(expect.objectContaining({ code: 'VAULT_FULL' }))
+
+    const smaller = file(9)
+    updateTransaction(vault, first, { ...base, receiptData: smaller })
+    expect(readReceipt(vault, first)).toBe(smaller)
+    expect(vault.db.sizeBytes()).toBeLessThanOrEqual(LIMITS.databaseBudgetBytes)
+    expect(() => updateTransaction(vault, small, { ...base, receiptData: file(10) })).toThrow(expect.objectContaining({ code: 'VAULT_FULL' }))
   })
 })
