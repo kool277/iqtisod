@@ -54,7 +54,7 @@ export function RecoveryCodeDisplay({ code, onDone }: { code: string; onDone: ()
         <p className="text-sm text-muted">{t('safes.recoveryBody')}</p>
         <p
           data-testid="recovery-code"
-          className="select-all break-all rounded-2xl border border-dashed border-brass bg-paper px-4 py-4 text-center font-mono text-lg tracking-wider sm:text-xl"
+          className="select-all break-all rounded-2xl border border-dashed border-brass bg-inset px-4 py-4 text-center font-mono text-lg tracking-wider sm:text-xl"
           translate="no"
         >
           {code}
@@ -109,8 +109,8 @@ export function RecoveryChoice({
   return (
     <fieldset className="space-y-2">
       <legend className="mb-1.5 text-sm font-medium">{t('safes.recoveryChoice')}</legend>
-      <label className={`flex cursor-pointer gap-3 rounded-2xl border p-3 ${recovery ? 'border-pine-ink bg-pine/5' : 'border-line'}`}>
-        <input type="radio" name="recovery" className="mt-1 accent-[var(--app-pine)]" checked={recovery} onChange={() => onRecovery(true)} data-testid="recovery-yes" />
+      <label className={`flex cursor-pointer gap-3 rounded-2xl border p-3 ${recovery ? 'border-accent-ink bg-accent/5' : 'border-line'}`}>
+        <input type="radio" name="recovery" className="mt-1" checked={recovery} onChange={() => onRecovery(true)} data-testid="recovery-yes" />
         <span className="min-w-0">
           <span className="block text-sm font-medium">{t('safes.recoveryYes')}</span>
           <span className="block text-sm text-muted">{t('safes.recoveryYesHelp')}</span>
@@ -292,7 +292,7 @@ function StaleForm({ hasRecovery, previousPassword, onRecovered }: { hasRecovery
           {hasRecovery && previousPassword ? (
             <button
               type="button"
-              className="text-sm text-pine-ink underline-offset-2 hover:underline"
+              className="text-sm text-accent-ink underline-offset-2 hover:underline"
               data-testid="stale-switch"
               onClick={() => switchMode(mode === 'previous' ? 'recovery' : 'previous')}
             >
@@ -309,7 +309,7 @@ function StaleForm({ hasRecovery, previousPassword, onRecovered }: { hasRecovery
         </div>
         <p className="text-xs text-muted">
           {t('safes.staleLost')}{' '}
-          <Link to="/app/account" className="text-pine-ink hover:underline">
+          <Link to="/app/account" className="text-accent-ink hover:underline">
             {t('safes.goToAccount')}
           </Link>
         </p>
@@ -329,7 +329,7 @@ export function SafesGate({ children }: { children: ReactNode }) {
     return (
       <Panel className="mx-auto max-w-md space-y-4" >
         <p className="text-sm">{t('safes.mustChangeFirst')}</p>
-        <Link to="/app/account" className="inline-flex rounded-xl bg-pine px-4 py-2.5 text-sm font-medium text-on-pine">
+        <Link to="/app/account" className="inline-flex rounded-full bg-accent px-4 py-2.5 text-sm font-medium text-on-accent">
           {t('safes.goToAccount')}
         </Link>
       </Panel>

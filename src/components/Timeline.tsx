@@ -105,7 +105,7 @@ export function Timeline() {
         id: 'type',
         header: t('common.type'),
         cell: (entry) => (
-          <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${entry.type === 'INCOME' ? 'bg-pine/10 text-pine-ink' : 'bg-clay/10 text-clay-ink'}`}>
+          <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${entry.type === 'INCOME' ? 'bg-rise/10 text-rise' : 'bg-clay/10 text-clay-ink'}`}>
             {typeText(entry.type)}
           </span>
         ),
@@ -162,7 +162,7 @@ export function Timeline() {
         align: 'end',
         cell: (entry) => (
           <span className="grid justify-items-end @max-3xl:justify-items-start">
-            <span className={`whitespace-nowrap font-medium ${entry.type === 'INCOME' ? 'text-pine-ink' : 'text-clay-ink'}`}>{money(entry)}</span>
+            <span className={`whitespace-nowrap font-medium ${entry.type === 'INCOME' ? 'text-rise' : 'text-clay-ink'}`}>{money(entry)}</span>
             {entry.currency !== currency ? <span className="text-[11px] font-normal text-brass">{t('tx.otherCurrency')}</span> : null}
           </span>
         ),
@@ -211,7 +211,7 @@ export function Timeline() {
         hidden: true,
         cell: (entry) =>
           entry.hasReceipt ? (
-            <button type="button" data-testid={`receipt-${entry.id}`} className="inline-flex items-center gap-1 text-pine-ink underline" aria-label={t('tx.viewReceipt')} onClick={() => openReceipt(entry.id)}>
+            <button type="button" data-testid={`receipt-${entry.id}`} className="inline-flex items-center gap-1 text-accent-ink underline" aria-label={t('tx.viewReceipt')} onClick={() => openReceipt(entry.id)}>
               <Paperclip size={13} aria-hidden="true" />
               {t('table.yes')}
             </button>
@@ -437,7 +437,7 @@ function TransactionForm({
   }
 
   return (
-    <form className="grid gap-4 rounded-3xl border border-line bg-card p-5" onSubmit={(event) => void submit(event)}>
+    <form className="grid gap-4 rounded-[20px] bg-card shadow-card p-5" onSubmit={(event) => void submit(event)}>
       <h2 className="font-display text-2xl">{initial ? t('tx.edit') : t('tx.add')}</h2>
       {error ? <Notice>{error}</Notice> : null}
       <div className="grid gap-4 md:grid-cols-2">

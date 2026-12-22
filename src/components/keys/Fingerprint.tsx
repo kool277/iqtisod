@@ -16,11 +16,11 @@ export function Fingerprint({ value, testId }: { value: string; testId: string }
     }
   }
   return (
-    <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-paper px-4 py-3">
+    <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-inset px-4 py-3">
       <code data-testid={testId} className="font-mono text-lg tracking-wider">
         {text}
       </code>
-      <button type="button" className="text-sm text-pine-ink hover:underline" onClick={() => void copy()}>
+      <button type="button" className="text-sm text-accent-ink hover:underline" onClick={() => void copy()}>
         {copied ? t('keys.notice.copied') : t('keys.notice.copy')}
       </button>
     </div>

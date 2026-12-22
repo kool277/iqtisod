@@ -34,7 +34,7 @@ const ICONS: Record<SafeIcon, typeof Vault> = {
 }
 
 export const COLOR_CLASSES: Record<SafeColor, string> = {
-  pine: 'bg-pine/15 text-pine-ink',
+  pine: 'bg-rise/15 text-rise',
   brass: 'bg-brass-soft text-brass',
   clay: 'bg-clay/15 text-clay-ink',
   slate: 'bg-muted/15 text-muted',
@@ -101,7 +101,7 @@ export function ErrorNotice({ error }: { error: unknown }) {
 
 export function Success({ children }: { children: ReactNode }) {
   return (
-    <p role="status" data-testid="form-success" className="rounded-xl bg-pine/10 px-3 py-2 text-sm text-pine-ink">
+    <p role="status" data-testid="form-success" className="rounded-xl bg-rise/10 px-3 py-2 text-sm text-rise">
       {children}
     </p>
   )
@@ -109,7 +109,7 @@ export function Success({ children }: { children: ReactNode }) {
 
 export function Warning({ children, testId }: { children: ReactNode; testId?: string }) {
   return (
-    <div role="note" data-testid={testId} className="rounded-2xl border border-brass/50 bg-brass-soft px-4 py-3 text-sm">
+    <div role="note" data-testid={testId} className="rounded-2xl bg-brass-soft px-4 py-3 text-sm">
       {children}
     </div>
   )

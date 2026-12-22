@@ -105,7 +105,7 @@ function SafesLockedHint() {
   return (
     <p className="text-sm text-muted">
       {t('account.safesPrefsLocked')}{' '}
-      <Link to="/app/safes" className="text-pine-ink hover:underline">
+      <Link to="/app/safes" className="text-accent-ink hover:underline">
         {t('safes.unlock')}
       </Link>
     </p>
@@ -203,7 +203,7 @@ function RecoverySection({ hasRecovery, onCode }: { hasRecovery: boolean; onCode
   return (
     <Panel className="max-w-2xl">
       <div className="mb-3 flex items-center gap-3">
-        <span className={`grid size-9 shrink-0 place-items-center rounded-xl ${hasRecovery ? 'bg-pine/15 text-pine-ink' : 'bg-clay/15 text-clay-ink'}`} aria-hidden="true">
+        <span className={`grid size-9 shrink-0 place-items-center rounded-xl ${hasRecovery ? 'bg-rise/15 text-rise' : 'bg-clay/15 text-clay-ink'}`} aria-hidden="true">
           <KeyRound size={16} />
         </span>
         <h2 className="font-display text-2xl">{t('account.recovery')}</h2>

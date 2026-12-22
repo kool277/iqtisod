@@ -253,7 +253,7 @@ export function ItemForm({
               <p className="text-xs text-muted">{t('safes.card.cvvWarn')}</p>
             </div>
           ) : (
-            <button type="button" className="text-sm text-pine-ink hover:underline" data-testid="card-add-cvv" onClick={() => setCard({ ...card, showCvv: true })}>
+            <button type="button" className="text-sm text-accent-ink hover:underline" data-testid="card-add-cvv" onClick={() => setCard({ ...card, showCvv: true })}>
               {t('safes.card.addCvv')}
             </button>
           )}

@@ -4,7 +4,7 @@ import { SAFE_COLORS, SAFE_ICONS, SAFE_LIMITS, type SafeColor, type SafeInput } 
 import { Button, Field, controlClass } from '../ui'
 import { ErrorNotice, iconFor, secureInputProps } from './shared'
 
-const SWATCHES: Record<SafeColor, string> = { pine: 'bg-pine', brass: 'bg-brass', clay: 'bg-clay', slate: 'bg-muted' }
+const SWATCHES: Record<SafeColor, string> = { pine: 'bg-rise', brass: 'bg-brass', clay: 'bg-clay', slate: 'bg-muted' }
 
 export const EMPTY_SAFE: SafeInput = { name: '', description: '', icon: 'vault', color: 'pine', requirePassword: false }
 
@@ -68,7 +68,7 @@ export function SafeForm({
             return (
               <label
                 key={icon}
-                className={`grid size-10 cursor-pointer place-items-center rounded-xl border ${selected ? 'border-pine-ink bg-pine/10 text-pine-ink' : 'border-line text-muted hover:text-ink'}`}
+                className={`grid size-10 cursor-pointer place-items-center rounded-xl border ${selected ? 'border-accent-ink bg-accent/10 text-accent-ink' : 'border-line text-muted hover:text-ink'}`}
               >
                 <input type="radio" name="safe-icon" className="sr-only" checked={selected} onChange={() => setInput({ ...input, icon })} />
                 <Icon size={18} aria-hidden="true" />
@@ -86,7 +86,7 @@ export function SafeForm({
             return (
               <label
                 key={color}
-                className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-sm ${selected ? 'border-pine-ink' : 'border-line'}`}
+                className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-sm ${selected ? 'border-accent-ink' : 'border-line'}`}
               >
                 <input type="radio" name="safe-color" className="sr-only" checked={selected} onChange={() => setInput({ ...input, color })} />
                 <span className={`size-4 rounded-full ${SWATCHES[color]}`} aria-hidden="true" />
@@ -99,7 +99,7 @@ export function SafeForm({
       <label className="flex cursor-pointer items-start gap-3 text-sm">
         <input
           type="checkbox"
-          className="mt-0.5 accent-[var(--app-pine)]"
+          className="mt-0.5"
           data-testid="safe-require-password"
           checked={input.requirePassword}
           onChange={(event) => setInput({ ...input, requirePassword: event.target.checked })}

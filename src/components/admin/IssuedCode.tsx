@@ -29,17 +29,17 @@ export function IssuedCode({ grant, onDone }: { grant: IssuedGrant; onDone: () =
   }
 
   return (
-    <div data-testid="issued-code-panel" className="grid gap-3 rounded-2xl border border-pine/40 bg-paper p-4">
+    <div data-testid="issued-code-panel" className="grid gap-3 rounded-2xl border border-accent/40 bg-inset p-4">
       <p className="text-sm">
         {grant.kind === 'RESET' ? (keys ? t('people.keys.codeFor') : t('invites.resetFor')) : t('invites.codeFor')} <span className="break-all font-medium">{grant.email}</span>
       </p>
-      <p data-testid="issued-code" className="select-all break-all font-mono text-lg tracking-wider text-pine-ink">
+      <p data-testid="issued-code" className="select-all break-all font-mono text-lg tracking-wider text-accent-ink">
         {grant.code}
       </p>
       <p className="text-sm text-muted">
         {t('invites.codeOnce')} {formatWhen(grant.expiresAt, locale)}.
       </p>
-      <p role="note" className="rounded-xl border border-brass/50 bg-brass-soft px-3 py-2 text-xs">
+      <p role="note" className="rounded-xl bg-brass-soft px-3 py-2 text-xs">
         {t('invites.backupWarn')}
       </p>
       <div className="flex flex-wrap gap-2">
@@ -54,7 +54,7 @@ export function IssuedCode({ grant, onDone }: { grant: IssuedGrant; onDone: () =
         </Button>
       </div>
       {copied ? (
-        <p role="status" className="text-xs text-pine-ink">
+        <p role="status" className="text-xs text-rise">
           {t('invites.copied')}
         </p>
       ) : null}

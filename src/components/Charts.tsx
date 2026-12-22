@@ -16,11 +16,10 @@ import { useTheme } from '../context/ThemeContext'
 import { useVault } from '../context/VaultContext'
 import type { DashboardData } from '../domain/types'
 import type { Locale } from '../i18n'
+import { chartTheme } from '../lib/chart-theme'
 import { intlLocale, toMajor } from '../lib/money'
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, ArcElement, PointElement, LineElement, Tooltip, Legend)
-
-const slices = ['#166534', '#8d5b2a', '#991b1b', '#3d6b8a', '#6b5b95', '#b86b2a', '#2f6f4e', '#8a4b63']
 
 function monthLabel(month: string, locale: Locale): string {
   const [year, mon] = month.split('-').map(Number)
@@ -32,21 +31,16 @@ export function FinanceCharts({ data }: { data: DashboardData }) {
   const { resolved } = useTheme()
   const { currency } = useVault()
   const major = (minor: number) => toMajor(minor, currency)
-  const ink = resolved === 'dark' ? '#f3efe6' : '#1d1a15'
-  const grid = resolved === 'dark' ? 'rgba(243,239,230,0.08)' : 'rgba(29,26,21,0.08)'
-  const income = '#166534'
-  const expense = '#991b1b'
-  const incomeEdge = resolved === 'dark' ? '#16a34a' : income
-  const expenseEdge = resolved === 'dark' ? '#f87171' : expense
+  const { ink, grid, surface, income, expense, accent, legend, sliceColors } = chartTheme(resolved)
   const labels = data.months.map((month) => monthLabel(month, locale))
   const hasFlow = data.incomeByMonth.some((value) => value > 0) || data.expenseByMonth.some((value) => value > 0)
   const compact = new Intl.NumberFormat(intlLocale(locale), { notation: 'compact', maximumFractionDigits: 1 })
-  const legend = { labels: { color: ink, boxWidth: 12 } }
   const scales = {
-    x: { ticks: { color: ink, maxRotation: 0, autoSkip: true }, grid: { color: grid } },
+    x: { ticks: { color: ink, maxRotation: 0, autoSkip: true }, grid: { display: false }, border: { color: grid } },
     y: {
       ticks: { color: ink, callback: (value: number | string) => compact.format(Number(value)) },
       grid: { color: grid },
+      border: { display: false },
       beginAtZero: true,
     },
   }
@@ -59,8 +53,8 @@ export function FinanceCharts({ data }: { data: DashboardData }) {
             data={{
               labels,
               datasets: [
-                { label: t('chart.income'), data: data.incomeByMonth.map(major), backgroundColor: income, borderColor: incomeEdge, borderWidth: 1, borderRadius: 8 },
-                { label: t('chart.expense'), data: data.expenseByMonth.map(major), backgroundColor: expense, borderColor: expenseEdge, borderWidth: 1, borderRadius: 8 },
+                { label: t('chart.income'), data: data.incomeByMonth.map(major), backgroundColor: income, borderRadius: 6, maxBarThickness: 28 },
+                { label: t('chart.expense'), data: data.expenseByMonth.map(major), backgroundColor: expense, borderRadius: 6, maxBarThickness: 28 },
               ],
             }}
             options={{ responsive: true, maintainAspectRatio: false, plugins: { legend }, scales }}
@@ -74,9 +68,9 @@ export function FinanceCharts({ data }: { data: DashboardData }) {
           <Doughnut
             data={{
               labels: data.categories.map((item) => item.label),
-              datasets: [{ data: data.categories.map((item) => major(item.total)), backgroundColor: slices, borderWidth: 0 }],
+              datasets: [{ data: data.categories.map((item) => major(item.total)), backgroundColor: sliceColors(data.categories.length), borderColor: surface, borderWidth: 2, borderRadius: 4 }],
             }}
-            options={{ responsive: true, maintainAspectRatio: false, plugins: { legend }, cutout: '62%' }}
+            options={{ responsive: true, maintainAspectRatio: false, plugins: { legend }, cutout: '68%' }}
           />
         ) : (
           <Empty label={t('chart.noData')} />
@@ -91,8 +85,9 @@ export function FinanceCharts({ data }: { data: DashboardData }) {
                 {
                   label: t('chart.expense'),
                   data: data.trend.map((item) => major(item.total)),
-                  borderColor: expenseEdge,
+                  borderColor: expense,
                   backgroundColor: expense,
+                  borderWidth: 2,
                   tension: 0.3,
                   pointRadius: 3,
                 },
@@ -112,7 +107,7 @@ export function FinanceCharts({ data }: { data: DashboardData }) {
           <Bar
             data={{
               labels: data.breakdown.map((item) => item.label),
-              datasets: [{ label: t('chart.expense'), data: data.breakdown.map((item) => major(item.total)), backgroundColor: income, borderColor: incomeEdge, borderWidth: 1, borderRadius: 8 }],
+              datasets: [{ label: t('chart.expense'), data: data.breakdown.map((item) => major(item.total)), backgroundColor: accent, borderRadius: 6, maxBarThickness: 40 }],
             }}
             options={{ responsive: true, maintainAspectRatio: false, plugins: { legend }, scales }}
           />
@@ -126,8 +121,8 @@ export function FinanceCharts({ data }: { data: DashboardData }) {
 
 function ChartCard({ title, testId, children }: { title: string; testId: string; children: ReactNode }) {
   return (
-    <section data-testid={testId} className="min-w-0 rounded-3xl border border-line bg-card p-5" aria-label={title}>
-      <h2 className="mb-4 break-words font-display text-2xl">{title}</h2>
+    <section data-testid={testId} className="min-w-0 rounded-[20px] bg-card shadow-card p-5" aria-label={title}>
+      <h2 className="mb-4 break-words font-display text-xl">{title}</h2>
       <div className="relative h-64 min-w-0">{children}</div>
     </section>
   )

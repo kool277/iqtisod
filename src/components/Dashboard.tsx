@@ -60,7 +60,7 @@ export function Dashboard() {
               <select
                 data-testid="dashboard-group"
                 aria-label={t('dashboard.group')}
-                className="max-w-56 rounded-full border border-line bg-card px-3 py-1.5 text-sm"
+                className="max-w-56 rounded-full bg-card shadow-card px-3 py-1.5 text-sm"
                 value={groupId == null ? '' : String(groupId)}
                 onChange={(event) => pickGroup(event.target.value)}
               >
@@ -78,7 +78,7 @@ export function Dashboard() {
       </div>
       <div className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-4">
         {cards.map((card) => (
-          <article key={card.id} className="@container min-w-0 rounded-3xl border border-line bg-card px-5 py-4">
+          <article key={card.id} className="@container min-w-0 rounded-[20px] bg-card shadow-card px-5 py-4">
             <p className="text-sm text-muted">{card.label}</p>
             <p
               data-testid={card.id}
@@ -92,23 +92,23 @@ export function Dashboard() {
         ))}
       </div>
       {data.otherCurrencies.length > 0 ? (
-        <section data-testid="other-currencies" className="rounded-3xl border border-line bg-card px-5 py-4">
+        <section data-testid="other-currencies" className="rounded-[20px] bg-card shadow-card px-5 py-4">
           <h2 className="text-sm text-muted">{t('dashboard.otherCurrencies')}</h2>
           <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-sm tabular-nums">
             {data.otherCurrencies.map((row) => (
               <li key={row.currency} data-currency={row.currency}>
                 <span className="font-medium">{row.currency}</span>{' '}
-                <span className="text-pine-ink">+{formatMoney(row.income, row.currency, locale)}</span>{' '}
+                <span className="text-rise">+{formatMoney(row.income, row.currency, locale)}</span>{' '}
                 <span className="text-clay-ink">−{formatMoney(row.expense, row.currency, locale)}</span>
               </li>
             ))}
           </ul>
         </section>
       ) : null}
-      <Suspense fallback={<div className="h-72 rounded-3xl border border-line bg-card" />}>
+      <Suspense fallback={<div className="h-72 rounded-[20px] bg-card shadow-card" />}>
         <ExchangeRates />
       </Suspense>
-      <Suspense fallback={<div className="h-64 rounded-3xl border border-line bg-card" />}>
+      <Suspense fallback={<div className="h-64 rounded-[20px] bg-card shadow-card" />}>
         <FinanceCharts data={data} />
       </Suspense>
     </div>

@@ -62,9 +62,9 @@ export function ItemLine({
       data-testid="safe-item"
       data-kind={item.kind}
       onClick={onOpen}
-      className={`flex w-full min-w-0 items-center gap-3 rounded-2xl border px-3 py-2.5 text-left transition ${selected ? 'border-pine-ink bg-pine/5' : 'border-line bg-card hover:border-brass'}`}
+      className={`flex w-full min-w-0 items-center gap-3 rounded-2xl border px-3 py-2.5 text-left transition ${selected ? 'border-accent-ink bg-accent/5' : 'border-line bg-card hover:bg-fill'}`}
     >
-      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-paper text-muted" aria-hidden="true">
+      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-inset text-muted" aria-hidden="true">
         <Icon size={16} />
       </span>
       <span className="min-w-0 flex-1">

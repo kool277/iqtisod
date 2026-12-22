@@ -68,7 +68,7 @@ export function SignatureBadge({ value }: { value: RowSignature }) {
   const text = signatureText(value, t)
   const kind = typeof value === 'string' ? value : 'problem'
   const Icon = kind === 'signed' ? CircleCheck : kind === 'problem' ? CircleX : Minus
-  const tone = kind === 'signed' ? 'text-pine-ink' : kind === 'problem' ? 'text-clay-ink' : 'text-muted'
+  const tone = kind === 'signed' ? 'text-rise' : kind === 'problem' ? 'text-clay-ink' : 'text-muted'
   return (
     <span data-testid="audit-signature" data-signature={kind} className={`inline-flex items-start gap-1 ${tone}`}>
       <Icon size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
@@ -82,7 +82,7 @@ export function SignatureSummary({ state }: { state: SignatureState }) {
   if (state.status === 'off') return null
   const report = state.status === 'ready' ? state.report : null
   const problems = report?.problems.size ?? 0
-  const tone = problems > 0 || state.status === 'failed' ? 'border-clay text-clay-ink' : 'border-pine/40 text-pine-ink'
+  const tone = problems > 0 || state.status === 'failed' ? 'border-transparent bg-clay/10 text-clay-ink' : 'border-transparent bg-rise/10 text-rise'
   return (
     <p data-testid="audit-signatures" data-state={state.status} data-problems={problems} className={`rounded-2xl border px-4 py-3 text-sm ${state.status === 'checking' ? 'border-line text-muted' : tone}`}>
       {state.status === 'checking'

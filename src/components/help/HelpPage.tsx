@@ -78,7 +78,7 @@ function HelpView({ doc, standalone }: { doc: HelpDoc; standalone: boolean }) {
   return (
     <div data-testid="help-page" data-locale={doc.locale} className="grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-10">
       <nav aria-label={t('help.contents')} className="lg:sticky lg:top-14 lg:max-h-[calc(100vh-5rem)] lg:self-start lg:overflow-y-auto">
-        <h2 className="text-xs uppercase tracking-[0.18em] text-brass">{t('help.contents')}</h2>
+        <h2 className="text-xs font-medium text-muted">{t('help.contents')}</h2>
         <ol data-testid="help-toc" className="mt-3 flex gap-1 overflow-x-auto pb-2 text-sm lg:grid lg:overflow-visible lg:pb-0">
           {doc.sections.map((section) => (
             <li key={section.id} className="shrink-0">
@@ -87,7 +87,7 @@ function HelpView({ doc, standalone }: { doc: HelpDoc; standalone: boolean }) {
                 data-testid="help-toc-link"
                 data-section={section.id}
                 aria-current={target === section.id ? 'location' : undefined}
-                className={`block rounded-xl px-3 py-1.5 ${target === section.id ? 'bg-brass-soft text-ink' : 'text-muted hover:bg-card hover:text-ink'}`}
+                className={`block rounded-xl px-3 py-1.5 ${target === section.id ? 'bg-accent text-on-accent' : 'text-muted hover:bg-card hover:text-ink'}`}
               >
                 {section.title}
               </Link>
@@ -129,15 +129,15 @@ function HelpView({ doc, standalone }: { doc: HelpDoc; standalone: boolean }) {
           <SectionView key={section.id} section={section} />
         ))}
         <p className="mt-10 flex flex-wrap gap-4 border-t border-line pt-4 text-sm">
-          <Link to={{ search: '' }} onClick={() => document.getElementById('help-top')?.focus()} className="inline-flex items-center gap-1 text-pine-ink hover:underline">
+          <Link to={{ search: '' }} onClick={() => document.getElementById('help-top')?.focus()} className="inline-flex items-center gap-1 text-accent-ink hover:underline">
             <ArrowUp size={14} aria-hidden="true" />
             {t('help.backToTop')}
           </Link>
-          <Link to={standalone ? '/health' : '/app/health'} className="text-pine-ink hover:underline">
+          <Link to={standalone ? '/health' : '/app/health'} className="text-accent-ink hover:underline">
             {t('help.healthLink')}
           </Link>
           {standalone ? (
-            <Link to="/" className="text-pine-ink hover:underline">
+            <Link to="/" className="text-accent-ink hover:underline">
               {t('help.backToSignIn')}
             </Link>
           ) : null}
@@ -194,7 +194,7 @@ function BlockView({ block }: { block: HelpBlock }) {
     }
     case 'note':
       return (
-        <aside className="grid gap-2 rounded-2xl border border-brass/50 bg-brass-soft px-4 py-3 text-sm leading-relaxed">
+        <aside className="grid gap-2 rounded-2xl bg-brass-soft px-4 py-3 text-sm leading-relaxed">
           {block.v.map((paragraph, position) => (
             <p key={position}>
               <Inline nodes={paragraph} />
@@ -252,7 +252,7 @@ function BlockView({ block }: { block: HelpBlock }) {
     case 'open':
       return (
         <p>
-          <Link to={block.to} data-testid="help-open" className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-card px-3 py-1.5 text-sm font-medium hover:border-brass">
+          <Link to={block.to} data-testid="help-open" className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1.5 text-sm font-medium hover:bg-fill">
             <Inline nodes={block.v} />
           </Link>
         </p>
@@ -269,7 +269,7 @@ function inlineNode(node: HelpInline): ReactNode {
     case 'text':
       return node.v
     case 'code':
-      return <code className="rounded bg-brass-soft px-1 py-0.5 text-[0.9em]">{node.v}</code>
+      return <code className="rounded bg-fill px-1 py-0.5 text-[0.9em]">{node.v}</code>
     case 'strong':
       return (
         <strong className="font-semibold">
@@ -278,19 +278,19 @@ function inlineNode(node: HelpInline): ReactNode {
       )
     case 'section':
       return (
-        <Link to={{ search: `?${SECTION_PARAM}=${node.id}` }} className="text-pine-ink underline-offset-2 hover:underline">
+        <Link to={{ search: `?${SECTION_PARAM}=${node.id}` }} className="text-accent-ink underline-offset-2 hover:underline">
           <Inline nodes={node.v} />
         </Link>
       )
     case 'route':
       return (
-        <Link to={node.to} className="text-pine-ink underline-offset-2 hover:underline">
+        <Link to={node.to} className="text-accent-ink underline-offset-2 hover:underline">
           <Inline nodes={node.v} />
         </Link>
       )
     case 'external':
       return (
-        <a href={node.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 text-pine-ink underline-offset-2 hover:underline">
+        <a href={node.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 text-accent-ink underline-offset-2 hover:underline">
           <Inline nodes={node.v} />
           <ExternalLink size={12} aria-hidden="true" />
         </a>

@@ -100,7 +100,7 @@ function DirectionRow({ quote, inverse }: { quote: FxQuote; inverse: boolean }) 
   const accent = change ? TREND_CLASSES[trendOf(change.sign())].accent : 'border-line'
   return (
     <div data-testid={`fx-rate-${from}-${to}`} data-rate={rate.toString()} className={`min-w-0 border-l-2 pl-3 ${accent}`}>
-      <dt className="text-xs font-medium tracking-wide text-muted">
+      <dt className="text-xs font-medium text-muted">
         {from} → {to}
       </dt>
       <dd className="font-display text-[length:clamp(1rem,7cqi,1.5rem)] leading-tight tabular-nums [overflow-wrap:anywhere]">
@@ -124,7 +124,7 @@ function PairCard({ quote, today }: { quote: FxQuote; today: string }) {
       data-testid="fx-pair"
       data-quote={quote.quote}
       data-stale={stale}
-      className="@container min-w-0 rounded-2xl border border-line px-4 py-3"
+      className="@container min-w-0 rounded-2xl bg-inset px-4 py-3"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <h3 className="min-w-0 font-semibold [overflow-wrap:anywhere]">
@@ -181,7 +181,7 @@ function Converter({ snapshot }: { snapshot: FxSnapshot }) {
   const { result } = outcome
 
   return (
-    <form data-testid="fx-converter" className="@container mt-4 rounded-2xl border border-line px-4 py-3" onSubmit={(event) => event.preventDefault()}>
+    <form data-testid="fx-converter" className="@container mt-4 rounded-2xl bg-inset px-4 py-3" onSubmit={(event) => event.preventDefault()}>
       <h3 className="text-sm font-medium">{t('fx.converter')}</h3>
       <div className="mt-2 grid gap-3 @lg:grid-cols-2 @3xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.3fr)] @3xl:items-end">
         <div className="min-w-0">
@@ -240,7 +240,7 @@ function Converter({ snapshot }: { snapshot: FxSnapshot }) {
           className="min-w-0 @lg:col-span-2 @3xl:col-span-1"
         >
           <span className="block text-sm text-muted">{t('fx.result')}</span>
-          <span className={`block font-display text-[length:clamp(1.25rem,6cqi,2rem)] leading-tight tabular-nums [overflow-wrap:anywhere] ${result ? 'text-pine-ink' : 'text-muted'}`}>
+          <span className={`block font-display text-[length:clamp(1.25rem,6cqi,2rem)] leading-tight tabular-nums [overflow-wrap:anywhere] ${result ? 'text-ink' : 'text-muted'}`}>
             {result ? `${formatDecimal(result.rounded, intl)} ${direction.to}` : '—'}
           </span>
           {result && !result.exact.equals(result.rounded) ? (
@@ -269,7 +269,7 @@ export function ExchangeRates() {
       data-testid="fx-panel"
       aria-labelledby="fx-title"
       aria-busy={loading}
-      className="@container min-w-0 rounded-3xl border border-line bg-card px-5 py-4"
+      className="@container min-w-0 rounded-[20px] bg-card shadow-card px-5 py-4"
     >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
@@ -285,7 +285,7 @@ export function ExchangeRates() {
           title={t('fx.refresh')}
           disabled={loading}
           onClick={() => void refresh()}
-          className="grid size-8 shrink-0 place-items-center rounded-full border border-line text-muted hover:text-ink disabled:opacity-60"
+          className="grid size-8 shrink-0 place-items-center rounded-full bg-fill text-muted hover:text-ink disabled:opacity-60"
         >
           <RefreshCw size={15} aria-hidden="true" className={loading ? 'animate-spin' : ''} />
         </button>

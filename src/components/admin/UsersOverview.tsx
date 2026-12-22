@@ -10,8 +10,8 @@ const UsersCharts = lazy(() => import('./UsersCharts').then((module) => ({ defau
 
 function Tile({ label, value, testId, children }: { label: string; value: ReactNode; testId: string; children?: ReactNode }) {
   return (
-    <div data-testid={testId} className="min-w-0 rounded-2xl border border-line bg-paper/50 p-4">
-      <p className="text-xs uppercase tracking-[0.12em] text-muted">{label}</p>
+    <div data-testid={testId} className="min-w-0 rounded-2xl bg-inset p-4">
+      <p className="text-xs font-medium text-muted">{label}</p>
       <p className="mt-1 font-display text-3xl tabular-nums">{value}</p>
       {children ? <div className="mt-1 grid gap-0.5 text-sm text-muted">{children}</div> : null}
     </div>
@@ -33,7 +33,7 @@ export function UsersOverview({ overview }: { overview: Overview }) {
   const percent = overview.active > 0 ? Math.round((overview.totpOn / overview.active) * 100) : 0
   const attention = ATTENTION.filter((item) => overview[item.key] > 0)
   return (
-    <section data-testid="users-overview" aria-labelledby="users-overview-title" className="grid gap-4 rounded-3xl border border-line bg-card p-5">
+    <section data-testid="users-overview" aria-labelledby="users-overview-title" className="grid gap-4 rounded-[20px] bg-card shadow-card p-5">
       <h2 id="users-overview-title" className="font-display text-2xl">
         {t('people.overview.title')}
       </h2>
@@ -46,10 +46,10 @@ export function UsersOverview({ overview }: { overview: Overview }) {
         <Tile testId="overview-totp" label={t('people.overview.totp')} value={`${percent}%`}>
           <span>{fill(t('people.overview.totpOf'), { on: overview.totpOn, active: overview.active })}</span>
         </Tile>
-        <div data-testid="overview-attention" className="min-w-0 rounded-2xl border border-line bg-paper/50 p-4 sm:col-span-2">
-          <p className="text-xs uppercase tracking-[0.12em] text-muted">{t('people.overview.attention')}</p>
+        <div data-testid="overview-attention" className="min-w-0 rounded-2xl bg-inset p-4 sm:col-span-2">
+          <p className="text-xs font-medium text-muted">{t('people.overview.attention')}</p>
           {attention.length === 0 ? (
-            <p className="mt-2 text-sm text-pine-ink">{t('people.overview.allGood')}</p>
+            <p className="mt-2 text-sm text-rise">{t('people.overview.allGood')}</p>
           ) : (
             <ul className="mt-2 grid gap-1 text-sm sm:grid-cols-2">
               {attention.map((item) => (
@@ -64,15 +64,15 @@ export function UsersOverview({ overview }: { overview: Overview }) {
         </div>
       </div>
       <div className="grid gap-3 lg:grid-cols-2">
-        <div data-testid="overview-recent" className="min-w-0 rounded-2xl border border-line bg-paper/50 p-4">
-          <p className="text-xs uppercase tracking-[0.12em] text-muted">{t('people.overview.recent')}</p>
+        <div data-testid="overview-recent" className="min-w-0 rounded-2xl bg-inset p-4">
+          <p className="text-xs font-medium text-muted">{t('people.overview.recent')}</p>
           {overview.recent.length === 0 ? (
             <p className="mt-2 text-sm text-muted">{t('people.overview.recentNone')}</p>
           ) : (
             <ul className="mt-2 grid gap-1 text-sm">
               {overview.recent.map((person) => (
                 <li key={person.id} className="flex flex-wrap justify-between gap-x-3">
-                  <Link to={`/app/users/${person.id}`} className="min-w-0 break-all text-pine-ink hover:underline">
+                  <Link to={`/app/users/${person.id}`} className="min-w-0 break-all text-accent-ink hover:underline">
                     {person.displayName ?? person.email}
                   </Link>
                   <span className="whitespace-nowrap tabular-nums text-muted">{formatWhen(person.lastSignInAt, locale)}</span>
@@ -82,8 +82,8 @@ export function UsersOverview({ overview }: { overview: Overview }) {
           )}
           <p className="mt-2 text-xs text-muted">{fill(t('people.overview.activeLast30'), { count: overview.activeLast30 })}</p>
         </div>
-        <div data-testid="overview-codes" className="min-w-0 rounded-2xl border border-line bg-paper/50 p-4">
-          <p className="text-xs uppercase tracking-[0.12em] text-muted">{t('people.overview.openCodes')}</p>
+        <div data-testid="overview-codes" className="min-w-0 rounded-2xl bg-inset p-4">
+          <p className="text-xs font-medium text-muted">{t('people.overview.openCodes')}</p>
           {overview.openCodes.length === 0 ? (
             <p className="mt-2 text-sm text-muted">{t('people.overview.openCodesNone')}</p>
           ) : (

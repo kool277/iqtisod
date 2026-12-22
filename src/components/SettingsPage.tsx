@@ -69,7 +69,7 @@ function GeneralSettings() {
   }
 
   return (
-    <form className="grid gap-4 rounded-3xl border border-line bg-card p-5" onSubmit={(event) => void onSubmit(event)}>
+    <form className="grid gap-4 rounded-[20px] bg-card shadow-card p-5" onSubmit={(event) => void onSubmit(event)}>
       <h2 className="font-display text-2xl">{t('settings.general')}</h2>
       {error ? <Notice>{error}</Notice> : null}
       <div className="grid gap-4 md:grid-cols-2">
@@ -104,7 +104,7 @@ function GeneralSettings() {
           {t('settings.save')}
         </Button>
         {saved ? (
-          <p role="status" className="text-sm text-pine-ink">
+          <p role="status" className="text-sm text-rise">
             {t('settings.saved')}
           </p>
         ) : null}
@@ -138,7 +138,7 @@ function ReceiptSettings() {
   }
 
   return (
-    <form className="grid gap-4 rounded-3xl border border-line bg-card p-5" onSubmit={(event) => void onSubmit(event)}>
+    <form className="grid gap-4 rounded-[20px] bg-card shadow-card p-5" onSubmit={(event) => void onSubmit(event)}>
       <div>
         <h2 className="font-display text-2xl">{t('settings.receipts')}</h2>
         <p className="mt-1 text-sm text-muted">{t('settings.receiptsIntro')}</p>
@@ -194,7 +194,7 @@ function ReceiptSettings() {
           {t('settings.save')}
         </Button>
         {saved ? (
-          <p role="status" className="text-sm text-pine-ink">
+          <p role="status" className="text-sm text-rise">
             {t('settings.saved')}
           </p>
         ) : null}
@@ -241,7 +241,7 @@ function CategorySettings() {
         id: 'type',
         header: t('common.type'),
         cell: (category) => (
-          <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${category.type === 'INCOME' ? 'bg-pine/10 text-pine-ink' : 'bg-clay/10 text-clay-ink'}`}>
+          <span className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${category.type === 'INCOME' ? 'bg-rise/10 text-rise' : 'bg-clay/10 text-clay-ink'}`}>
             {typeText(category.type)}
           </span>
         ),
@@ -264,7 +264,7 @@ function CategorySettings() {
   }, [run, t])
 
   return (
-    <section className="grid gap-4 rounded-3xl border border-line bg-card p-5">
+    <section className="grid gap-4 rounded-[20px] bg-card shadow-card p-5">
       <div>
         <h2 className="font-display text-2xl">{t('settings.categories')}</h2>
         <p className="mt-1 text-sm text-muted">{t('settings.categoriesIntro')}</p>
@@ -400,7 +400,7 @@ function AboutPanel() {
     { id: 'about-created', label: t('about.created'), value: facts.createdAt ? formatWhen(facts.createdAt, locale) : t('about.unknown') },
   ]
   return (
-    <section data-testid="about-panel" className="rounded-3xl border border-line bg-card p-5">
+    <section data-testid="about-panel" className="rounded-[20px] bg-card shadow-card p-5">
       <h2 className="font-display text-2xl">{t('about.title')}</h2>
       <p className="mt-1 text-sm text-muted">{t('about.intro')}</p>
       <dl className="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">

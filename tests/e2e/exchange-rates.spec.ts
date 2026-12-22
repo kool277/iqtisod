@@ -112,7 +112,7 @@ test('shows official rates for all six directions and converts exactly', async (
   expect(await violations()).toEqual([])
 })
 
-/** WCAG contrast of each trend badge's text over its tinted pill, composited on the panel background. */
+/** WCAG contrast of each trend badge's text over its tinted pill, composited on its rate card. */
 async function trendContrast(page: Page): Promise<Record<string, number>> {
   return page.getByTestId('fx-panel').evaluate((panel) => {
     const canvas = document.createElement('canvas')
@@ -133,10 +133,10 @@ async function trendContrast(page: Page): Promise<Record<string, number>> {
       })
       return 0.2126 * r + 0.7152 * g + 0.0722 * b
     }
-    const card = getComputedStyle(panel).backgroundColor
     const ratios: Record<string, number> = {}
     for (const badge of panel.querySelectorAll<HTMLElement>('[data-testid="fx-trend"]')) {
       const style = getComputedStyle(badge)
+      const card = getComputedStyle(badge.closest('[data-testid="fx-pair"]') as HTMLElement).backgroundColor
       const [light, dark] = [luminance(paint(card, style.backgroundColor, style.color)), luminance(paint(card, style.backgroundColor))].sort((a, b) => b - a)
       const ratio = Math.round(((light + 0.05) / (dark + 0.05)) * 100) / 100
       const trend = badge.dataset.trend as string
@@ -164,17 +164,17 @@ test('colors each rate change by its own direction, readable in light and dark t
   await expect(falling.getByTestId('fx-change')).toHaveAttribute('title', 'Change of this rate vs the previous publication')
   await expect(falling.getByTestId('fx-trend')).toHaveAttribute('data-trend', 'down')
   await expect(falling.getByTestId('fx-trend')).toHaveText('Down -0.16%')
-  await expect(falling.getByTestId('fx-trend')).toHaveCSS('color', 'rgb(153, 27, 27)')
+  await expect(falling.getByTestId('fx-trend')).toHaveCSS('color', 'rgb(192, 0, 19)')
   await expect(falling).toHaveClass(/border-fall\/60/)
-  await expect(panel.getByTestId('fx-rate-UZS-USD').getByTestId('fx-trend')).toHaveCSS('color', 'rgb(22, 101, 52)')
-  await expect(panel.getByTestId('fx-rate-USD-UZS')).toHaveCSS('color', 'rgb(29, 26, 21)')
-  await expect(page.getByTestId('fx-result').locator('span').nth(1)).toHaveCSS('color', 'rgb(22, 101, 52)')
+  await expect(panel.getByTestId('fx-rate-UZS-USD').getByTestId('fx-trend')).toHaveCSS('color', 'rgb(27, 110, 49)')
+  await expect(panel.getByTestId('fx-rate-USD-UZS')).toHaveCSS('color', 'rgb(29, 29, 31)')
+  await expect(page.getByTestId('fx-result').locator('span').nth(1)).toHaveCSS('color', 'rgb(29, 29, 31)')
 
   const light = await trendContrast(page)
   await page.getByTestId('theme-dark').click()
-  await expect(panel.getByTestId('fx-rate-UZS-USD').getByTestId('fx-trend')).toHaveCSS('color', 'rgb(34, 197, 94)')
-  await expect(falling.getByTestId('fx-trend')).toHaveCSS('color', 'rgb(248, 113, 113)')
-  await expect(page.getByTestId('fx-result').locator('span').nth(1)).toHaveCSS('color', 'rgb(22, 163, 74)')
+  await expect(panel.getByTestId('fx-rate-UZS-USD').getByTestId('fx-trend')).toHaveCSS('color', 'rgb(48, 209, 88)')
+  await expect(falling.getByTestId('fx-trend')).toHaveCSS('color', 'rgb(255, 122, 115)')
+  await expect(page.getByTestId('fx-result').locator('span').nth(1)).toHaveCSS('color', 'rgb(245, 245, 247)')
   const dark = await trendContrast(page)
   await page.getByTestId('theme-light').click()
   console.log(`fx trend contrast light ${JSON.stringify(light)} dark ${JSON.stringify(dark)}`)

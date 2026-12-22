@@ -61,7 +61,7 @@ export function Forbidden() {
 }
 
 const STATUS_STYLES: Record<UserStatus, string> = {
-  ACTIVE: 'bg-pine/10 text-pine-ink',
+  ACTIVE: 'bg-rise/10 text-rise',
   SUSPENDED: 'bg-brass-soft text-ink',
   FORMER: 'bg-paper text-muted border border-line',
 }

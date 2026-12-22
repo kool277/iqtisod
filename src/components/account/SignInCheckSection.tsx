@@ -100,20 +100,20 @@ export function SignInCheckSection() {
     <Panel className="max-w-2xl">
       <div data-testid="sign-in-check" data-state={enabled ? 'on' : 'off'} className="space-y-4">
         <div className="flex items-center gap-3">
-          <span className={`grid size-9 shrink-0 place-items-center rounded-xl ${enabled ? 'bg-pine/15 text-pine-ink' : 'bg-brass-soft text-muted'}`} aria-hidden="true">
+          <span className={`grid size-9 shrink-0 place-items-center rounded-xl ${enabled ? 'bg-rise/15 text-rise' : 'bg-fill text-muted'}`} aria-hidden="true">
             <ShieldCheck size={16} />
           </span>
           <h2 className="font-display text-2xl">{t('signInCheck.title')}</h2>
           <span className="ml-auto text-sm text-muted">{enabled ? t('signInCheck.statusOn') : t('signInCheck.statusOff')}</span>
         </div>
         <p className="text-sm text-muted">{t('signInCheck.intro')}</p>
-        <p role="note" className="rounded-2xl border border-brass/50 bg-brass-soft px-3 py-2 text-sm">
+        <p role="note" className="rounded-2xl bg-brass-soft px-3 py-2 text-sm">
           {t('signInCheck.honest')}
         </p>
         {done ? <Success>{done}</Success> : null}
 
         {recovery ? (
-          <div data-testid="totp-recovery" className="space-y-3 rounded-2xl border border-pine/40 bg-paper p-4">
+          <div data-testid="totp-recovery" className="space-y-3 rounded-2xl border border-accent/40 bg-inset p-4">
             <h3 className="font-medium">{t('signInCheck.recoveryTitle')}</h3>
             <p className="text-sm text-muted">{t('signInCheck.recoveryIntro')}</p>
             <ul className="grid grid-cols-1 gap-1 font-mono text-sm sm:grid-cols-2">

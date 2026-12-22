@@ -6,6 +6,13 @@ Data formats are versioned separately from the app. Each release lists the forma
 
 ## [Unreleased]
 
+Formats are unchanged from 2.1.0.
+
+### Changed
+
+- **A new look in the style of Apple's own apps.** The system font (San Francisco on Apple devices), light gray and white surfaces, true black in the dark theme, blue for actions, capsule buttons, segmented controls for periods and filters, and a colored icon for each section in the sidebar. Green and red now only mean income and expense, good and bad.
+- Charts use colors that stay apart with red-green color blindness, and categories past the eighth are gray instead of repeating a color.
+
 ## [2.1.0] - 2026-12-22
 
 Reads backup and record versions 1–3 and schema versions 1–5, and writes the same formats as 2.0.3. 2.0.3 opens what 2.1.0 saves, except that it cannot list a period that has a receipt larger than about 6 MB, and shows a receipt that is not an image as a broken picture. Export format 1 is unchanged, except that a receipt in it can now be any type of file.
