@@ -187,6 +187,13 @@ Open **Settings**. Only Admins see this page.
 
 Choose **Save settings**. The top bar updates immediately, and the change is encrypted and saved like any other edit.
 
+### Receipts
+
+- **Largest receipt (MB)**: a whole number from 1 to 10. New vaults, and vaults from before 2.1.0, start at 10.
+- **File types**: **All file types**, or **Only these types** with a list of file extensions, such as `pdf, jpg, png, docx`. `jpeg` counts as `jpg`. The check uses the file's name, not its contents, so it keeps the vault tidy but does not protect against a renamed file.
+
+Choose **Save settings** in the same form. The limits apply to receipts added from then on, and the change is written to the audit log. Only PNG, JPEG, WebP and GIF images are shown inside Jaybi; every other file is downloaded. Open a downloaded file only if you trust the person who added it.
+
 ### About this version
 
 At the bottom of **Settings**, **About this version** shows the app version, the build, the data schema, vault, and backup format versions, and when the vault was created. Include these details when you report a problem. The app version is also shown at the bottom of the sidebar and on the sign-in screen.
@@ -273,7 +280,7 @@ Only import backups you made yourself or got from someone you trust. A backup is
 
 How large a vault can grow depends on the device: at least 48 MB everywhere, and up to the largest vault this device can restore (the **Health check** page shows it under **Largest vault on this device**). Nearly all of it is receipts; records alone take very little. A vault that grew large on a computer may be too large to restore on a phone, so keep receipts small if people use the vault on several devices.
 
-- Each receipt can be up to 1.5 MB and must be a PNG, JPEG, WebP, or GIF image. Other types, including SVG, are refused. Receipts added before 1.3.0 are kept as they are.
+- Each receipt can be a file of any type, up to 10 MB. Under [Settings](#receipts) an Admin can set a lower limit or allow only some types. Receipts already in the vault are kept as they are. Large receipts fill the vault quickly: five of 10 MB reach the 48 MB every device can hold.
 - When the vault passes three quarters of that limit (about 36 MB of 48 MB), everyone sees "The vault is close to its size limit. Remove large receipts to make room." At the limit, new receipts are refused with "The vault is full." Records without receipts can still be added.
 - Names are limited to 80 characters, emails to 254, and notes to 2,000.
 - A vault holds at most 256 people.
@@ -296,7 +303,7 @@ Each copy shows when it was taken and which version saved it. **Download** turns
 2. **Period**: all data, or a selected period (the picker works like the dashboard's, without changing the dashboard).
 3. **Group**: all groups or one group.
 4. **Include audit log**: only with all groups, because the log mentions records from every group.
-5. **Include receipt images**: off by default, because files get large.
+5. **Include receipts**: off by default, because files get large.
 6. **Protection**:
    - **Encrypted ZIP (AES-256)**, the default. Open it with [7-Zip](https://www.7-zip.org/) (Windows), [Keka](https://www.keka.io/) (macOS), WinZip, or WinRAR. The built-in Windows and macOS archive tools **cannot** open it and will say the archive is damaged or ask for a password they cannot use. File names inside the archive are visible without the password; the contents are not.
    - **Encrypted SQLite database (SQLCipher 4)**. Stronger password protection, database only. Open it in [DB Browser for SQLite](https://sqlitebrowser.org/): choose **Open Database**, enter the password, and pick **SQLCipher 4 defaults**. With the command-line tool: `sqlcipher file.sqlite`, then `PRAGMA key = 'your export password';`.

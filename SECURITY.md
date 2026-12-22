@@ -6,6 +6,7 @@ Jaybi (called Moliya before 1.3.0) is a private finance vault that runs entirely
 
 | Version | Supported |
 | --- | --- |
+| 2.1.x | Yes |
 | 2.0.x | Yes |
 | 1.7.x | Yes |
 | 1.6.x | Yes |

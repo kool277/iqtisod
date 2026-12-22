@@ -173,8 +173,8 @@
         "notes": { "type": ["string", "null"] },
         "hasReceipt": { "type": "boolean" },
         "receipt": {
-          "description": "Receipt image as a data URL when scope.includesReceipts is true; otherwise null.",
-          "oneOf": [{ "type": "string", "pattern": "^data:image/" }, { "type": "null" }]
+          "description": "Receipt as a base64 data URL (from 2.1.0 any file type, with an optional percent-encoded name parameter) when scope.includesReceipts is true; otherwise null.",
+          "oneOf": [{ "type": "string", "pattern": "^data:[^;,]+(;name=[^;,]+)?;base64," }, { "type": "null" }]
         },
         "createdAt": { "$ref": "#/$defs/timestamp" },
         "updatedAt": { "$ref": "#/$defs/timestamp" }

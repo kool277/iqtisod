@@ -330,7 +330,7 @@ The body decrypts to a standard SQLite 3 database file. Open it with any SQLite 
 
 The connection runs with `PRAGMA foreign_keys = ON` and, from 1.2.0, `PRAGMA secure_delete = ON`, so deleted rows are overwritten with zeros in the database file instead of lingering in free pages.
 
-From 1.3.0 every database the app opens, new or decrypted, is also hardened: `SQLITE_DBCONFIG_DEFENSIVE` on, `trusted_schema` off, `cell_size_check` on, strings and blobs limited to 8 MiB, and `ATTACH` disabled (one attach slot is opened only while `VACUUM` runs; from 1.4.2 the scratch database that builds a SQLite export gets the same settings, with one slot for its source). Before migrating, the app compares `sqlite_master` with the exact set of tables, indexes, triggers, and views that its own migrations create for the stored schema version, and compares the SQL of every one of them, whitespace aside (only triggers and views before 1.4.2). An unknown, missing, or changed object stops the unlock with `SCHEMA_UNKNOWN`, shown as a damaged vault. The same check runs again after a migration, and `PRAGMA quick_check` runs on every open, even when no migration is needed. Other SQLite tools can still read the file normally.
+From 1.3.0 every database the app opens, new or decrypted, is also hardened: `SQLITE_DBCONFIG_DEFENSIVE` on, `trusted_schema` off, `cell_size_check` on, strings and blobs limited to 16 MiB (8 MiB before 2.1.0), and `ATTACH` disabled (one attach slot is opened only while `VACUUM` runs; from 1.4.2 the scratch database that builds a SQLite export gets the same settings, with one slot for its source). Before migrating, the app compares `sqlite_master` with the exact set of tables, indexes, triggers, and views that its own migrations create for the stored schema version, and compares the SQL of every one of them, whitespace aside (only triggers and views before 1.4.2). An unknown, missing, or changed object stops the unlock with `SCHEMA_UNKNOWN`, shown as a damaged vault. The same check runs again after a migration, and `PRAGMA quick_check` runs on every open, even when no migration is needed. Other SQLite tools can still read the file normally.
 
 ### Size limits
 
@@ -339,7 +339,7 @@ From 1.3.0:
 | Item | Limit |
 | --- | --- |
 | Decrypted database | From 1.7.1, nine tenths of the device budget below (1.7.0: all of it), and never less than 48 MiB. A new receipt that would push the data past it is refused (`VAULT_FULL`); pages freed by removed receipts count as room, and once they reach 4 MiB or a quarter of the file, saving compacts the database (`VACUUM`). The app warns from 75% of it (36 MiB when the budget is 48 MiB). Up to 1.6.0 the limit was 48 MiB on every device. |
-| Receipt | 1.5 MB (1,572,864 bytes) decoded. Only `data:image/png`, `image/jpeg`, `image/webp`, or `image/gif` base64 data URLs whose first bytes match that type. SVG and anything else is refused. Receipts already stored by an earlier version are kept as they are. |
+| Receipt | From 2.1.0, 10 MB (10,485,760 bytes) decoded, of any file type: `data:<type>/<subtype>[;name=<percent-encoded file name>];base64,<data>`. The `receipt_policy` setting can lower the size and limit the file extensions for new receipts. Only PNG, JPEG, WebP and GIF whose first bytes match are shown in the page; anything else is only downloaded, as `application/octet-stream`. Up to 2.0.3: 1.5 MB (1,572,864 bytes), only those four image types, without a name. Receipts already stored are kept as they are. |
 | Backup file | From 1.7.0, the device budget below, as a file: `ceil(vault / 3) × 4` bytes of base64 plus 512 KiB for the envelope. Every device accepts at least 72 MiB, the fixed limit of 1.3.0–1.6.0 |
 | Email | 254 characters |
 | Password | 12 to 256 characters for new passwords (see below) |
@@ -444,7 +444,7 @@ Tables unchanged from version 1: `roles`, `groups`, `users`, `categories`, `sett
 | `currencies` | `code`, `minor_unit` (ISO 4217 exponent). A frozen local copy, so the meaning of `amount_minor` never depends on an outside table. Currently USD, UZS, EUR, RUB, all with exponent 2. |
 | `audit_logs` | Append-only, hash-chained log: `seq` (1, 2, 3, …), `id`, `actor_id`, `action`, `entity_type`, `entity_id`, `details` (JSON text), `created_at` (ISO 8601 UTC), `prev_hash`, `hash`. Triggers reject `UPDATE` and `DELETE`. |
 | `schema_migrations` | `version`, `name`, `applied_at`, `app_version` for each migration applied to this database. Version 1 is recorded with null time when the database came from 1.0.0. |
-| `settings` | Key-value text: `vault_name`, `currency` (vault currency), `vault_created_at`, `last_backup_at`. |
+| `settings` | Key-value text: `vault_name`, `currency` (vault currency), `vault_created_at`, `last_backup_at`, and from 2.1.0 `receipt_policy` (JSON `{"maxMb": 1–10, "types": null or [file extensions]}`; missing or unreadable means 10 MB and every type). |
 
 Money: the decimal amount is `amount_minor / 10^minor_unit` in `currency`. Amounts are never stored as floating point. Totals are computed as integer sums per currency. Records in different currencies are never added together; the dashboard totals only the vault currency and lists other currencies separately.
 
@@ -744,7 +744,7 @@ Only Admins can export (`EXPORT_VAULT`). Each export writes one `DATA_EXPORTED` 
 - **Period**: all data, or an inclusive `from`–`to` range on `transaction_date`. The audit log is filtered on the UTC date of `created_at`.
 - **Group**: all groups or one group. With one group, people outside it appear only if they recorded a transaction in it, and their `group_id` is blank.
 - **Audit log**: optional; requires `READ_AUDIT` and all groups, because audit details snapshot records of every group. `auditFirstSeq`/`auditLastSeq` in the metadata let a reader verify the hash chain starting from the first exported row's `prevHash`.
-- **Receipts**: off by default. When off, `receipt` is `null` and SQLite `receipt_data` is `NULL`; `hasReceipt` still says whether one exists.
+- **Receipts**: off by default. From 2.1.0 a receipt can be a data URL of any type, not only `data:image/…`. When off, `receipt` is `null` and SQLite `receipt_data` is `NULL`; `hasReceipt` still says whether one exists.
 - **Never exported**: private safes (tables, metadata, and encrypted contents), password hashes and salts, key wraps, sign-in check secrets, access codes, and any table not on the allowlist below.
 
 ### Files

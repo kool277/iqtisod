@@ -1,3 +1,4 @@
+import { getSetting } from '../db/settings'
 import type { SqlValue } from '../db/sqlite'
 import { ForbiddenError, ValidationError } from '../domain/errors'
 import type {
@@ -14,12 +15,10 @@ import { currentCapacity, growthBudget } from '../lib/capacity'
 import { eachMonth, isIsoDate } from '../lib/dates'
 import { LIMITS } from '../lib/limits'
 import { parseAmount, percentOf } from '../lib/money'
-import { assertReceipt } from '../lib/receipt'
+import { assertReceipt, parseReceiptPolicy, type ReceiptPolicy } from '../lib/receipt'
 import { Permission, canUser, seesAllGroups } from '../rbac'
 import { isCurrency } from '../domain/types'
 import { writeAudit } from './audit.service'
-
-export const MAX_RECEIPT_BYTES = LIMITS.receiptBytes
 
 type LocaleName = 'en' | 'uz-Latn' | 'uz-Cyrl' | 'ru'
 
@@ -60,7 +59,7 @@ function mapEntry(row: Record<string, SqlValue>): LedgerEntry {
     groupName: String(row.group_name),
     date: String(row.transaction_date),
     notes: row.notes == null ? null : String(row.notes),
-    receiptData: row.receipt_data == null ? null : String(row.receipt_data),
+    hasReceipt: Number(row.has_receipt) === 1,
     createdAt: String(row.created_at),
     updatedAt: String(row.updated_at),
     nameEn: String(row.name_en),
@@ -96,7 +95,12 @@ function assertEntryAccess(user: SessionUser, groupId: number): void {
   if (user.groupId !== groupId) throw new ForbiddenError()
 }
 
-type ValidEntry = Omit<TransactionInput, 'amount'> & { amountMinor: number; receiptData: string | null }
+type ValidEntry = Omit<TransactionInput, 'amount'> & { amountMinor: number }
+
+export function receiptPolicy(vault: OpenVault): ReceiptPolicy {
+  assertRead(vault.user)
+  return parseReceiptPolicy(getSetting(vault.db, 'receipt_policy'))
+}
 
 function validateInput(vault: OpenVault, input: TransactionInput, previousReceipt: string | null = null): ValidEntry {
   if (input.type !== 'INCOME' && input.type !== 'EXPENSE') throw new ValidationError('TYPE')
@@ -110,10 +114,10 @@ function validateInput(vault: OpenVault, input: TransactionInput, previousReceip
   assertEntryAccess(vault.user, input.groupId)
   const notes = input.notes.trim()
   if (notes.length > LIMITS.notesChars) throw new ValidationError('NOTES')
-  const receiptData = input.receiptData || null
+  const receiptData = input.receiptData === undefined ? undefined : input.receiptData || null
   // An unchanged receipt was accepted by an earlier version; only new bytes are checked.
   if (receiptData && receiptData !== previousReceipt) {
-    assertReceipt(receiptData)
+    assertReceipt(receiptData, receiptPolicy(vault))
     // Used, not file, size: pages freed by removing receipts take new ones before the file grows.
     if (vault.db.usedBytes() + receiptData.length > growthBudget(currentCapacity()).budgetBytes) throw new ValidationError('VAULT_FULL')
   }
@@ -166,7 +170,7 @@ function snapshotRow(row: Record<string, SqlValue>) {
 
 const ENTRY_SELECT = `SELECT
   t.id, t.type, t.amount_minor, t.currency, t.category_id, t.user_id, t.group_id,
-  t.transaction_date, t.notes, t.receipt_data, t.created_at, t.updated_at,
+  t.transaction_date, t.notes, t.receipt_data IS NOT NULL AS has_receipt, t.created_at, t.updated_at,
   c.name_en, c.name_uz_latn, c.name_uz_cyrl, c.name_ru,
   u.email AS user_email, g.name AS group_name
  FROM transactions t
@@ -192,6 +196,15 @@ export function listTransactions(
   return rows.map(mapEntry)
 }
 
+/** Lists carry only whether a receipt exists: a page of large receipts would not fit in memory twice. */
+export function readReceipt(vault: OpenVault, id: string): string | null {
+  if (!canUser(vault.user, Permission.READ_TRANSACTIONS)) throw new ForbiddenError()
+  const row = vault.db.queryOne('SELECT group_id, receipt_data FROM transactions WHERE id = ?', [id])
+  if (!row) throw new ValidationError('REQUIRED')
+  assertEntryAccess(vault.user, Number(row.group_id))
+  return row.receipt_data == null ? null : String(row.receipt_data)
+}
+
 export function createTransaction(vault: OpenVault, input: TransactionInput): string {
   if (!canUser(vault.user, Permission.CREATE_TRANSACTION)) throw new ForbiddenError()
   const entry = validateInput(vault, input)
@@ -212,7 +225,7 @@ export function createTransaction(vault: OpenVault, input: TransactionInput): st
         entry.groupId,
         entry.date,
         entry.notes || null,
-        entry.receiptData,
+        entry.receiptData ?? null,
         now,
         now,
       ],
@@ -227,13 +240,13 @@ export function updateTransaction(vault: OpenVault, id: string, input: Transacti
   const existing = vault.db.queryOne(SNAPSHOT_SELECT, [id])
   if (!existing) throw new ValidationError('REQUIRED')
   assertEntryAccess(vault.user, Number(existing.group_id))
-  const previousReceipt = vault.db.queryValue('SELECT receipt_data FROM transactions WHERE id = ?', [id])
+  const previousReceipt = input.receiptData ? vault.db.queryValue('SELECT receipt_data FROM transactions WHERE id = ?', [id]) : null
   const entry = validateInput(vault, input, previousReceipt == null ? null : String(previousReceipt))
   vault.db.withTransaction(() => {
     vault.db.exec(
       `UPDATE transactions
        SET type = ?, amount_minor = ?, currency = ?, category_id = ?, group_id = ?, transaction_date = ?,
-           notes = ?, receipt_data = ?, updated_at = ?
+           notes = ?, updated_at = ?
        WHERE id = ?`,
       [
         entry.type,
@@ -243,11 +256,11 @@ export function updateTransaction(vault: OpenVault, id: string, input: Transacti
         entry.groupId,
         entry.date,
         entry.notes || null,
-        entry.receiptData,
         new Date().toISOString(),
         id,
       ],
     )
+    if (entry.receiptData !== undefined) vault.db.exec('UPDATE transactions SET receipt_data = ? WHERE id = ?', [entry.receiptData, id])
     writeAudit(vault.db, vault.user.id, 'TRANSACTION_UPDATED', 'transaction', id, {
       before: snapshotRow(existing),
       after: snapshot(entry),

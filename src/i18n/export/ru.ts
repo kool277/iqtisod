@@ -20,7 +20,7 @@ export const exportRu: ExportMessages = {
   allGroups: 'Все группы',
   includeAudit: 'Добавить журнал аудита',
   includeAuditHelp: 'Доступно при экспорте всех групп.',
-  includeReceipts: 'Добавить изображения чеков (JSON, JSON Lines, SQLite)',
+  includeReceipts: 'Добавить чеки (JSON, JSON Lines, SQLite)',
   protection: 'Защита',
   protectionZip: 'Зашифрованный ZIP (AES-256)',
   protectionZipHelp: 'Открывается в 7-Zip, WinZip, WinRAR или Keka. Встроенные архиваторы Windows и macOS его не откроют. Шифрование ZIP быстро перебирается, поэтому нужен надёжный пароль: используйте созданный.',

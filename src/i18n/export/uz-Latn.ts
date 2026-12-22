@@ -20,7 +20,7 @@ export const exportUzLatn: ExportMessages = {
   allGroups: 'Barcha guruhlar',
   includeAudit: 'Audit jurnalini qoʻshish',
   includeAuditHelp: 'Barcha guruhlar eksport qilinganda mavjud.',
-  includeReceipts: 'Chek rasmlarini qoʻshish (JSON, JSON Lines, SQLite)',
+  includeReceipts: 'Cheklarni qoʻshish (JSON, JSON Lines, SQLite)',
   protection: 'Himoya',
   protectionZip: 'Shifrlangan ZIP (AES-256)',
   protectionZipHelp: '7-Zip, WinZip, WinRAR yoki Keka bilan ochiladi. Windows va macOS ichidagi arxiv vositalari uni ocha olmaydi. ZIP shifrini tez taxmin qilish mumkin, shuning uchun kuchli parol kerak: yaratilganidan foydalaning.',

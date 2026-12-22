@@ -304,7 +304,7 @@ Menejer va administratorlar daromad va xarajatlarni **Daftar** sahifasida (**Tra
 | **Valyuta** | Oʻzgartirmasangiz, seyf valyutasi. [Valyutalar](#currencies) boʻlimiga qarang. |
 | **Guruh** | Faqat bir nechta guruhni koʻra olsangiz chiqadi. |
 | **Izoh** | Ixtiyoriy, 2 000 tagacha belgi. |
-| **Chek** | Ixtiyoriy, 1,5 MB gacha PNG, JPEG, WebP yoki GIF rasm. **Chekni koʻrish** uni tekshirishga, **Chekni olib tashlash** esa olib tashlashga yordam beradi. |
+| **Chek** | Ixtiyoriy, istalgan turdagi fayl, 10 MB gacha, agar administrator boshqa cheklov qoʻymagan boʻlsa. **Chekni koʻrish** rasmni koʻrsatadi, **Chekni yuklab olish** faylni saqlaydi, **Chekni olib tashlash** esa uni olib tashlaydi. |
 
 <a id="edit-record"></a>
 ### Oʻzgartirish va oʻchirish
@@ -624,6 +624,7 @@ Administratorlar butun seyf uchun parametrlarni **Sozlamalar** sahifasida oʻzga
 [Sozlamalarni ochish](https://jaybi.uz/#/app/settings)
 
 - **Seyf nomi** va **Seyf valyutasi**, soʻng **Sozlamalarni saqlash**. Jami summalar faqat seyf valyutasidagi yozuvlarni hisoblaydi.
+- **Cheklar**: **Chekning eng katta hajmi (MB)**, 1 dan 10 gacha, hamda **Barcha fayl turlari** yoki **Faqat shu turlar** — kengaytmalar roʻyxati, masalan `jpg, png, pdf`. Seyfdagi mavjud cheklar saqlanib qoladi.
 - **Toifalar**: daromad va xarajat toifalarini har bir tildagi nomi bilan qoʻshish, qayta nomlash yoki olib tashlash. Boʻsh tarjima oʻrniga inglizcha nom ishlatiladi. Yozuvlarda ishlatilgan toifani olib tashlab boʻlmaydi.
 - **Versiya haqida**: ilova versiyasi, yigʻma, maʼlumotlar formati va seyf qachon yaratilgani. Muammo haqida xabar berganda shularni aytib oʻting.
 

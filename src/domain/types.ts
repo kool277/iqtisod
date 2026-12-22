@@ -118,7 +118,7 @@ export type LedgerEntry = {
   groupName: string
   date: string
   notes: string | null
-  receiptData: string | null
+  hasReceipt: boolean
   createdAt: string
   updatedAt: string
   nameEn: string
@@ -135,7 +135,8 @@ export type TransactionInput = {
   groupId: number
   date: string
   notes: string
-  receiptData: string | null
+  /** A data URL, or `null` for none. Left out of an update, the stored receipt stays. */
+  receiptData?: string | null
 }
 
 export type DateRange = {

@@ -2,6 +2,7 @@ import { Paperclip } from 'lucide-react'
 import { useCallback, useMemo, useState, type FormEvent } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { PeriodPicker } from './PeriodPicker'
+import { ReceiptField, ReceiptPreview, downloadReceipt } from './Receipt'
 import { DataTable, type Column } from './table/DataTable'
 import type { FilterState } from './table/model'
 import { Button, Field, Notice, controlClass } from './ui'
@@ -15,15 +16,15 @@ import { toIsoDate } from '../lib/dates'
 import { LIMITS } from '../lib/limits'
 import { LEDGER_GROUP_PARAM, linkedGroup } from '../lib/ledger-link'
 import { formatIsoDate, formatMoney, formatWhen, minorToDecimal } from '../lib/money'
-import { RECEIPT_ACCEPT, RECEIPT_TYPES } from '../lib/receipt'
+import { canPreviewReceipt } from '../lib/receipt'
 import { Permission, canUser } from '../rbac'
 import {
-  MAX_RECEIPT_BYTES,
   categoryLabel,
   createTransaction,
   deleteTransaction,
   listCategories,
   listTransactions,
+  readReceipt,
   updateTransaction,
 } from '../services/finance.service'
 import { listGroups } from '../services/group.service'
@@ -37,7 +38,6 @@ function inputOf(entry: LedgerEntry): TransactionInput {
     groupId: entry.groupId,
     date: entry.date,
     notes: entry.notes ?? '',
-    receiptData: entry.receiptData,
   }
 }
 
@@ -48,6 +48,8 @@ export function Timeline() {
   const [typeFilter, setTypeFilter] = useState<EntryType | 'ALL'>('ALL')
   const [composer, setComposer] = useState<'new' | LedgerEntry | null>(null)
   const [pendingDelete, setPendingDelete] = useState<string | null>(null)
+  const [shownReceipt, setShownReceipt] = useState<string | null>(null)
+  const closeReceipt = useCallback(() => setShownReceipt(null), [])
   const [error, setError] = useState<string | null>(null)
   const entries = useMemo(
     () => query((vault) => listTransactions(vault, range, typeFilter)),
@@ -69,6 +71,16 @@ export function Timeline() {
     (entry: LedgerEntry, change: Partial<TransactionInput>) =>
       run((vault) => updateTransaction(vault, entry.id, { ...inputOf(entry), ...change }), { dirty: true }),
     [run],
+  )
+
+  const openReceipt = useCallback(
+    (id: string) => {
+      const receipt = query((vault) => readReceipt(vault, id))
+      if (!receipt) return
+      if (canPreviewReceipt(receipt)) setShownReceipt(receipt)
+      else downloadReceipt(receipt)
+    },
+    [query],
   )
 
   const columns = useMemo<Column<LedgerEntry>[]>(() => {
@@ -198,17 +210,17 @@ export function Timeline() {
         header: t('tx.receipt'),
         hidden: true,
         cell: (entry) =>
-          entry.receiptData ? (
-            <span className="inline-flex items-center gap-1 text-muted">
+          entry.hasReceipt ? (
+            <button type="button" data-testid={`receipt-${entry.id}`} className="inline-flex items-center gap-1 text-pine-ink underline" aria-label={t('tx.viewReceipt')} onClick={() => openReceipt(entry.id)}>
               <Paperclip size={13} aria-hidden="true" />
               {t('table.yes')}
-            </span>
+            </button>
           ) : (
             <span className="text-muted">—</span>
           ),
-        sort: { type: 'number', value: (entry) => (entry.receiptData ? 1 : 0) },
-        filter: { kind: 'select', value: (entry) => (entry.receiptData ? 'yes' : 'no'), options: [{ value: 'yes', label: t('table.yes') }, { value: 'no', label: t('table.no') }] },
-        exportAs: { kind: 'boolean', value: (entry) => entry.receiptData != null },
+        sort: { type: 'number', value: (entry) => (entry.hasReceipt ? 1 : 0) },
+        filter: { kind: 'select', value: (entry) => (entry.hasReceipt ? 'yes' : 'no'), options: [{ value: 'yes', label: t('table.yes') }, { value: 'no', label: t('table.no') }] },
+        exportAs: { kind: 'boolean', value: (entry) => entry.hasReceipt },
       },
       {
         id: 'created',
@@ -229,7 +241,7 @@ export function Timeline() {
         exportAs: { kind: 'when', value: (entry) => entry.updatedAt },
       },
     ]
-  }, [t, locale, categories, groups, currency, canEdit, patch])
+  }, [t, locale, categories, groups, currency, canEdit, patch, openReceipt])
 
   const bulkDelete = useMemo(
     () =>
@@ -365,6 +377,7 @@ export function Timeline() {
         }
         defaultSort={[]}
       />
+      {shownReceipt ? <ReceiptPreview receipt={shownReceipt} onClose={closeReceipt} /> : null}
     </div>
   )
 }
@@ -392,34 +405,14 @@ function TransactionForm({
   const [date, setDate] = useState(initial?.date ?? toIsoDate(new Date()))
   const [notes, setNotes] = useState(initial?.notes ?? '')
   const [entryCurrency, setEntryCurrency] = useState(initial?.currency ?? currency)
-  const [receipt, setReceipt] = useState<string | null>(initial?.receiptData ?? null)
-  const [preview, setPreview] = useState(false)
+  const [receipt, setReceipt] = useState<string | null | undefined>(undefined)
   const [error, setError] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
+  const [reading, setReading] = useState(false)
   const matching = categories.filter((category) => category.type === type)
   const selectedCategory = matching.some((category) => String(category.id) === categoryId)
     ? categoryId
     : String(matching[0]?.id ?? '')
-
-  async function onFile(file: File | undefined) {
-    if (!file) return
-    if (file.size > MAX_RECEIPT_BYTES) {
-      setError(t('tx.receiptTooLarge'))
-      return
-    }
-    if (!(RECEIPT_TYPES as readonly string[]).includes(file.type)) {
-      setError(t('securityErrors.RECEIPT_TYPE'))
-      return
-    }
-    const dataUrl = await new Promise<string>((resolve, reject) => {
-      const reader = new FileReader()
-      reader.onload = () => resolve(String(reader.result))
-      reader.onerror = () => reject(reader.error)
-      reader.readAsDataURL(file)
-    })
-    setReceipt(dataUrl)
-    setError(null)
-  }
 
   async function submit(event: FormEvent) {
     event.preventDefault()
@@ -490,35 +483,18 @@ function TransactionForm({
           </Field>
         ) : null}
         <Field label={t('common.notes')}>
-          <textarea data-testid="tx-notes" className={controlClass} rows={3} value={notes} onChange={(event) => setNotes(event.target.value)} />
+          <textarea data-testid="tx-notes" className={controlClass} rows={3} maxLength={LIMITS.notesChars} value={notes} onChange={(event) => setNotes(event.target.value)} />
         </Field>
-        <Field label={t('tx.receipt')}>
-          <input data-testid="tx-receipt" type="file" accept={RECEIPT_ACCEPT} className="block w-full text-sm" onChange={(event) => void onFile(event.target.files?.[0])} />
-          {receipt ? (
-            <span className="mt-2 flex gap-2">
-              <Button variant="quiet" onClick={() => setPreview(true)}>
-                {t('tx.viewReceipt')}
-              </Button>
-              <Button variant="ghost" onClick={() => setReceipt(null)}>
-                {t('tx.removeReceipt')}
-              </Button>
-            </span>
-          ) : null}
-        </Field>
+        <ReceiptField entryId={initial?.hasReceipt ? initial.id : null} value={receipt} onChange={setReceipt} onError={setError} onReading={setReading} />
       </div>
       <div className="flex gap-2">
-        <Button type="submit" data-testid="tx-save" disabled={pending}>
+        <Button type="submit" data-testid="tx-save" disabled={pending || reading}>
           {initial ? t('tx.update') : t('common.save')}
         </Button>
         <Button variant="quiet" onClick={onCancel}>
           {t('common.cancel')}
         </Button>
       </div>
-      {preview && receipt ? (
-        <div className="fixed inset-0 z-20 grid place-items-center bg-[#1d1a15]/60 p-6" onClick={() => setPreview(false)}>
-          <img src={receipt} alt="" className="max-h-[80vh] max-w-full rounded-2xl" />
-        </div>
-      ) : null}
     </form>
   )
 }

@@ -6,7 +6,7 @@ export const LIMITS = {
   passwordMax: 256,
   nameChars: 80,
   notesChars: 2000,
-  receiptBytes: Math.floor(1.5 * MIB),
+  receiptBytes: 10 * MIB,
   /** The smallest growth budget on any device; the device's own budget is in `src/lib/capacity.ts`. */
   databaseBudgetBytes: 48 * MIB,
   databaseWarnBytes: 36 * MIB,
@@ -14,7 +14,8 @@ export const LIMITS = {
   importFileBytes: 72 * MIB,
   /** `ENGINE_MAX_BYTES` in `src/lib/capacity.ts` plus the GCM tag: no device can open a larger vault. */
   ciphertextBytes: 640 * MIB + 16,
-  sqliteValueBytes: 8 * MIB,
+  /** Holds a receipt of `receiptBytes` as base64 (14 MiB) with the rest of its row. */
+  sqliteValueBytes: 16 * MIB,
   jsonDepth: 8,
   wraps: 256,
   grants: 64,

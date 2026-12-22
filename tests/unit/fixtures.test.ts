@@ -73,7 +73,7 @@ function ledger(vault: OpenVault) {
       group: entry.groupName,
       date: entry.date,
       notes: entry.notes,
-      hasReceipt: entry.receiptData !== null,
+      hasReceipt: entry.hasReceipt,
       userEmail: entry.userEmail,
     }))
     .sort((left, right) => left.id.localeCompare(right.id))
