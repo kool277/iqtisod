@@ -94,12 +94,26 @@ export function percentOf(numerator: number, denominator: number, decimals = 1):
   return Number(scaled) / Number(scale)
 }
 
+// CLDR's Uzbek (Latin) abbreviations, as they stand inside a date.
+const UZ_LATIN_MONTHS = ['yan', 'fev', 'mar', 'apr', 'may', 'iyn', 'iyl', 'avg', 'sen', 'okt', 'noy', 'dek']
+const UZ_LATIN_COMPACT: Record<string, string> = { 'минг': 'ming', 'млн': 'mln', 'млрд': 'mlrd', 'трлн': 'trln' }
+
+let lacksUzLatin: boolean | undefined
+
+/** Chromium ships no Uzbek (Latin) data yet claims to support it, and writes "2026 M12 22" and "1,234.5". */
+function uzLatinMissing(): boolean {
+  lacksUzLatin ??= /\d/.test(new Intl.DateTimeFormat('uz-Latn-UZ', { month: 'short' }).format(new Date(2026, 11, 1)))
+  return lacksUzLatin
+}
+
+/** For numbers and sorting. Dates go through the functions below. */
 export function intlLocale(locale: Locale): string {
   switch (locale) {
     case 'ru':
       return 'ru-RU'
     case 'uz-Latn':
-      return 'uz-Latn-UZ'
+      // Uzbek (Cyrillic) groups digits and places currencies the same way, and Chromium has its data.
+      return uzLatinMissing() ? 'uz-Cyrl-UZ' : 'uz-Latn-UZ'
     case 'uz-Cyrl':
       return 'uz-Cyrl-UZ'
     default:
@@ -126,11 +140,41 @@ export function formatMoney(minor: number, currency: string, locale: Locale): st
 export function formatIsoDate(iso: string, locale: Locale): string {
   const [year, month, day] = iso.split('-').map(Number)
   const date = new Date(year, (month ?? 1) - 1, day ?? 1)
+  return mediumDate(date, locale)
+}
+
+function mediumDate(date: Date, locale: Locale): string {
+  if (locale === 'uz-Latn' && uzLatinMissing()) return `${date.getDate()}-${UZ_LATIN_MONTHS[date.getMonth()]}, ${date.getFullYear()}`
   return new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: 'medium' }).format(date)
+}
+
+/** The short name of a `YYYY-MM` month, for chart axes. */
+export function formatMonth(month: string, locale: Locale): string {
+  const [year, number] = month.split('-').map(Number)
+  if (locale === 'uz-Latn' && uzLatinMissing()) {
+    const name = UZ_LATIN_MONTHS[number - 1]
+    return name[0].toUpperCase() + name.slice(1)
+  }
+  return new Intl.DateTimeFormat(intlLocale(locale), { month: 'short' }).format(new Date(year, number - 1, 1))
+}
+
+/** Short numbers for chart axes, such as "1.2M". */
+export function compactNumber(locale: Locale): (value: number) => string {
+  const format = new Intl.NumberFormat(intlLocale(locale), { notation: 'compact', maximumFractionDigits: 1 })
+  if (locale !== 'uz-Latn' || !uzLatinMissing()) return (value) => format.format(value)
+  return (value) =>
+    format
+      .formatToParts(value)
+      .map((part) => (part.type === 'compact' ? ` ${UZ_LATIN_COMPACT[part.value] ?? part.value}` : part.type === 'literal' ? '' : part.value))
+      .join('')
 }
 
 export function formatWhen(value: string, locale: Locale): string {
   const date = new Date(value.includes('T') ? value : value.replace(' ', 'T') + 'Z')
   if (Number.isNaN(date.getTime())) return value
+  if (locale === 'uz-Latn' && uzLatinMissing()) {
+    const time = [date.getHours(), date.getMinutes()].map((part) => String(part).padStart(2, '0')).join(':')
+    return `${mediumDate(date, locale)}, ${time}`
+  }
   return new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: 'medium', timeStyle: 'short' }).format(date)
 }
