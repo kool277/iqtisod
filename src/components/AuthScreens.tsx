@@ -4,6 +4,7 @@ import { PasswordHint, ThrottleNotice } from './auth/AuthBits'
 import { SignInCheckStep } from './auth/SignInCheckStep'
 import { KeysCatalog } from './keys/KeysCatalog'
 import { BrandLockup } from './Brand'
+import { PocketScene } from './motion/PocketScene'
 import { Preferences } from './Preferences'
 import { Button, Field, Notice, controlClass } from './ui'
 import { useI18n } from '../context/I18nContext'
@@ -86,12 +87,13 @@ export function AuthFrame({ children }: { children: ReactNode }) {
   const { t } = useI18n()
   return (
     <div className="grid min-h-screen lg:grid-cols-[minmax(0,1.1fr)_minmax(320px,0.9fr)]">
-      <section className="hidden flex-col justify-between border-r border-line bg-card p-12 lg:flex">
+      <section className="hidden flex-col justify-between border-r border-line bg-card p-12 lg:sticky lg:top-0 lg:flex lg:h-screen">
         <BrandLockup size="lg" />
+        <PocketScene className="-mx-6 my-4 min-h-0 flex-1" />
         <div>
           <h1 className="max-w-lg font-display text-6xl leading-[1.05]">{t('app.tagline')}</h1>
         </div>
-        <div>
+        <div className="mt-6">
           <p className="max-w-sm text-sm text-muted">{t('app.localOnly')}</p>
           <p className="mt-3 text-xs text-muted">v{APP_VERSION}</p>
         </div>
@@ -326,6 +328,7 @@ export function LoginPage() {
 
   return (
     <AuthFrame>
+      <PocketScene className="mb-4 h-44 lg:hidden" />
       <BrandLockup className="lg:hidden" />
       <h2 className="mt-2 font-display text-4xl">{t('login.title')}</h2>
       <p className="mt-2 text-sm text-muted">{t('login.subtitle')}</p>

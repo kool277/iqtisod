@@ -8,6 +8,7 @@ import type { CardItem, SecureItem } from '../../domain/safes'
 import { subscriptionSummary } from '../../domain/subscriptions'
 import { formatIsoDate, formatMoney, formatWhen } from '../../lib/money'
 import { createSafe, listOpenItems, listSafes, type SafeSummary } from '../../services/safe.service'
+import { useTilt } from '../motion/useTilt'
 import { Button, Panel, controlClass } from '../ui'
 import { ExpiryBadge, ItemLine } from './ItemBits'
 import { EMPTY_SAFE, SafeForm } from './SafeForm'
@@ -238,6 +239,7 @@ function SafesOverview() {
 
 function SafeCard({ safe }: { safe: SafeSummary }) {
   const { t } = useI18n()
+  const tilt = useTilt(8)
   const meta = safe.meta
   if (!meta) {
     return (
@@ -250,7 +252,8 @@ function SafeCard({ safe }: { safe: SafeSummary }) {
     <Link
       to={`/app/safes/${safe.id}`}
       data-testid="safe-card"
-      className={`flex min-w-0 flex-col gap-3 rounded-[20px] bg-card shadow-card p-5 transition hover:bg-fill ${meta.archived ? 'opacity-70' : ''}`}
+      {...tilt}
+      className={`tilt flex min-w-0 flex-col gap-3 rounded-[20px] bg-card shadow-card p-5 hover:bg-fill ${meta.archived ? 'opacity-70' : ''}`}
     >
       <span className="flex min-w-0 items-start gap-3">
         <SafeGlyph icon={meta.icon} color={meta.color} />

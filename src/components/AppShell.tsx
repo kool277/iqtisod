@@ -204,7 +204,7 @@ export function AppShell() {
                     `flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-[10px] px-2 py-1.5 text-sm md:h-9 md:py-0 ${collapsed ? 'md:w-9 md:justify-center md:px-0' : ''} ${isActive ? 'bg-accent font-medium text-on-accent' : 'text-ink hover:bg-fill'}`
                   }
                 >
-                  <span aria-hidden="true" className={`grid size-6 shrink-0 place-items-center rounded-[7px] text-white ${link.tint}`}>
+                  <span aria-hidden="true" className={`nav-tile grid size-6 shrink-0 place-items-center rounded-[7px] text-white ${link.tint}`}>
                     <Icon size={15} strokeWidth={2.25} />
                   </span>
                   <span className={collapsed ? 'md:sr-only' : 'truncate'}>{label}</span>

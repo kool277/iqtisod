@@ -1,0 +1,376 @@
+/*
+ * 3D motion, in plain CSS transforms: no library, and nothing the CSP would refuse.
+ * A transformed element becomes the containing block of `position: fixed` children, so nothing here
+ * keeps a transform on an ancestor of a dialog once its entrance has ended (`backwards`, never `forwards`).
+ */
+
+@property --tilt-x {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@property --tilt-y {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+/* Cards that lean toward the pointer (useTilt sets the variables). */
+.tilt {
+  position: relative;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.15s,
+    box-shadow 0.35s;
+}
+
+.tilt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgb(0 113 227 / 0.07), transparent 60%);
+  transition: opacity 0.35s;
+}
+
+.dark .tilt::after {
+  background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgb(255 255 255 / 0.08), transparent 60%);
+}
+
+.tilt[data-tilting] {
+  transform: perspective(700px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) scale(1.02);
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.05), 0 18px 36px -12px rgb(0 0 0 / 0.28);
+  z-index: 1;
+}
+
+.dark .tilt[data-tilting] {
+  box-shadow: 0 0 0 0.5px rgb(255 255 255 / 0.12), 0 18px 36px -12px rgb(0 0 0 / 0.9);
+}
+
+.tilt[data-tilting]::after {
+  opacity: 1;
+}
+
+@keyframes card-unfold {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translateY(1.25rem) rotateX(-38deg);
+  }
+}
+
+.card-unfold {
+  transform-origin: 50% 0;
+  animation: card-unfold 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--order, 0) * 70ms) backwards;
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: perspective(1100px) translate3d(0, 1.5rem, -90px) rotateX(-14deg);
+  }
+}
+
+.dialog-in {
+  animation: dialog-in 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.backdrop-in {
+  animation: backdrop-in 0.2s ease-out backwards;
+}
+
+@keyframes tile-turn {
+  from {
+    transform: perspective(160px) rotateY(-180deg);
+  }
+}
+
+[aria-current="page"] > .nav-tile {
+  animation: tile-turn 0.55s cubic-bezier(0.3, 1.2, 0.4, 1) backwards;
+}
+
+/* The bank card in a safe. */
+.bank-card {
+  perspective: 900px;
+  aspect-ratio: 1.586;
+}
+
+.bank-card-lean {
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition:
+    --tilt-x 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    --tilt-y 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.bank-card-body {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.3, 1.1, 0.4, 1);
+}
+
+.bank-card[data-flipped] .bank-card-body {
+  transform: rotateY(180deg);
+}
+
+.bank-card-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  color: #fff;
+  background: linear-gradient(135deg, #0a5fc4, #3634a3 60%, #6d2f9c);
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.25), 0 14px 28px -12px rgb(0 0 0 / 0.5);
+}
+
+.bank-card-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--glare-x, 20%) var(--glare-y, 0%), rgb(255 255 255 / 0.28), transparent 55%);
+}
+
+.bank-card-back {
+  transform: rotateY(180deg);
+}
+
+/* The pocket on the sign-in screens. Sizes are in em, and the em follows the space there is. */
+.pocket-scene {
+  container-type: size;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pocket-view {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  font-size: min(4.4cqw, 5.4cqh, 26px);
+  perspective: 46em;
+}
+
+.pocket-lean,
+.pocket-stage,
+.pocket-item,
+.pocket-coin {
+  transform-style: preserve-3d;
+}
+
+.pocket-lean {
+  transform: translateY(0.9em) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition:
+    --tilt-x 0.6s ease-out,
+    --tilt-y 0.6s ease-out;
+}
+
+@keyframes pocket-sway {
+  from {
+    transform: rotateX(-10deg) rotateY(-30deg);
+  }
+  to {
+    transform: rotateX(-16deg) rotateY(24deg);
+  }
+}
+
+.pocket-stage {
+  position: relative;
+  width: 13em;
+  height: 9em;
+  transform: rotateX(-13deg) rotateY(-24deg);
+  animation: pocket-sway 8s ease-in-out infinite alternate;
+}
+
+.pocket-stage * {
+  position: absolute;
+}
+
+.pocket-back,
+.pocket-wall,
+.pocket-front {
+  inset: 0;
+  border-radius: 1em 1em 2.4em 2.4em;
+}
+
+.pocket-back {
+  background: #003e80;
+  transform: translateZ(-1.2em);
+}
+
+.pocket-wall {
+  top: 1.6em;
+  border: 0.4em solid #00509f;
+  border-top: 0;
+  transform: translateZ(var(--z));
+}
+
+.pocket-front {
+  top: 1.6em;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(160deg, #3b9bff, #0071e3 55%, #0058b8);
+  color: #fff;
+  transform: translateZ(1.2em);
+}
+
+.pocket-stitch {
+  inset: 0.45em;
+  border: 0.09em dashed rgb(255 255 255 / 0.6);
+  border-radius: 0.65em 0.65em 2em 2em;
+}
+
+.pocket-mark {
+  font-family: var(--app-font-brand);
+  font-size: 2.8em;
+  line-height: 1;
+}
+
+@keyframes pocket-rise {
+  from {
+    transform: translate3d(0, 1em, var(--z));
+  }
+}
+
+@keyframes pocket-bob {
+  to {
+    transform: translate3d(0, calc(var(--y) - 0.5em), var(--z));
+  }
+}
+
+.pocket-item {
+  left: 1.1em;
+  width: 10.8em;
+  height: 6.8em;
+  transform: translate3d(0, var(--y), var(--z));
+  animation:
+    pocket-rise 1.1s cubic-bezier(0.2, 1.1, 0.3, 1) calc(var(--order) * 140ms) backwards,
+    pocket-bob 3.4s ease-in-out calc(1.2s + var(--order) * 420ms) infinite alternate;
+}
+
+.pocket-sheet {
+  inset: 0;
+  border-radius: 0.7em;
+  background: var(--edge);
+  transform: translateZ(var(--dz));
+}
+
+.pocket-sheet[data-face] {
+  background: linear-gradient(135deg, var(--light), var(--edge));
+  box-shadow: inset 0 0 0 0.05em rgb(255 255 255 / 0.35);
+}
+
+.pocket-chip {
+  top: 1em;
+  left: 0.9em;
+  width: 1.5em;
+  height: 1.1em;
+  border-radius: 0.25em;
+  background: linear-gradient(135deg, #ffe9a8, #d9a520);
+}
+
+.pocket-line {
+  top: 1.35em;
+  right: 0.9em;
+  width: 3em;
+  height: 0.4em;
+  border-radius: 1em;
+  background: rgb(255 255 255 / 0.65);
+}
+
+.pocket-coin {
+  left: 0;
+  width: 3.2em;
+  height: 3.2em;
+  transform: translate3d(var(--x), var(--y), var(--z)) rotateY(25deg);
+  animation: pocket-spin 5s linear infinite;
+}
+
+@keyframes pocket-spin {
+  0% {
+    transform: translate3d(var(--x), var(--y), var(--z)) rotateY(0deg);
+  }
+  50% {
+    transform: translate3d(var(--x), calc(var(--y) - 0.8em), var(--z)) rotateY(180deg);
+  }
+  100% {
+    transform: translate3d(var(--x), var(--y), var(--z)) rotateY(360deg);
+  }
+}
+
+.pocket-coin:last-child {
+  animation-duration: 7s;
+  animation-direction: reverse;
+}
+
+.pocket-disc {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #c98a00;
+  transform: translateZ(var(--dz)) rotateY(var(--turn, 0deg));
+}
+
+.pocket-disc[data-face] {
+  background: radial-gradient(circle at 32% 28%, #fff3c4, #ffcc33 45%, #e89f00);
+  color: #a86a00;
+}
+
+.pocket-disc[data-face]::before {
+  content: "";
+  position: absolute;
+  inset: 0.3em;
+  border: 0.12em solid currentColor;
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+/* Flat discs vanish when seen edge on; this strip across the middle is what shows then. */
+.pocket-rim {
+  top: 0;
+  left: 1.4em;
+  width: 0.4em;
+  height: 3.2em;
+  background: linear-gradient(#e89f00, #ffcc33 35%, #c98a00);
+  transform: rotateY(90deg);
+}
+
+.pocket-shadow {
+  left: -2em;
+  bottom: -7.6em;
+  width: 17em;
+  height: 12em;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.26), transparent);
+  transform: rotateX(90deg);
+}
+
+.dark .pocket-shadow {
+  background: radial-gradient(closest-side, rgb(0 113 227 / 0.35), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-unfold,
+  .dialog-in,
+  .backdrop-in,
+  [aria-current="page"] > .nav-tile,
+  .pocket-stage,
+  .pocket-item,
+  .pocket-coin {
+    animation: none;
+  }
+
+  .bank-card-body {
+    transition: none;
+  }
+}
