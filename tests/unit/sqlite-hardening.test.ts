@@ -52,9 +52,9 @@ describe('SQLite connection hardening', () => {
     expectAttachRefused(await track(openRawFixtureDatabase(fixtureByPath('v1/business-uzs'))))
   })
 
-  it('refuses strings and blobs larger than 8 MiB', async () => {
+  it('refuses strings and blobs larger than 16 MiB', async () => {
     const db = await track(SqlDatabase.openEmpty())
-    expect(LIMITS.sqliteValueBytes).toBe(8 * 1024 * 1024)
+    expect(LIMITS.sqliteValueBytes).toBe(16 * 1024 * 1024)
     expect(db.queryValue('SELECT length(zeroblob(?))', [LIMITS.sqliteValueBytes])).toBe(LIMITS.sqliteValueBytes)
     expect(() => db.queryValue('SELECT length(zeroblob(?))', [LIMITS.sqliteValueBytes + 1])).toThrow(/too big/i)
     expect(() => db.queryValue('SELECT length(randomblob(?))', [LIMITS.sqliteValueBytes + 1])).toThrow(/too big/i)

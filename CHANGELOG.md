@@ -6,6 +6,27 @@ Data formats are versioned separately from the app. Each release lists the forma
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-22
+
+Reads backup and record versions 1–3 and schema versions 1–5, and writes the same formats as 2.0.3. 2.0.3 opens what 2.1.0 saves, except that it cannot list a period that has a receipt larger than about 6 MB, and shows a receipt that is not an image as a broken picture. Export format 1 is unchanged, except that a receipt in it can now be any type of file.
+
+### Added
+
+- **Receipts of any type, up to 10 MB.** A receipt can be a PDF, a document, a photo in any format or any other file; before, only PNG, JPEG, WebP and GIF images up to 1.5 MB were taken. The file keeps its name, shown with its size in the record's form.
+- **Receipt limits in Settings.** Admins choose the largest receipt (1 to 10 MB) and either all file types or a list of extensions. Existing receipts stay, and the change is written to the audit log.
+- **Download receipt**, for every receipt. Images can still be viewed in the app; other files are only downloaded, never opened as a page.
+- People who can only view records can open a receipt from the **Receipt** column of the transactions table.
+
+### Fixed
+
+- **Updates reach the site again.** Every deployment since 2 November had failed its checks, for the two reasons below, so the site stayed on that day's build of 2.0.3.
+- The code for PDF export was loaded on every page. A Vite update had moved a small helper that every page needs into the same file.
+- Dependencies with published security advisories (DOMPurify, which the app does not include, and minimatch) are updated.
+- A refused receipt no longer looks attached in the file field, and the same file can be chosen again after removing it.
+- The receipt picture closes with Esc and has a close button.
+- The transactions list no longer loads every receipt into memory, only the one that is opened.
+- The notes field stops at 2,000 characters instead of refusing the record when it is saved.
+
 ## [2.0.3] - 2026-10-29
 
 Reads backup and record versions 1–3 and schema versions 1–5, and writes the same formats as 2.0.2, so 2.0.2 opens everything 2.0.3 saves.
@@ -485,7 +506,8 @@ Writes backup, record, and schema version 1.
 - Audit log, encrypted `.moliya` backups, day and night themes, and a collapsible sidebar.
 - Deployment to GitHub Pages.
 
-[Unreleased]: https://github.com/kool277/iqtisod/compare/v2.0.3...HEAD
+[Unreleased]: https://github.com/kool277/iqtisod/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/kool277/iqtisod/compare/v2.0.3...v2.1.0
 [2.0.3]: https://github.com/kool277/iqtisod/compare/v2.0.2...v2.0.3
 [2.0.2]: https://github.com/kool277/iqtisod/compare/v2.0.1...v2.0.2
 [2.0.1]: https://github.com/kool277/iqtisod/compare/v2.0.0...v2.0.1

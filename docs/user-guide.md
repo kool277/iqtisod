@@ -304,7 +304,7 @@ Managers and Admins record income and expenses on the **Ledger** page (menu item
 | **Currency** | The vault currency unless you change it. See [Currencies](#currencies). |
 | **Group** | Only shown if you can see more than one group. |
 | **Notes** | Optional, up to 2,000 characters. |
-| **Receipt** | Optional PNG, JPEG, WebP or GIF image up to 1.5 MB. **View receipt** checks it; **Remove receipt** drops it. |
+| **Receipt** | Optional file of any type, up to 10 MB, unless an admin set other limits. **View receipt** shows an image, **Download receipt** saves the file, and **Remove receipt** drops it. |
 
 <a id="edit-record"></a>
 ### Changing and deleting
@@ -624,6 +624,7 @@ Admins change options for the whole vault on **Settings**.
 [Open Settings](https://jaybi.uz/#/app/settings)
 
 - **Vault name** and **Vault currency**, then **Save settings**. Totals only count records in the vault currency.
+- **Receipts**: the **Largest receipt (MB)**, from 1 to 10, and **All file types** or **Only these types**, a list of file extensions such as `jpg, png, pdf`. Receipts already in the vault stay.
 - **Categories**: add, rename or remove income and expense categories, with a name in each language. A blank translation uses the English name. A category that records use cannot be removed.
 - **About this version**: the app version, build, data format and when the vault was created. Mention these when you report a problem.
 

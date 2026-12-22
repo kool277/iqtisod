@@ -22,7 +22,7 @@ export function buildReadme(meta: ExportMeta, files: string[], protection: Prote
     `Period: ${meta.scope.from && meta.scope.to ? `${meta.scope.from} to ${meta.scope.to}` : 'all data'}`,
     `Group: ${meta.scope.groupName ?? 'all groups'}`,
     `Audit log included: ${meta.scope.includesAudit ? 'yes' : 'no'}`,
-    `Receipt images included: ${meta.scope.includesReceipts ? 'yes' : 'no'}`,
+    `Receipts included: ${meta.scope.includesReceipts ? 'yes' : 'no'}`,
     '',
     'Files',
     '-----',

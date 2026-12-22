@@ -18,7 +18,7 @@ export const exportEn = {
   allGroups: 'All groups',
   includeAudit: 'Include audit log',
   includeAuditHelp: 'Available when exporting all groups.',
-  includeReceipts: 'Include receipt images (JSON, JSON Lines, SQLite)',
+  includeReceipts: 'Include receipts (JSON, JSON Lines, SQLite)',
   protection: 'Protection',
   protectionZip: 'Encrypted ZIP (AES-256)',
   protectionZipHelp: 'Opens with 7-Zip, WinZip, WinRAR, or Keka. The built-in Windows and macOS archive tools cannot open it. ZIP encryption is fast to guess against, so it needs a strong password: use the generated one.',

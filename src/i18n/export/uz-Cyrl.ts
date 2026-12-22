@@ -20,7 +20,7 @@ export const exportUzCyrl: ExportMessages = {
   allGroups: 'Барча гуруҳлар',
   includeAudit: 'Аудит журналини қўшиш',
   includeAuditHelp: 'Барча гуруҳлар экспорт қилинганда мавжуд.',
-  includeReceipts: 'Чек расмларини қўшиш (JSON, JSON Lines, SQLite)',
+  includeReceipts: 'Чекларни қўшиш (JSON, JSON Lines, SQLite)',
   protection: 'Ҳимоя',
   protectionZip: 'Шифрланган ZIP (AES-256)',
   protectionZipHelp: '7-Zip, WinZip, WinRAR ёки Keka билан очилади. Windows ва macOS ичидаги архив воситалари уни оча олмайди. ZIP шифрини тез тахмин қилиш мумкин, шунинг учун кучли парол керак: яратилганидан фойдаланинг.',

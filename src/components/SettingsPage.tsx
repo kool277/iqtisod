@@ -9,13 +9,15 @@ import { textForError } from '../lib/errors'
 import { formatWhen } from '../lib/money'
 import { BUILD } from '../lib/version'
 import { Permission, canUser } from '../rbac'
-import { listCategories } from '../services/finance.service'
+import { RECEIPT_MAX_MB, parseReceiptTypes } from '../lib/receipt'
+import { listCategories, receiptPolicy } from '../services/finance.service'
 import { DataTable, type Column } from './table/DataTable'
 import {
   categoryInput,
   createCategory,
   deleteCategory,
   updateCategory,
+  updateReceiptPolicy,
   updateVaultSettings,
   type CategoryInput,
 } from '../services/settings.service'
@@ -39,6 +41,7 @@ export function SettingsPage() {
         <p className="mt-1 text-sm text-muted">{t('settings.intro')}</p>
       </div>
       <GeneralSettings />
+      <ReceiptSettings />
       <CategorySettings />
       <AboutPanel />
     </div>
@@ -98,6 +101,96 @@ function GeneralSettings() {
       <p className="text-sm text-muted">{t('settings.currencyWarn')}</p>
       <div className="flex flex-wrap items-center gap-3">
         <Button type="submit" data-testid="settings-save">
+          {t('settings.save')}
+        </Button>
+        {saved ? (
+          <p role="status" className="text-sm text-pine-ink">
+            {t('settings.saved')}
+          </p>
+        ) : null}
+      </div>
+    </form>
+  )
+}
+
+function ReceiptSettings() {
+  const { t } = useI18n()
+  const { query, run } = useVault()
+  const [initial] = useState(() => query((vault) => receiptPolicy(vault)))
+  const [maxMb, setMaxMb] = useState(String(initial.maxMb))
+  const [allTypes, setAllTypes] = useState(initial.types === null)
+  const [types, setTypes] = useState(initial.types?.join(', ') ?? '')
+  const [error, setError] = useState<string | null>(null)
+  const [saved, setSaved] = useState(false)
+
+  async function onSubmit(event: FormEvent) {
+    event.preventDefault()
+    setError(null)
+    setSaved(false)
+    try {
+      const list = allTypes ? null : parseReceiptTypes(types)
+      await run((vault) => updateReceiptPolicy(vault, { maxMb: Number(maxMb), types: list }), { dirty: true })
+      if (list) setTypes(list.join(', '))
+      setSaved(true)
+    } catch (caught) {
+      setError(textForError(caught, t))
+    }
+  }
+
+  return (
+    <form className="grid gap-4 rounded-3xl border border-line bg-card p-5" onSubmit={(event) => void onSubmit(event)}>
+      <div>
+        <h2 className="font-display text-2xl">{t('settings.receipts')}</h2>
+        <p className="mt-1 text-sm text-muted">{t('settings.receiptsIntro')}</p>
+      </div>
+      {error ? <Notice>{error}</Notice> : null}
+      <div className="grid items-start gap-4 md:grid-cols-2">
+        <Field label={t('settings.receiptMaxMb')}>
+          <input
+            data-testid="receipt-max-mb"
+            type="number"
+            min={1}
+            max={RECEIPT_MAX_MB}
+            step={1}
+            className={controlClass}
+            value={maxMb}
+            onChange={(event) => setMaxMb(event.target.value)}
+            required
+          />
+        </Field>
+        <fieldset className="grid gap-2 text-sm">
+          <legend className="mb-1.5 font-medium">{t('settings.receiptTypesList')}</legend>
+          <label className="flex items-center gap-2">
+            <input type="radio" name="receipt-types" data-testid="receipt-types-all" checked={allTypes} onChange={() => setAllTypes(true)} />
+            {t('settings.receiptTypesAll')}
+          </label>
+          <label className="flex items-center gap-2">
+            <input type="radio" name="receipt-types" data-testid="receipt-types-only" checked={!allTypes} onChange={() => setAllTypes(false)} />
+            {t('settings.receiptTypesOnly')}
+          </label>
+          {allTypes ? null : (
+            <>
+              <input
+                data-testid="receipt-types-list"
+                aria-label={t('settings.receiptTypesOnly')}
+                aria-describedby="receipt-types-hint"
+                className={controlClass}
+                maxLength={600}
+                autoCapitalize="off"
+                spellCheck={false}
+                value={types}
+                onChange={(event) => setTypes(event.target.value)}
+                required
+              />
+              <p id="receipt-types-hint" className="text-muted">
+                {t('settings.receiptTypesHint')}
+              </p>
+            </>
+          )}
+        </fieldset>
+      </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button type="submit" data-testid="receipt-settings-save">
           {t('settings.save')}
         </Button>
         {saved ? (

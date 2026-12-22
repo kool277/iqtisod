@@ -3,12 +3,14 @@ import { ForbiddenError, ValidationError } from '../../src/domain/errors'
 import type { OpenVault } from '../../src/domain/types'
 import { Permission, canUser, permissionsForRole } from '../../src/rbac'
 import { createVault, sealVault, unlockVault } from '../../src/services/auth.service'
-import { createTransaction, listCategories } from '../../src/services/finance.service'
+import { createTransaction, listCategories, listTransactions, readReceipt, receiptPolicy, updateTransaction } from '../../src/services/finance.service'
+import { receiptDataUrl } from '../../src/lib/receipt'
 import { listGroups } from '../../src/services/group.service'
 import {
   createCategory,
   deleteCategory,
   updateCategory,
+  updateReceiptPolicy,
   updateVaultSettings,
 } from '../../src/services/settings.service'
 import { createUser } from '../../src/services/user.service'
@@ -102,5 +104,55 @@ describe('settings', () => {
     const admin = await unlockVault(sealed, 'admin@example.com', 'correct-horse')
     open.push(admin)
     expect(canUser(admin.user, Permission.MANAGE_SETTINGS)).toBe(true)
+  })
+})
+
+describe('receipt settings', () => {
+  const RANGE = { start: '2026-01-01', end: '2026-12-31' }
+
+  function inputFor(vault: OpenVault, receiptData?: string | null) {
+    const categoryId = listCategories(vault).find((category) => category.type === 'EXPENSE')!.id
+    return { type: 'EXPENSE' as const, amount: '10', currency: 'USD', categoryId, groupId: listGroups(vault)[0].id, date: '2026-05-01', notes: '', receiptData }
+  }
+
+  it('stores a 10 MB file of any type, keeps it through edits and a save, and lists only that it exists', async () => {
+    const { vault } = await freshVault()
+    const receipt = receiptDataUrl('invoice.pdf', 'application/pdf', Buffer.alloc(10 * 1024 * 1024, 1).toString('base64'))
+    const id = createTransaction(vault, inputFor(vault, receipt))
+    updateTransaction(vault, id, { ...inputFor(vault), notes: 'edited' })
+    const restored = await unlockVault(await sealVault(vault), 'admin@example.com', 'correct-horse')
+    open.push(restored)
+    const [entry] = listTransactions(restored, RANGE)
+    expect(entry).toMatchObject({ hasReceipt: true, notes: 'edited' })
+    expect(entry).not.toHaveProperty('receiptData')
+    expect(readReceipt(restored, id) === receipt).toBe(true)
+    updateTransaction(restored, id, inputFor(restored, null))
+    expect(readReceipt(restored, id)).toBeNull()
+  })
+
+  it('applies the admin limits to new receipts only, and audits the change', async () => {
+    const { vault } = await freshVault()
+    const pdf = receiptDataUrl('a.pdf', 'application/pdf', 'AAAA')
+    const id = createTransaction(vault, inputFor(vault, pdf))
+    updateReceiptPolicy(vault, { maxMb: 2, types: ['jpeg'] })
+    expect(receiptPolicy(vault)).toEqual({ maxMb: 2, types: ['jpg'] })
+    expect(codeOf(() => void createTransaction(vault, inputFor(vault, pdf)))).toBe('RECEIPT_TYPE')
+    const large = receiptDataUrl('a.jpg', 'image/jpeg', Buffer.alloc(2 * 1024 * 1024 + 1).toString('base64'))
+    expect(codeOf(() => void createTransaction(vault, inputFor(vault, large)))).toBe('RECEIPT_SIZE')
+    updateTransaction(vault, id, inputFor(vault, pdf))
+    expect(readReceipt(vault, id)).toBe(pdf)
+    expect(vault.db.queryValue("SELECT details FROM audit_logs WHERE action = 'SETTINGS_UPDATED' ORDER BY seq DESC LIMIT 1")).toBe('{"receiptMaxMb":2,"receiptTypes":["jpg"]}')
+    expect(codeOf(() => updateReceiptPolicy(vault, { maxMb: 11, types: null }))).toBe('RECEIPT_LIMIT')
+    expect(codeOf(() => updateReceiptPolicy(vault, { maxMb: 5, types: [] }))).toBe('RECEIPT_TYPES')
+  })
+
+  it('keeps settings and other groups’ receipts from people without access', async () => {
+    const { vault } = await freshVault()
+    const id = createTransaction(vault, inputFor(vault, receiptDataUrl('a.pdf', 'application/pdf', 'AAAA')))
+    const as = (roleName: 'Manager' | 'Viewer', groupId: number): OpenVault => ({ ...vault, user: { ...vault.user, roleName, permissions: permissionsForRole(roleName), groupId } })
+    const own = listGroups(vault)[0].id
+    expect(() => updateReceiptPolicy(as('Manager', own), { maxMb: 1, types: null })).toThrow(ForbiddenError)
+    expect(readReceipt(as('Viewer', own), id)).not.toBeNull()
+    expect(() => readReceipt(as('Viewer', own + 1), id)).toThrow(ForbiddenError)
   })
 })

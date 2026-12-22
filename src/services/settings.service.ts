@@ -2,6 +2,7 @@ import { setSetting } from '../db/settings'
 import type { SqlValue } from '../db/sqlite'
 import { ForbiddenError, ValidationError } from '../domain/errors'
 import { isCurrency, type Category, type EntryType, type OpenVault } from '../domain/types'
+import { assertReceiptPolicy, type ReceiptPolicy } from '../lib/receipt'
 import { Permission, canUser } from '../rbac'
 import { writeAudit } from './audit.service'
 
@@ -37,6 +38,16 @@ export function updateVaultSettings(vault: OpenVault, input: VaultSettingsInput)
   })
   vault.vaultName = vaultName
   vault.currency = input.currency
+}
+
+/** Applies to receipts added from now on; stored ones stay. */
+export function updateReceiptPolicy(vault: OpenVault, input: ReceiptPolicy): void {
+  assertSettings(vault)
+  const policy = assertReceiptPolicy(input)
+  vault.db.withTransaction(() => {
+    setSetting(vault.db, 'receipt_policy', JSON.stringify(policy))
+    writeAudit(vault.db, vault.user.id, 'SETTINGS_UPDATED', 'vault', 'primary', { receiptMaxMb: policy.maxMb, receiptTypes: policy.types ?? 'all' })
+  })
 }
 
 function cleanNames(input: CategoryInput): SqlValue[] {

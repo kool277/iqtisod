@@ -220,6 +220,8 @@ export default defineConfig({
       output: {
         codeSplitting: {
           groups: [
+            // Every page needs Vite's import helper; ungrouped it lands in export-pdf, and then every page downloads jsPDF.
+            { name: 'preload-helper', test: /vite[\\/]preload-helper/, priority: 2 },
             { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom)[\\/]/ },
             { name: 'charts', test: /node_modules[\\/](chart\.js|react-chartjs-2|@kurkle)[\\/]/ },
             // jsPDF and write-excel-file share fflate; without its own group it lands in export-pdf and an Excel export downloads jsPDF.
