@@ -6,6 +6,10 @@ Data formats are versioned separately from the app. Each release lists the forma
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-22
+
+Reads and writes the same formats as 2.2.1.
+
 ### Added
 
 - **3D motion.** The sign-in screens show a pocket with cards and coins that turns slowly and leans toward the mouse. Totals on the dashboard unfold and lean toward the mouse, and so do safes; dialogs swing in, and the icon of the chosen section turns.
