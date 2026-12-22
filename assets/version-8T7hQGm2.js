@@ -1,1 +1,0 @@
-var e={version:`2.1.0`,commit:`d804100fd795`,builtAt:`2026-12-22T13:29:40.000Z`},t=e.version;export{e as n,t};
