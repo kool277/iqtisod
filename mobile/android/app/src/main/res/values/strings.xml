@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Jaybi</string>
+    <string name="title_activity_main">Jaybi</string>
+    <string name="package_name">uz.jaybi.app</string>
+    <string name="custom_url_scheme">uz.jaybi.app</string>
+</resources>

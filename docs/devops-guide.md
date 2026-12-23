@@ -9,6 +9,7 @@ Jaybi is a static single-page app. The server only serves files. User data never
 | Runtime | Node.js 22.12+ (`.nvmrc`; CI uses the same file) |
 | Install | `npm ci --ignore-scripts` (requires the committed `package-lock.json`; no locked package needs an install script) |
 | Build | `npm run build`, which runs `tsc --noEmit` then `vite build` |
+| Mobile version | `npm ci --ignore-scripts --prefix mobile`, then `npm run build --prefix mobile`, which writes `dist/m`. After the site's build, which empties `dist` |
 | Output | `dist/` |
 | Base path | `./` (relative), so the same build works at a domain root or under a sub-path. Only `404.html` uses root-absolute URLs (`/assets/…`) |
 | Routing | Hash-based (`#/app`). `404.html` sends path-style addresses to their hash route (see [SPA fallback](#spa-fallback-404html)); no rewrite rules are needed |
@@ -78,6 +79,7 @@ All actions are pinned to full commit SHAs with the release tag in a comment. De
 | `ci.yml` | Pull requests, pushes to branches other than `main`, called by the other workflows | `npm ci --ignore-scripts`, `npm audit signatures` (registry signatures and provenance), typecheck, unit tests, `npm audit --omit=dev --audit-level=high` (plus an advisory full `npm audit`), build (uploads `dist` as an artifact), Playwright against the production preview twice (the default build, which sets up vaults with per-person keys, and one built with `VITE_V2_KEYS=0`, which sets up 1.x vaults), dependency review on pull requests |
 | `deploy.yml` | Push to `main`, manual | Runs `ci.yml`, then publishes the tested `dist` artifact to `gh-pages` in the `production` environment, with `CNAME` only while the custom domain is set (see [Custom domain and DNS](#custom-domain-and-dns-jaybiuz)) |
 | `release.yml` | Tag `vX.Y.Z` | Runs `ci.yml`, checks the tag equals `package.json`'s version, packages `jaybi-X.Y.Z.zip` (releases up to 1.2.0 are named `moliya-X.Y.Z.zip`) and `SHA256SUMS`, attests build provenance, and creates a GitHub release with the notes from `CHANGELOG.md` |
+| `mobile.yml` | Pull requests and pushes to `main` that touch the app, manual | Builds an Android test APK (artifact `jaybi-android-test`) and compiles the iPhone app for the simulator. See [Phone apps](#phone-apps) |
 | `codeql.yml` | Push and pull request to `main`, weekly | CodeQL `security-extended` for JavaScript and TypeScript |
 | `fx-rates.yml` | 03:17 UTC daily and 15:47 UTC on weekdays, manual | Fetches, validates, and records official exchange rates on `fx-data`, then publishes `rates/` to `gh-pages`. See [Exchange rates](#exchange-rates) |
 
@@ -327,6 +329,19 @@ Jaybi follows [Semantic Versioning](https://semver.org/). The app version lives 
 | A new data format, schema migration, or anything a user must know about before upgrading | Minor (major if older data would stop opening, which the compatibility rules forbid) |
 | New features without format changes | Minor |
 | Fixes only | Patch |
+
+### Phone apps
+
+`mobile.yml` makes test builds only. Its APK is signed with a debug key made for that run, so a later one does not install over it: Android asks to uninstall first, which **deletes the vault in the app**. Download a backup before that, and do not keep real records in a test build.
+
+To give the apps to people:
+
+- **Android**: create a release key once, keep it and its password in two safe places (without it no update can ever be installed over the app), sign `assembleRelease` or `bundleRelease` with it, and hand out the APK or upload the bundle to Google Play (one-time fee).
+- **iPhone**: an Apple Developer account (yearly fee) is needed for the App Store, TestFlight, or installing on real phones for longer than a week.
+
+Android takes the version from the root `package.json`. For the iPhone, set `MARKETING_VERSION` in Xcode.
+
+Both apps are kept out of cloud backups (`allowBackup="false"`; `Library/WebKit` excluded on the iPhone), as the site promises that nothing is uploaded. The `.moliya` backup is the only copy.
 
 ### Release checklist
 

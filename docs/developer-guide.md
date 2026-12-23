@@ -98,7 +98,7 @@ The audit log is append-only and hash-chained (`src/db/audit-chain.ts`). `writeA
 
 ### Memory
 
-The decrypted vault is one SQLite database in the WebAssembly heap, so every operation holds a few copies of it at once. `src/lib/capacity.ts` turns that into the device budget described in [Size limits](data-format.md#device-budget): the smallest of free storage / 3, the tab's share of device memory (at most 8 GiB) / `PEAK_MEMORY_MULTIPLE` (5), each × 0.8, the engine limit of 640 MiB, and in Chromium `BROWSER_MAX_BYTES` (126 MiB), because Chromium refuses an IndexedDB value over 127 MiB and `writeVault` stores the vault as one value. `useBackupImport` (`src/components/backup-import.ts`) measures it before every restore and names the limit that refuses a file, accepting at least 72 MiB whatever the budget (`restoreLimitBytes` in `src/lib/limits.ts`, also used by the health check); `VaultContext` measures it after sign-in for the size warning; `finance.service.ts` refuses new receipts once `db.usedBytes()` (pages in use, not the file size) would pass `growthBudget(currentCapacity())`: `GROWTH_SHARE` (0.9) of the budget, never below 48 MiB. `seal()` calls `compactIfSparse`, which runs `db.vacuum()` once free pages reach 4 MiB or a quarter of the file, so removed receipts give their space back. Both waits for `navigator.storage.persist()` go through `requestPersistenceBriefly` (3 s), since Firefox leaves the promise pending until the person answers. A restore reads the file with `readBackup` (`src/db/backup-reader.ts`), which falls back to the whole-text `parseBackupText` for files up to 72 MiB that the streaming reader refuses. When the last save failed, `exportBackup` seals the open vault instead of returning the stale stored record. The health check shows it as **Largest vault on this device**. `capacity.ts` is loaded on demand and is not part of the first download.
+The decrypted vault is one SQLite database in the WebAssembly heap, so every operation holds a few copies of it at once. `src/lib/capacity.ts` turns that into the device budget described in [Size limits](data-format.md#device-budget): the smallest of free storage / 3, the tab's share of device memory (at most 8 GiB) / `PEAK_MEMORY_MULTIPLE` (5), each × 0.8, the engine limit of 640 MiB, and in Chromium `BROWSER_MAX_BYTES` (126 MiB), because Chromium refuses an IndexedDB value over 127 MiB and `writeVault` stores the vault as one value. `useBackupImport` (`src/components/backup-import.ts`) measures it before every restore and names the limit that refuses a file, accepting at least 72 MiB whatever the budget (`restoreLimitBytes` in `src/lib/limits.ts`, also used by the health check); the vault session measures it after sign-in for the size warning; `finance.service.ts` refuses new receipts once `db.usedBytes()` (pages in use, not the file size) would pass `growthBudget(currentCapacity())`: `GROWTH_SHARE` (0.9) of the budget, never below 48 MiB. `seal()` calls `compactIfSparse`, which runs `db.vacuum()` once free pages reach 4 MiB or a quarter of the file, so removed receipts give their space back. Both waits for `navigator.storage.persist()` go through `requestPersistenceBriefly` (3 s), since Firefox leaves the promise pending until the person answers. A restore reads the file with `readBackup` (`src/db/backup-reader.ts`), which falls back to the whole-text `parseBackupText` for files up to 72 MiB that the streaming reader refuses. When the last save failed, `exportBackup` seals the open vault instead of returning the stale stored record. The health check shows it as **Largest vault on this device**. `capacity.ts` is loaded on demand and is not part of the first download.
 
 Copies of a vault of size S alive at the worst moment:
 
@@ -112,7 +112,7 @@ From 1.7.2 a save encrypts straight from the heap (`SqlDatabase.withImage`, with
 
 ### Session and saving
 
-`src/context/VaultContext.tsx` owns the unlocked `OpenVault` (`db`, `dek`, `wraps`, `grants`, `user`, `currency`, `vaultName`, `createdAt`, `lastBackupAt`) in a ref so it never re-renders or leaks into React state.
+`src/session/vault-session.ts` (`createVaultSession`) owns the unlocked `OpenVault` (`db`, `dek`, `wraps`, `grants`, `user`, `currency`, `vaultName`, `createdAt`, `lastBackupAt`) in a closure, so it never leaks into UI state. It has no framework in it: `getState()` returns an immutable snapshot and `subscribe()` reports a new one. `src/context/VaultContext.tsx` hands it to React and `mobile/src/app/core/vault.ts` to Angular, so a change to saving, locking or sign-in is made once.
 
 - `query(fn)` runs a synchronous read.
 - `run(fn, { dirty: true })` runs a write, refreshes the user snapshot, bumps `revision`, and schedules a save.
@@ -252,6 +252,25 @@ Repeat for `NotoSans-Bold.ttf`.
 - Groups page: `useGroupSummaries()` runs `loadGroupSummaries` (one `GROUP BY group_id, currency, type` query over the shared period, scoped like the dashboard) and `summarizeGroups` folds it into `bigint` totals per group and currency. The Groups `DataTable` shows them as columns through `SummaryAmounts` (one line per currency, `data-currency` on each figure); the money columns sort by the vault currency's minor units only, counting a group without that currency as zero, so currencies are never mixed. The group name links to `ledgerPathForGroup(id)` (`src/lib/ledger-link.ts`, `#/app/transactions?group=<id>`) for readers with `READ_TRANSACTIONS`. `Timeline` reads the parameter with `useSearchParams`, accepts it only through `linkedGroup(value, listGroups(vault))` (digits only, and only a group the reader can see), and passes it to the ledger table as `initialFilters` for the `group` column. The ledger rows are already scoped by `listTransactions`, so a hand-edited link can only narrow them.
 - Local storage keys: `moliya.locale`, `moliya.theme`, `moliya.sidebar` (`collapsed` or `expanded`), `moliya.idleMinutes`, `moliya.guard.v1` (throttle counters keyed by hashed emails; no passwords or codes; mirrored in IndexedDB as `guard.throttle.v1`), `moliya.clock.v1` (the latest time this device has seen, for the clock check), `moliya.auditMark.v1` (the last audit entry this browser saw: `{ seq, hash }`), `moliya.fx.snapshot.v1` (the last verified rates snapshot, public data), `moliya.dashboard.group` (a group id), `moliya.archives.noGrants.v1` (`yes` once the archives in this browser hold no code wraps, so `stripArchivedGrantsOnce` stops reading them whole at every start; `readArchive` drops code wraps on every read regardless), and `moliya.table.<id>` (table layout only). Session storage: `moliya.lockNotice` (why the vault locked, carried across the reload on lock). Display preferences go through `src/lib/preference.ts`, so blocked storage never stops the app.
 
+### Mobile version
+
+`mobile/` is an Angular 22 app (standalone components, signals, no zone.js) over the same React-free core, imported as `@core/*` = `src/*`. It has its own `package.json`, and needs the root packages too, because the core resolves its libraries there.
+
+| Command (in `mobile/`) | Result |
+| --- | --- |
+| `npm ci --ignore-scripts` | Install; run it in the root first |
+| `npm run dev` | Development server on 5174, with its own storage |
+| `npm run build` | Web build into `../dist/m`. Run it after the root build, which empties `dist` |
+| `npm run sync` | Build for the phone apps into `www` and copy it into `android/` and `ios/` (the Capacitor command line needs Node 24) |
+
+- **One vault, two apps.** The web build is served at `/m/` on the same origin, so it uses the same IndexedDB database, the same `moliya-vault-session` lock and the same settings. Nothing is migrated. Both apps must therefore write the same formats, which they do by calling the same services; never write to storage from `mobile/`.
+- **The phone apps have their own origin**, so their own empty vault. A backup brings a vault in or out, and the copies change separately from then on. The build flag `__NATIVE__` marks them: files go through the share sheet (`core/deliver.ts`), rates come from `https://jaybi.uz/`, and there is no isolation worker.
+- **Reads and writes** go through `Vault.read(fn, locked)` and `vault.session.run(fn, { dirty: true })`. Safes go through `Safes.watch` and `Safes.withKeyring`.
+- **Texts** come from the shared catalogs. The few that only this app has are in `core/mobile-messages.ts`, in all four languages.
+- **Navigation rules** are one pure function, `placeFor` (`core/navigation.ts`).
+- **The same CSP and Trusted Types policy** apply, so no inline styles: bind classes, not `[style]`.
+- **Not in the mobile version yet**: people and groups, vault settings, the audit log, exports, the health check, help, the sign-in check's setup, safe preferences, moving items between safes, deleting a safe or emptying the trash. Anything under `/app` that it does not have leads to **More**, which links to the full version.
+
 ## Threat model
 
 Jaybi has no server, so every defence runs in the browser or in the data format. Know which attacker each one is for before changing it.
@@ -283,7 +302,7 @@ Rules that follow from this:
 ## Project layout
 
 ```text
-.github/workflows/             ci.yml (checks), deploy.yml (main → Pages), release.yml (tags), codeql.yml, fx-rates.yml (rates)
+.github/workflows/             ci.yml (checks), deploy.yml (main → Pages), release.yml (tags), mobile.yml (Android and iPhone test builds), codeql.yml, fx-rates.yml (rates)
 .github/dependabot.yml         weekly npm and Actions updates, 7-day cooldown
 .github/CODEOWNERS             owner review for crypto, db, rbac, auth, audit, grants, users, safes, exports, entry/redirects, rates job, public/, CI
 index.html                     loads coi-config.js and coi-serviceworker.js before the app
@@ -303,6 +322,8 @@ src/
                                TOTP, QR, receipts, countdown
   rbac/                        permissions
   services/                    business logic
+  session/                     the open vault, saving, locking and sign-in, shared by both apps
+mobile/                        the mobile version (Angular) and its Android and iPhone projects; see Mobile version
 tests/
   fixtures/backups/            golden backups from every release (immutable, SHA-256 pinned)
   fixtures/fx/                 recorded CBU, ECB, BOI, and Bank of Russia responses and the snapshot they produce
@@ -469,7 +490,7 @@ Roughly in priority order:
 5. **Cryptographic group isolation**, if groups must be hidden from each other. This needs per-group keys or separate vaults.
 6. **Receipts outside the database.** Images are stored as data URLs inside SQLite, and the whole database is re-encrypted on every save.
 7. **Mixed-currency totals.** Official rates are now on the dashboard, but totals are still per currency. If conversion is ever needed, store the rate, its date, and its source with each converted figure; never convert silently. KRW and ILS as ledger currencies need a vault migration.
-8. **Offline support**: a caching service worker that coexists with `coi-serviceworker`.
+8. **Offline support**: a caching service worker that coexists with `coi-serviceworker`. The packaged phone apps work offline; the site, `/m/` included, does not.
 9. **Multi-device sync.** Out of scope for a serverless design today. Any future sync must merge, not overwrite.
 10. **Throttle private safes.** The `safe` throttle scope exists but opening safes is not throttled yet.
 11. **A second factor that adds encryption.** WebAuthn with the PRF extension could let a security key contribute to the key. Passkeys are bound to the host name, so they would tie each vault to `jaybi.uz`; the app has had that dedicated origin since 1.3.0.
@@ -478,3 +499,4 @@ Roughly in priority order:
 14. **The first download** is about 14 KB gzipped larger than 1.7.5's, because reading any stored vault goes through the record 3 parser; splitting it out was deferred to after 2.0.0.
 15. **Trimming the signed list of people.** Each roster version keeps every removed person and expired invite, and the stored document is capped at 262,144 characters.
 16. **Argon2id on phones.** 2.0.0 was released without measuring the bench on a phone ([design section 7](design/v2.0-key-redesign.md#7-performance-estimate)); the estimate for a mid-range phone is 0.6-1.2 s per sign-in, and a 2 GB phone may fail to set aside 64 MiB. Run `npm run bench` on one and record it. The parameters are stored with each identity and 2.0.0 already reads identities sealed with as little as 19 MiB and 2 passes (`ARGON2_BOUNDS`), so a lower default needs no format change, but it is weaker for everyone who uses it.
+17. **Finishing the move to Angular**: the pages listed under [Mobile version](#mobile-version), then wider screens, before the React app can be retired.

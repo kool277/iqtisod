@@ -6,6 +6,17 @@ Data formats are versioned separately from the app. Each release lists the forma
 
 ## [Unreleased]
 
+Reads and writes the same formats as 2.3.1.
+
+### Added
+
+- **A mobile version, built with Angular**, at `jaybi.uz/m/`. It opens the vault already kept in the same browser: nothing is moved or converted, and the two versions can be used in turn, one at a time. It has setup, sign-in with every step, joining with a code, the overview, the ledger with receipts, private safes, exchange rates, backup and restore, and the account page, in all four languages. People, groups, vault settings, the audit log, exports, the health check and help are still only in the full version.
+- **Android and iPhone projects** of the same app (`mobile/android`, `mobile/ios`). An installed app keeps its own vault on the phone; a backup brings one in. They are test builds and are not in any store yet.
+
+### Changed
+
+- The vault session moved out of React into `src/session/vault-session.ts`, so both versions share it. Nothing about it changes for people.
+
 ## [2.3.1] - 2026-12-22
 
 Reads and writes the same formats as 2.3.0.
