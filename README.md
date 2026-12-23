@@ -96,6 +96,8 @@ Open the address Vite prints (usually `http://localhost:5173`), create a vault, 
 | `npm test` | Run unit tests, including every golden backup (Vitest) |
 | `npm run test:e2e` | Run browser tests (Playwright) against the dev server. Run `npx playwright install chromium` once first |
 | `npm run test:e2e:preview` | Build, then run the browser tests against the production bundle, as CI does |
+| `npm ci --ignore-scripts --prefix mobile` | Install the mobile version (Angular), which `test:e2e:preview` also builds. See the [developer guide](docs/developer-guide.md#mobile-version) |
+| `npm run build --prefix mobile` | Build the mobile version into `dist/m`, after `npm run build` |
 | `npm run rates:fetch -- --out .fx-data` | Fetch, validate, and write an exchange-rate snapshot (copy `.fx-data/rates` to `public/rates` to see live rates in `npm run dev`) |
 | `npm run decrypt -- <file> --list` | Open a backup without the website (see the [admin guide](docs/admin-guide.md#opening-a-backup-without-the-website)) |
 

@@ -39,6 +39,7 @@ jobs:
               - iqtisod
               - dist
               - node_modules
+              - mobile/node_modules
               - tests/fixtures
 
       - name: Perform CodeQL analysis

@@ -18,7 +18,7 @@ export default defineConfig({
   },
   webServer: {
     command: preview
-      ? `npx vite build && npx vite preview --host 127.0.0.1 --port ${port} --strictPort`
+      ? `npx vite build && npm run build --prefix mobile && npx vite preview --host 127.0.0.1 --port ${port} --strictPort`
       : `npm run dev -- --host 127.0.0.1 --port ${port} --strictPort`,
     url: baseURL,
     reuseExistingServer: !process.env.CI,

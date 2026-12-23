@@ -15,7 +15,8 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
-    "types": ["vite/client", "node"]
+    "types": ["vite/client", "node"],
+    "paths": { "@core/*": ["./src/*"] }
   },
-  "include": ["src", "tests", "tools/build-info.ts", "tools/vite-plugins.ts", "tools/help-markdown.ts", "tools/fx-sources.ts", "tools/fetch-rates.ts", "vite.config.ts", "vitest.config.ts", "vitest.fixtures.config.ts", "playwright.config.ts"]
+  "include": ["src", "tests", "mobile/src/env.d.ts", "tools/build-info.ts", "tools/vite-plugins.ts", "tools/help-markdown.ts", "tools/fx-sources.ts", "tools/fetch-rates.ts", "vite.config.ts", "vitest.config.ts", "vitest.fixtures.config.ts", "playwright.config.ts"]
 }
