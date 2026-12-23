@@ -1,29 +1,12 @@
 import { CreditCard, Repeat, Star, StickyNote } from 'lucide-react'
 import { useI18n } from '../../context/I18nContext'
-import type { Locale, MessageKey } from '../../i18n'
-import { expiryLabel, expiryStatus, lastFour } from '../../domain/cards'
-import type { ItemKind, SecureItem, SubscriptionItem } from '../../domain/safes'
-import { nextRenewal } from '../../domain/subscriptions'
-import { formatIsoDate, formatMoney } from '../../lib/money'
+import { expiryStatus } from '../../domain/cards'
+import type { ItemKind, SecureItem } from '../../domain/safes'
+import { itemSubtitle } from '../../lib/item-text'
+
+export { cycleText, itemSubtitle } from '../../lib/item-text'
 
 export const KIND_ICONS: Record<ItemKind, typeof CreditCard> = { CARD: CreditCard, SUBSCRIPTION: Repeat, NOTE: StickyNote }
-
-type T = (key: MessageKey) => string
-
-export function cycleText(item: Pick<SubscriptionItem, 'cycle' | 'customDays'>, t: T): string {
-  if (item.cycle === 'CUSTOM') return `${item.customDays ?? 0} ${t('safes.sub.inDays')}`
-  return t(`safes.sub.cycles.${item.cycle}`)
-}
-
-export function itemSubtitle(item: SecureItem, t: T, locale: Locale, today: string): string {
-  if (item.kind === 'CARD') return `${t(`safes.card.brands.${item.brand}`)} •••• ${lastFour(item.number)} · ${expiryLabel(item.expMonth, item.expYear)}`
-  if (item.kind === 'SUBSCRIPTION') {
-    const price = `${formatMoney(item.amountMinor, item.currency, locale)} · ${cycleText(item, t)}`
-    if (item.status !== 'ACTIVE') return `${price} · ${t(`safes.sub.statuses.${item.status}`)}`
-    return `${price} · ${formatIsoDate(nextRenewal(item.anchorDate, item.cycle, item.customDays, today), locale)}`
-  }
-  return t('safes.kinds.NOTE')
-}
 
 export function ItemBadge({ item, today }: { item: SecureItem; today: string }) {
   if (item.kind !== 'CARD') return null
