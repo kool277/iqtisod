@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-29T00:18:16.072Z",
+  "generatedAt": "2026-12-29T10:55:52.009Z",
   "quotes": [
     {
       "base": "USD",
@@ -27,23 +27,23 @@
     {
       "base": "USD",
       "quote": "KRW",
-      "rate": "1334.75455820",
-      "date": "2026-12-24",
+      "rate": "1339.40245387",
+      "date": "2026-12-28",
       "source": "ECB",
       "method": "cross",
       "legs": [
         {
           "pair": "EUR/KRW",
-          "rate": "1427.52"
+          "rate": "1430.08"
         },
         {
           "pair": "EUR/USD",
-          "rate": "1.0695"
+          "rate": "1.0677"
         }
       ],
       "previous": {
-        "rate": "1338.69638509",
-        "date": "2026-12-23"
+        "rate": "1334.75455820",
+        "date": "2026-12-24"
       }
     },
     {
@@ -64,36 +64,36 @@
     {
       "source": "ECB",
       "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD+KRW+ILS.EUR.SP00.A?lastNObservations=2&detail=dataonly&format=csvdata",
-      "fetchedAt": "2026-12-29T00:18:16.072Z",
-      "sha256": "3fba14c693da4b817c74dd8a1f7d4e014c5dad5e0cf731ebb8e0afba6125252f"
+      "fetchedAt": "2026-12-29T10:55:52.009Z",
+      "sha256": "5cc20f21bab94e79617409e3fd357050b74ca4e48b00b940fcaa71b8741d24be"
     },
     {
       "source": "BOI",
       "url": "https://edge.boi.gov.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/RER_USD_ILS?lastNObservations=2&format=csv",
-      "fetchedAt": "2026-12-29T00:18:16.072Z",
+      "fetchedAt": "2026-12-29T10:55:52.009Z",
       "sha256": "2a79c5c60f47d8a867d87e410d7e7d16cbefa60dff24d39be52d88a9bc77e495"
     },
     {
       "source": "CBR",
       "url": "https://www.cbr.ru/scripts/XML_daily_eng.asp",
-      "fetchedAt": "2026-12-29T00:18:16.072Z",
+      "fetchedAt": "2026-12-29T10:55:52.009Z",
       "sha256": "da9e8d1878473ff5233031192fd88341a6043ceff5829f77e09e82ed139a2a43"
     },
     {
       "source": "CBR",
       "url": "https://www.cbr.ru/scripts/XML_daily_eng.asp?date_req=28/12/2026",
-      "fetchedAt": "2026-12-29T00:18:16.072Z",
+      "fetchedAt": "2026-12-29T10:55:52.009Z",
       "sha256": "1db35111581d35e96214f44c9d87417ff18d537dd1b562e2b58212567e1ee3d5"
     }
   ],
   "checks": [
     {
       "subject": "USD/ILS BOI official",
-      "reference": "ECB cross via EUR (2026-12-24)",
-      "deviationPercent": "0.7340",
-      "tolerancePercent": "5",
+      "reference": "ECB cross via EUR (2026-12-28)",
+      "deviationPercent": "0.0630",
+      "tolerancePercent": "1.5",
       "passed": true
     }
   ],
-  "digest": "7ab6fc24a748d2412313b222f3b9cb847c64bd7c3dc18b6ee7906315b1d3ebd1"
+  "digest": "28365b98f1138e6e84dde05f3266925150672f5dfc9a489aef6bff3a00b642b4"
 }
